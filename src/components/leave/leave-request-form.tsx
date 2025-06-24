@@ -64,8 +64,8 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
     try {
       await addRequest({
         leaveType: values.leaveType,
-        startDate: values.dateRange.from,
-        endDate: values.dateRange.to,
+        startDate: values.dateRange.from.toISOString(),
+        endDate: values.dateRange.to.toISOString(),
         reason: values.reason,
       });
       toast({

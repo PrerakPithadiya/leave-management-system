@@ -12,13 +12,15 @@ export async function getSummary(input: SummarizeLeaveRequestInput) {
 
 export async function addRequest(data: {
   leaveType: LeaveType;
-  startDate: Date;
-  endDate: Date;
+  startDate: string;
+  endDate: string;
   reason: string;
 }) {
   // In a real app, you'd get facultyId/name from the session.
   await addLeaveRequest({
     ...data,
+    startDate: new Date(data.startDate),
+    endDate: new Date(data.endDate),
     facultyId: 'F001',
     name: 'Dr. Evelyn Reed',
     department: 'Computer Science',
