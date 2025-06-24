@@ -12,6 +12,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -33,6 +34,8 @@ import type { LeaveType } from '@/lib/types';
 const leaveTypes: LeaveType[] = ['Sick Leave', 'Casual Leave', 'Earned Leave', 'Maternity Leave'];
 
 const formSchema = z.object({
+  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
+  department: z.string().min(2, { message: 'Department must be at least 2 characters.' }),
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
     required_error: 'You need to select a leave type.',
   }),
@@ -55,6 +58,8 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
   const form = useForm<LeaveRequestFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      name: '',
+      department: '',
       reason: '',
     },
   });
@@ -63,6 +68,8 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
     setIsSubmitting(true);
     try {
       await addRequest({
+        name: values.name,
+        department: values.department,
         leaveType: values.leaveType,
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
@@ -87,6 +94,32 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Full Name</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter your full name" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="department"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Department</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter your department" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="leaveType"

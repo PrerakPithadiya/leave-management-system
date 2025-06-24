@@ -1,5 +1,17 @@
 [
   {
+    "leaveType": "Sick Leave",
+    "startDate": "2025-06-30T18:30:00.000Z",
+    "endDate": "2025-07-03T18:30:00.000Z",
+    "reason": "I'm not feeling well.",
+    "facultyId": "F001",
+    "name": "Dr. Evelyn Reed",
+    "department": "Computer Science",
+    "id": "6",
+    "createdAt": "2025-06-24T19:59:59.437Z",
+    "status": "Approved"
+  },
+  {
     "id": "1",
     "facultyId": "F001",
     "name": "Dr. Evelyn Reed",

@@ -11,21 +11,25 @@ export async function getSummary(input: SummarizeLeaveRequestInput) {
 }
 
 export async function addRequest(data: {
+  name: string;
+  department: string;
   leaveType: LeaveType;
   startDate: string;
   endDate: string;
   reason: string;
 }) {
-  // In a real app, you'd get facultyId/name from the session.
+  // In a real app, you'd get facultyId from the session.
+  // For now, we'll generate a random-ish one.
+  const facultyId = `F${Math.floor(1000 + Math.random() * 9000)}`;
   await addLeaveRequest({
     ...data,
     startDate: new Date(data.startDate),
     endDate: new Date(data.endDate),
-    facultyId: 'F001',
-    name: 'Dr. Evelyn Reed',
-    department: 'Computer Science',
+    facultyId,
   });
   revalidatePath('/faculty');
+  revalidatePath('/hod');
+  revalidatePath('/principal');
 }
 
 export async function updateRequest(
