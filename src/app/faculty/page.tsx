@@ -18,8 +18,8 @@ async function LeaveRequestList({ department }: { department?: Department }) {
       </div>
     );
   }
-  // We'll mock the faculty user as F001
-  const requests = await getLeaveRequests({ facultyId: 'F001', department });
+  
+  const requests = await getLeaveRequests({ department });
   
   if (requests.length === 0) {
     return (

@@ -2,6 +2,18 @@
   {
     "name": "Prerak Pithadiya",
     "department": "Civil Engineering (CIVIL)",
+    "leaveType": "Casual Leave",
+    "startDate": "2025-06-26T18:30:00.000Z",
+    "endDate": "2025-06-26T18:30:00.000Z",
+    "reason": "Going for trip.",
+    "facultyId": "F4164",
+    "id": "6",
+    "createdAt": "2025-06-24T20:40:25.464Z",
+    "status": "Rejected by Principal"
+  },
+  {
+    "name": "Prerak Pithadiya",
+    "department": "Civil Engineering (CIVIL)",
     "leaveType": "Duty Leave",
     "startDate": "2025-07-07T18:30:00.000Z",
     "endDate": "2025-07-09T18:30:00.000Z",
