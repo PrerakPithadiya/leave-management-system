@@ -22,7 +22,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { LeaveRequestDetailsView } from '@/components/leave/leave-request-details-view';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface LeaveRequestCardProps {
   request: LeaveRequest;
@@ -32,6 +32,11 @@ interface LeaveRequestCardProps {
 
 export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [timeAgo, setTimeAgo] = useState('');
+
+  useEffect(() => {
+    setTimeAgo(formatDistanceToNow(request.createdAt, { addSuffix: true }));
+  }, [request.createdAt]);
 
   const handleAction = async (action: 'approve' | 'reject', remarks?: string) => {
     if (onAction) {
@@ -73,7 +78,7 @@ export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardPr
         </CardContent>
         <CardFooter className="flex justify-between items-center">
           <p className="text-xs text-muted-foreground">
-            Applied {formatDistanceToNow(request.createdAt, { addSuffix: true })}
+            {timeAgo ? `Applied ${timeAgo}` : '...'}
           </p>
           <DialogTrigger asChild>
             <Button variant="outline" size="sm">
