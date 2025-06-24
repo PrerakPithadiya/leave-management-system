@@ -1,7 +1,14 @@
-import type { LeaveRequest, LeaveStatus, LeaveType } from '@/lib/types';
+import type { LeaveRequest, LeaveStatus } from '@/lib/types';
 import { add, sub } from 'date-fns';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { unstable_noStore as noStore } from 'next/cache';
 
-let requests: LeaveRequest[] = [
+// Path to the data file
+const dataPath = path.join(process.cwd(), 'src', 'data', 'leave-requests.json');
+
+// Initial data to seed the store if it doesn't exist
+const getInitialData = (): LeaveRequest[] => [
   {
     id: '1',
     facultyId: 'F001',
@@ -68,12 +75,40 @@ let requests: LeaveRequest[] = [
   },
 ];
 
-import { unstable_noStore as noStore } from 'next/cache';
+async function writeData(data: LeaveRequest[]): Promise<void> {
+  const dir = path.dirname(dataPath);
+  await fs.mkdir(dir, { recursive: true });
+  // Dates are automatically converted to ISO strings with JSON.stringify
+  await fs.writeFile(dataPath, JSON.stringify(data, null, 2), 'utf-8');
+}
+
+async function readData(): Promise<LeaveRequest[]> {
+  try {
+    const fileContent = await fs.readFile(dataPath, 'utf-8');
+    const requests = JSON.parse(fileContent);
+    // Convert date strings back to Date objects
+    return requests.map((req: any) => ({
+      ...req,
+      startDate: new Date(req.startDate),
+      endDate: new Date(req.endDate),
+      createdAt: new Date(req.createdAt),
+    }));
+  } catch (error) {
+    // If file doesn't exist, create it with initial data
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      const initialData = getInitialData();
+      await writeData(initialData);
+      return initialData;
+    }
+    throw error;
+  }
+}
 
 export async function getLeaveRequests(
   filters?: Partial<{ status: LeaveStatus; facultyId: string; department: string }>
 ): Promise<LeaveRequest[]> {
   noStore();
+  const requests = await readData();
   let filteredRequests = requests;
   if (filters) {
     if (filters.status) {
@@ -91,18 +126,21 @@ export async function getLeaveRequests(
 
 export async function getLeaveRequestById(id: string): Promise<LeaveRequest | undefined> {
   noStore();
+  const requests = await readData();
   return requests.find(req => req.id === id);
 }
 
 export async function addLeaveRequest(request: Omit<LeaveRequest, 'id' | 'createdAt' | 'status'>): Promise<LeaveRequest> {
   noStore();
+  const requests = await readData();
   const newRequest: LeaveRequest = {
     ...request,
-    id: (requests.length + 1).toString(),
+    id: (requests.length > 0 ? Math.max(...requests.map(r => parseInt(r.id))) + 1 : 1).toString(),
     createdAt: new Date(),
     status: 'Pending HOD Approval',
   };
-  requests.unshift(newRequest);
+  const updatedRequests = [newRequest, ...requests];
+  await writeData(updatedRequests);
   return newRequest;
 }
 
@@ -112,6 +150,7 @@ export async function updateLeaveRequestStatus(
   remarks: { hodRemarks?: string; principalRemarks?: string }
 ): Promise<LeaveRequest | undefined> {
   noStore();
+  const requests = await readData();
   const requestIndex = requests.findIndex(req => req.id === id);
   if (requestIndex !== -1) {
     if (remarks.hodRemarks) {
@@ -121,6 +160,7 @@ export async function updateLeaveRequestStatus(
       requests[requestIndex].principalRemarks = remarks.principalRemarks;
     }
     requests[requestIndex].status = status;
+    await writeData(requests);
     return requests[requestIndex];
   }
   return undefined;
