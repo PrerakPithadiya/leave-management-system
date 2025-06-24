@@ -139,6 +139,19 @@ function RemarksSection({
 }
 
 export function LeaveRequestDetailsView({ request, role, onAction }: LeaveRequestDetailsViewProps) {
+  const [formattedDuration, setFormattedDuration] = useState('');
+  const [formattedAppliedOn, setFormattedAppliedOn] = useState('');
+
+  useEffect(() => {
+    setFormattedDuration(
+      `${format(request.startDate, 'EEE, MMM d, yyyy')} to ${format(
+        request.endDate,
+        'EEE, MMM d, yyyy'
+      )}`
+    );
+    setFormattedAppliedOn(format(request.createdAt, 'EEE, MMM d, yyyy @ h:mm a'));
+  }, [request.startDate, request.endDate, request.createdAt]);
+
   return (
     <div className="space-y-6 max-h-[80vh] overflow-y-auto p-1 pr-4">
       <AISummary request={request} />
@@ -150,10 +163,7 @@ export function LeaveRequestDetailsView({ request, role, onAction }: LeaveReques
         <DetailItem
           icon={<Calendar />}
           label="Leave Duration"
-          value={`${format(request.startDate, 'EEE, MMM d, yyyy')} to ${format(
-            request.endDate,
-            'EEE, MMM d, yyyy'
-          )}`}
+          value={formattedDuration || '...'}
         />
       </div>
 
@@ -171,7 +181,7 @@ export function LeaveRequestDetailsView({ request, role, onAction }: LeaveReques
         <DetailItem
           icon={<Calendar />}
           label="Applied On"
-          value={format(request.createdAt, 'EEE, MMM d, yyyy @ h:mm a')}
+          value={formattedAppliedOn || '...'}
         />
         <LeaveStatusBadge status={request.status} />
       </div>

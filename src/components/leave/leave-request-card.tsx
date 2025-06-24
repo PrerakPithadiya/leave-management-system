@@ -33,10 +33,17 @@ interface LeaveRequestCardProps {
 export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [timeAgo, setTimeAgo] = useState('');
+  const [formattedDateRange, setFormattedDateRange] = useState('');
 
   useEffect(() => {
     setTimeAgo(formatDistanceToNow(request.createdAt, { addSuffix: true }));
-  }, [request.createdAt]);
+    setFormattedDateRange(
+      `${format(request.startDate, 'MMM d, yyyy')} - ${format(
+        request.endDate,
+        'MMM d, yyyy'
+      )}`
+    );
+  }, [request.createdAt, request.startDate, request.endDate]);
 
   const handleAction = async (action: 'approve' | 'reject', remarks?: string) => {
     if (onAction) {
@@ -63,10 +70,7 @@ export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardPr
             <InfoItem
               icon={<Calendar />}
               label="Dates"
-              value={`${format(request.startDate, 'MMM d, yyyy')} - ${format(
-                request.endDate,
-                'MMM d, yyyy'
-              )}`}
+              value={formattedDateRange || '...'}
             />
           </div>
           <Separator className="my-4" />

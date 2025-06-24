@@ -1,5 +1,4 @@
 import type { LeaveRequest, LeaveStatus } from '@/lib/types';
-import { add, sub } from 'date-fns';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { unstable_noStore as noStore } from 'next/cache';
@@ -15,11 +14,11 @@ const getInitialData = (): LeaveRequest[] => [
     name: 'Dr. Evelyn Reed',
     department: 'Computer Science',
     leaveType: 'Sick Leave',
-    startDate: sub(new Date(), { days: 2 }),
-    endDate: add(new Date(), { days: 2 }),
+    startDate: new Date('2025-06-22T19:54:29.532Z'),
+    endDate: new Date('2025-06-26T19:54:29.533Z'),
     reason: 'Suffering from viral fever and need to rest.',
     status: 'Pending HOD Approval',
-    createdAt: sub(new Date(), { days: 3 }),
+    createdAt: new Date('2025-06-21T19:54:29.533Z'),
   },
   {
     id: '2',
@@ -27,11 +26,11 @@ const getInitialData = (): LeaveRequest[] => [
     name: 'Prof. Samuel Greene',
     department: 'Computer Science',
     leaveType: 'Casual Leave',
-    startDate: add(new Date(), { days: 5 }),
-    endDate: add(new Date(), { days: 7 }),
+    startDate: new Date('2025-06-29T19:54:29.533Z'),
+    endDate: new Date('2025-07-01T19:54:29.533Z'),
     reason: 'Attending a family function out of town.',
     status: 'Pending HOD Approval',
-    createdAt: sub(new Date(), { days: 1 }),
+    createdAt: new Date('2025-06-23T19:54:29.533Z'),
   },
   {
     id: '3',
@@ -39,12 +38,12 @@ const getInitialData = (): LeaveRequest[] => [
     name: 'Dr. Anya Sharma',
     department: 'Physics',
     leaveType: 'Earned Leave',
-    startDate: add(new Date(), { days: 10 }),
-    endDate: add(new Date(), { days: 20 }),
+    startDate: new Date('2025-07-04T19:54:29.533Z'),
+    endDate: new Date('2025-07-14T19:54:29.533Z'),
     reason: 'Personal trip to the mountains.',
     status: 'Pending Principal Approval',
     hodRemarks: 'Approved. Please ensure all lectures are covered.',
-    createdAt: sub(new Date(), { days: 5 }),
+    createdAt: new Date('2025-06-19T19:54:29.533Z'),
   },
   {
     id: '4',
@@ -52,13 +51,13 @@ const getInitialData = (): LeaveRequest[] => [
     name: 'Prof. Ben Carter',
     department: 'Physics',
     leaveType: 'Sick Leave',
-    startDate: sub(new Date(), { days: 10 }),
-    endDate: sub(new Date(), { days: 8 }),
+    startDate: new Date('2025-06-14T19:54:29.533Z'),
+    endDate: new Date('2025-06-16T19:54:29.533Z'),
     reason: 'Recovering from a minor surgery.',
     status: 'Approved',
     hodRemarks: 'Approved.',
     principalRemarks: 'Approved. Wish you a speedy recovery.',
-    createdAt: sub(new Date(), { days: 12 }),
+    createdAt: new Date('2025-06-12T19:54:29.533Z'),
   },
   {
     id: '5',
@@ -66,12 +65,12 @@ const getInitialData = (): LeaveRequest[] => [
     name: 'Dr. Evelyn Reed',
     department: 'Computer Science',
     leaveType: 'Casual Leave',
-    startDate: sub(new Date(), { days: 20 }),
-    endDate: sub(new Date(), { days: 19 }),
+    startDate: new Date('2025-06-04T19:54:29.533Z'),
+    endDate: new Date('2025-06-05T19:54:29.533Z'),
     reason: 'Personal emergency.',
     status: 'Rejected',
     hodRemarks: 'Rejected due to upcoming exam schedule.',
-    createdAt: sub(new Date(), { days: 22 }),
+    createdAt: new Date('2025-06-02T19:54:29.533Z'),
   },
 ];
 
