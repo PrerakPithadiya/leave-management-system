@@ -1,0 +1,206 @@
+'use client';
+
+import type { LeaveRequest } from '@/lib/types';
+import { format } from 'date-fns';
+import {
+  Calendar,
+  User,
+  Tag,
+  MessageSquare,
+  Building,
+  CheckCircle,
+  XCircle,
+  Loader2,
+  Sparkles,
+  Clipboard,
+} from 'lucide-react';
+import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
+import { Separator } from '@/components/ui/separator';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import { getSummary } from '@/app/actions';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+
+interface LeaveRequestDetailsViewProps {
+  request: LeaveRequest;
+  role: 'faculty' | 'hod' | 'principal';
+  onAction?: (action: 'approve' | 'reject', remarks?: string) => Promise<void>;
+}
+
+function AISummary({ request }: { request: LeaveRequest }) {
+  const [summary, setSummary] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    async function fetchSummary() {
+      setIsLoading(true);
+      const result = await getSummary({
+        facultyId: request.facultyId,
+        name: request.name,
+        leaveType: request.leaveType,
+        fromDate: format(request.startDate, 'yyyy-MM-dd'),
+        toDate: format(request.endDate, 'yyyy-MM-dd'),
+        reason: request.reason,
+        status: request.status,
+        hodRemark: request.hodRemarks || '',
+        principalRemark: request.principalRemarks || '',
+      });
+      if (result.summary) {
+        setSummary(result.summary);
+      } else {
+        setSummary('Could not generate summary.');
+      }
+      setIsLoading(false);
+    }
+    fetchSummary();
+  }, [request]);
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(summary);
+    toast({ title: 'Success', description: 'Summary copied to clipboard.' });
+  }
+
+  return (
+    <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
+      <h3 className="flex items-center gap-2 text-md font-semibold text-primary mb-2 font-headline">
+        <Sparkles className="w-5 h-5" />
+        AI-Generated Summary
+      </h3>
+      {isLoading ? (
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <Loader2 className="w-4 h-4 animate-spin" />
+          <span>Generating summary...</span>
+        </div>
+      ) : (
+        <div className="relative">
+          <p className="text-sm text-primary/80 pr-8">{summary}</p>
+          <Button variant="ghost" size="icon" className="absolute top-0 right-0 h-7 w-7" onClick={copyToClipboard}>
+            <Clipboard className="w-4 h-4"/>
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function RemarksSection({
+  role,
+  request,
+  onAction,
+}: {
+  role: 'hod' | 'principal';
+  request: LeaveRequest;
+  onAction: (action: 'approve' | 'reject', remarks?: string) => Promise<void>;
+}) {
+  const [remarks, setRemarks] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState<'approve' | 'reject' | null>(null);
+  
+  const canAct =
+    (role === 'hod' && request.status === 'Pending HOD Approval') ||
+    (role === 'principal' && request.status === 'Pending Principal Approval');
+
+  if (!canAct) return null;
+
+  const handleAction = async (action: 'approve' | 'reject') => {
+    setIsSubmitting(action);
+    await onAction(action, remarks);
+    setIsSubmitting(null);
+  }
+
+  return (
+    <div className="mt-6">
+      <Separator />
+      <div className="py-4">
+        <Label htmlFor="remarks" className="font-semibold">Your Remarks (Optional)</Label>
+        <Textarea
+          id="remarks"
+          value={remarks}
+          onChange={(e) => setRemarks(e.target.value)}
+          placeholder={`Add your remarks here as ${role === 'hod' ? 'HOD' : 'Principal'}...`}
+          className="mt-2"
+        />
+        <div className="flex justify-end gap-2 mt-4">
+          <Button variant="destructive" onClick={() => handleAction('reject')} disabled={!!isSubmitting}>
+            {isSubmitting === 'reject' ? <Loader2 className="animate-spin" /> : <XCircle />}
+            Reject
+          </Button>
+          <Button onClick={() => handleAction('approve')} disabled={!!isSubmitting}>
+            {isSubmitting === 'approve' ? <Loader2 className="animate-spin" /> : <CheckCircle />}
+            Approve
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function LeaveRequestDetailsView({ request, role, onAction }: LeaveRequestDetailsViewProps) {
+  return (
+    <div className="space-y-6 max-h-[80vh] overflow-y-auto p-1 pr-4">
+      <AISummary request={request} />
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+        <DetailItem icon={<User />} label="Faculty Name" value={request.name} />
+        <DetailItem icon={<Building />} label="Department" value={request.department} />
+        <DetailItem icon={<Tag />} label="Leave Type" value={request.leaveType} />
+        <DetailItem
+          icon={<Calendar />}
+          label="Leave Duration"
+          value={`${format(request.startDate, 'EEE, MMM d, yyyy')} to ${format(
+            request.endDate,
+            'EEE, MMM d, yyyy'
+          )}`}
+        />
+      </div>
+
+      <DetailItem icon={<MessageSquare />} label="Reason for Leave" value={request.reason} isBlock />
+
+      {request.hodRemarks && (
+        <DetailItem icon={<User />} label="HOD Remarks" value={request.hodRemarks} isBlock />
+      )}
+
+      {request.principalRemarks && (
+        <DetailItem icon={<User />} label="Principal Remarks" value={request.principalRemarks} isBlock />
+      )}
+
+      <div className="flex justify-between items-center text-sm">
+        <DetailItem
+          icon={<Calendar />}
+          label="Applied On"
+          value={format(request.createdAt, 'EEE, MMM d, yyyy @ h:mm a')}
+        />
+        <LeaveStatusBadge status={request.status} />
+      </div>
+
+      {role !== 'faculty' && onAction && (
+        <RemarksSection role={role} request={request} onAction={onAction} />
+      )}
+    </div>
+  );
+}
+
+function DetailItem({
+  icon,
+  label,
+  value,
+  isBlock = false,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  isBlock?: boolean;
+}) {
+  return (
+    <div className={cn('flex gap-3', isBlock && 'flex-col gap-1 col-span-full')}>
+      <div className="flex items-center gap-2 text-muted-foreground">
+        {icon}
+        <span className="font-medium">{label}</span>
+      </div>
+      <p className={cn('text-foreground', isBlock && 'pl-8 text-foreground/80')}>{value}</p>
+    </div>
+  );
+}
