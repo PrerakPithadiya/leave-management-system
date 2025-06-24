@@ -68,7 +68,7 @@ const getInitialData = (): LeaveRequest[] => [
     startDate: new Date('2025-06-04T19:54:29.533Z'),
     endDate: new Date('2025-06-05T19:54:29.533Z'),
     reason: 'Personal emergency.',
-    status: 'Rejected',
+    status: 'Rejected by HOD',
     hodRemarks: 'Rejected due to upcoming exam schedule.',
     createdAt: new Date('2025-06-02T19:54:29.533Z'),
   },

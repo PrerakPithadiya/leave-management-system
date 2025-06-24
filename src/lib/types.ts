@@ -2,7 +2,8 @@ export type LeaveStatus =
   | 'Pending HOD Approval'
   | 'Pending Principal Approval'
   | 'Approved'
-  | 'Rejected'
+  | 'Rejected by HOD'
+  | 'Rejected by Principal'
   | 'Withdrawn';
 
 export const leaveTypes = [

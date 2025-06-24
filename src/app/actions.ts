@@ -45,14 +45,14 @@ export async function updateRequest(
   remarks: string | undefined,
   role: 'hod' | 'principal'
 ) {
-  let newStatus: 'Pending Principal Approval' | 'Approved' | 'Rejected' | undefined;
+  let newStatus: 'Pending Principal Approval' | 'Approved' | 'Rejected by HOD' | 'Rejected by Principal' | undefined;
   let remarksPayload: { hodRemarks?: string; principalRemarks?: string } = {};
 
   if (role === 'hod') {
-    newStatus = action === 'approve' ? 'Pending Principal Approval' : 'Rejected';
+    newStatus = action === 'approve' ? 'Pending Principal Approval' : 'Rejected by HOD';
     if(remarks) remarksPayload.hodRemarks = remarks;
   } else if (role === 'principal') {
-    newStatus = action === 'approve' ? 'Approved' : 'Rejected';
+    newStatus = action === 'approve' ? 'Approved' : 'Rejected by Principal';
     if(remarks) remarksPayload.principalRemarks = remarks;
   }
 

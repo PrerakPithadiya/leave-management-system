@@ -1,27 +1,15 @@
 [
   {
-    "leaveType": "Sick Leave",
-    "startDate": "2025-06-30T18:30:00.000Z",
-    "endDate": "2025-07-03T18:30:00.000Z",
-    "reason": "I'm not feeling well.",
-    "facultyId": "F001",
-    "name": "Dr. Evelyn Reed",
-    "department": "Computer Science and Engineering (CSE)",
-    "id": "6",
-    "createdAt": "2025-06-24T19:59:59.437Z",
-    "status": "Approved"
-  },
-  {
-    "id": "1",
-    "facultyId": "F001",
-    "name": "Dr. Evelyn Reed",
-    "department": "Computer Science and Engineering (CSE)",
-    "leaveType": "Sick Leave",
-    "startDate": "2025-06-22T19:54:29.532Z",
-    "endDate": "2025-06-26T19:54:29.533Z",
-    "reason": "Suffering from viral fever and need to rest.",
-    "status": "Pending HOD Approval",
-    "createdAt": "2025-06-21T19:54:29.533Z"
+    "name": "Prerak Pithadiya",
+    "department": "Civil Engineering (CIVIL)",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-07-07T18:30:00.000Z",
+    "endDate": "2025-07-09T18:30:00.000Z",
+    "reason": "Going for extermal viva.",
+    "facultyId": "F4974",
+    "id": "5",
+    "createdAt": "2025-06-24T20:29:56.859Z",
+    "status": "Rejected by HOD"
   },
   {
     "id": "2",
@@ -44,7 +32,7 @@
     "startDate": "2025-07-04T19:54:29.533Z",
     "endDate": "2025-07-14T19:54:29.533Z",
     "reason": "Personal trip to the mountains.",
-    "status": "Rejected",
+    "status": "Rejected by HOD",
     "hodRemarks": "Approved. Please ensure all lectures are covered.",
     "createdAt": "2025-06-19T19:54:29.533Z"
   },
@@ -61,18 +49,5 @@
     "hodRemarks": "Approved.",
     "principalRemarks": "Approved. Wish you a speedy recovery.",
     "createdAt": "2025-06-12T19:54:29.533Z"
-  },
-  {
-    "id": "5",
-    "facultyId": "F001",
-    "name": "Dr. Evelyn Reed",
-    "department": "Computer Science and Engineering (CSE)",
-    "leaveType": "Casual Leave",
-    "startDate": "2025-06-04T19:54:29.533Z",
-    "endDate": "2025-06-05T19:54:29.533Z",
-    "reason": "Personal emergency.",
-    "status": "Rejected",
-    "hodRemarks": "Rejected due to upcoming exam schedule.",
-    "createdAt": "2025-06-02T19:54:29.533Z"
   }
 ]
