@@ -5,7 +5,16 @@ export type LeaveStatus =
   | 'Rejected'
   | 'Withdrawn';
 
-export const leaveTypes = ['Sick Leave', 'Casual Leave', 'Earned Leave', 'Maternity Leave'] as const;
+export const leaveTypes = [
+  'Sick Leave',
+  'Casual Leave',
+  'Earned Leave',
+  'Maternity Leave',
+  'Paternity Leave',
+  'Duty Leave',
+  'Compensatory Off',
+  'Leave Without Pay',
+] as const;
 export type LeaveType = typeof leaveTypes[number];
 
 export const departmentTypes = [
