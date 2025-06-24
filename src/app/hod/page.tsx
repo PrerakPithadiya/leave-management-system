@@ -30,8 +30,10 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
 
 function HodRequestLists({ handleAction }: { handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   // Mock HOD is from Computer Science department
-  const pendingRequests = use(getLeaveRequests({ department: 'Computer Science', status: 'Pending HOD Approval' }));
-  const otherRequests = use(getLeaveRequests({ department: 'Computer Science' })).then(reqs => reqs.filter(r => r.status !== 'Pending HOD Approval'));
+  const allDeptRequests = use(getLeaveRequests({ department: 'Computer Science' }));
+
+  const pendingRequests = allDeptRequests.filter(r => r.status === 'Pending HOD Approval');
+  const otherRequests = allDeptRequests.filter(r => r.status !== 'Pending HOD Approval');
 
   return (
     <Tabs defaultValue="pending">

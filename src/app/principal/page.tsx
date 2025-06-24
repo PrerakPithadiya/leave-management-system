@@ -29,8 +29,10 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
 }
 
 function PrincipalRequestLists({ handleAction }: { handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
-  const pendingRequests = use(getLeaveRequests({ status: 'Pending Principal Approval' }));
-  const otherRequests = use(getLeaveRequests()).then(reqs => reqs.filter(r => r.status !== 'Pending Principal Approval'));
+  const allRequests = use(getLeaveRequests());
+  
+  const pendingRequests = allRequests.filter(r => r.status === 'Pending Principal Approval');
+  const otherRequests = allRequests.filter(r => r.status !== 'Pending Principal Approval');
   
   return (
     <Tabs defaultValue="pending">
