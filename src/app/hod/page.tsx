@@ -6,7 +6,7 @@ import { HodDashboardClient } from './hod-dashboard-client';
 
 async function HodDashboardData() {
   // Mock HOD is from Computer Science department
-  const allDeptRequests = await getLeaveRequests({ department: 'Computer Science' });
+  const allDeptRequests = await getLeaveRequests({ department: 'Computer Science and Engineering (CSE)' });
   return <HodDashboardClient requests={allDeptRequests} />;
 }
 

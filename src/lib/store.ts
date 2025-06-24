@@ -1,4 +1,4 @@
-import type { LeaveRequest, LeaveStatus } from '@/lib/types';
+import type { LeaveRequest, LeaveStatus, Department } from '@/lib/types';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { unstable_noStore as noStore } from 'next/cache';
@@ -12,7 +12,7 @@ const getInitialData = (): LeaveRequest[] => [
     id: '1',
     facultyId: 'F001',
     name: 'Dr. Evelyn Reed',
-    department: 'Computer Science',
+    department: 'Computer Science and Engineering (CSE)',
     leaveType: 'Sick Leave',
     startDate: new Date('2025-06-22T19:54:29.532Z'),
     endDate: new Date('2025-06-26T19:54:29.533Z'),
@@ -24,7 +24,7 @@ const getInitialData = (): LeaveRequest[] => [
     id: '2',
     facultyId: 'F002',
     name: 'Prof. Samuel Greene',
-    department: 'Computer Science',
+    department: 'Computer Science and Engineering (CSE)',
     leaveType: 'Casual Leave',
     startDate: new Date('2025-06-29T19:54:29.533Z'),
     endDate: new Date('2025-07-01T19:54:29.533Z'),
@@ -36,7 +36,7 @@ const getInitialData = (): LeaveRequest[] => [
     id: '3',
     facultyId: 'F003',
     name: 'Dr. Anya Sharma',
-    department: 'Physics',
+    department: 'Electronics and Communication Engineering (ECE)',
     leaveType: 'Earned Leave',
     startDate: new Date('2025-07-04T19:54:29.533Z'),
     endDate: new Date('2025-07-14T19:54:29.533Z'),
@@ -49,7 +49,7 @@ const getInitialData = (): LeaveRequest[] => [
     id: '4',
     facultyId: 'F004',
     name: 'Prof. Ben Carter',
-    department: 'Physics',
+    department: 'Electronics and Communication Engineering (ECE)',
     leaveType: 'Sick Leave',
     startDate: new Date('2025-06-14T19:54:29.533Z'),
     endDate: new Date('2025-06-16T19:54:29.533Z'),
@@ -63,7 +63,7 @@ const getInitialData = (): LeaveRequest[] => [
     id: '5',
     facultyId: 'F001',
     name: 'Dr. Evelyn Reed',
-    department: 'Computer Science',
+    department: 'Computer Science and Engineering (CSE)',
     leaveType: 'Casual Leave',
     startDate: new Date('2025-06-04T19:54:29.533Z'),
     endDate: new Date('2025-06-05T19:54:29.533Z'),
@@ -104,7 +104,7 @@ async function readData(): Promise<LeaveRequest[]> {
 }
 
 export async function getLeaveRequests(
-  filters?: Partial<{ status: LeaveStatus; facultyId: string; department: string }>
+  filters?: Partial<{ status: LeaveStatus; facultyId: string; department: Department }>
 ): Promise<LeaveRequest[]> {
   noStore();
   const requests = await readData();

@@ -29,13 +29,13 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { addRequest } from '@/app/actions';
 import { useState } from 'react';
-import type { LeaveType } from '@/lib/types';
-
-const leaveTypes: LeaveType[] = ['Sick Leave', 'Casual Leave', 'Earned Leave', 'Maternity Leave'];
+import { leaveTypes, departmentTypes, type LeaveType, type Department } from '@/lib/types';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  department: z.string().min(2, { message: 'Department must be at least 2 characters.' }),
+  department: z.enum(departmentTypes as [string, ...string[]], {
+    required_error: 'You need to select a department.',
+  }),
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
     required_error: 'You need to select a leave type.',
   }),
@@ -59,7 +59,6 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      department: '',
       reason: '',
     },
   });
@@ -113,9 +112,16 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Department</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter your department" {...field} />
-              </FormControl>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a department" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {departmentTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}

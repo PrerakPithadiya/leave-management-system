@@ -5,13 +5,23 @@ export type LeaveStatus =
   | 'Rejected'
   | 'Withdrawn';
 
-export type LeaveType = 'Sick Leave' | 'Casual Leave' | 'Earned Leave' | 'Maternity Leave';
+export const leaveTypes = ['Sick Leave', 'Casual Leave', 'Earned Leave', 'Maternity Leave'] as const;
+export type LeaveType = typeof leaveTypes[number];
+
+export const departmentTypes = [
+  'Computer Science and Engineering (CSE)',
+  'Electronics and Communication Engineering (ECE)',
+  'Electrical and Electronics Engineering (EEE)',
+  'Mechanical Engineering (MECH)',
+  'Civil Engineering (CIVIL)',
+] as const;
+export type Department = typeof departmentTypes[number];
 
 export interface LeaveRequest {
   id: string;
   facultyId: string;
   name: string;
-  department: string;
+  department: Department;
   leaveType: LeaveType;
   startDate: Date;
   endDate: Date;

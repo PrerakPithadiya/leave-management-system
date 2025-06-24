@@ -1,3 +1,4 @@
+
 [
   {
     "leaveType": "Sick Leave",
@@ -6,7 +7,7 @@
     "reason": "I'm not feeling well.",
     "facultyId": "F001",
     "name": "Dr. Evelyn Reed",
-    "department": "Computer Science",
+    "department": "Computer Science and Engineering (CSE)",
     "id": "6",
     "createdAt": "2025-06-24T19:59:59.437Z",
     "status": "Approved"
@@ -15,7 +16,7 @@
     "id": "1",
     "facultyId": "F001",
     "name": "Dr. Evelyn Reed",
-    "department": "Computer Science",
+    "department": "Computer Science and Engineering (CSE)",
     "leaveType": "Sick Leave",
     "startDate": "2025-06-22T19:54:29.532Z",
     "endDate": "2025-06-26T19:54:29.533Z",
@@ -27,7 +28,7 @@
     "id": "2",
     "facultyId": "F002",
     "name": "Prof. Samuel Greene",
-    "department": "Computer Science",
+    "department": "Computer Science and Engineering (CSE)",
     "leaveType": "Casual Leave",
     "startDate": "2025-06-29T19:54:29.533Z",
     "endDate": "2025-07-01T19:54:29.533Z",
@@ -39,7 +40,7 @@
     "id": "3",
     "facultyId": "F003",
     "name": "Dr. Anya Sharma",
-    "department": "Physics",
+    "department": "Electronics and Communication Engineering (ECE)",
     "leaveType": "Earned Leave",
     "startDate": "2025-07-04T19:54:29.533Z",
     "endDate": "2025-07-14T19:54:29.533Z",
@@ -52,7 +53,7 @@
     "id": "4",
     "facultyId": "F004",
     "name": "Prof. Ben Carter",
-    "department": "Physics",
+    "department": "Electronics and Communication Engineering (ECE)",
     "leaveType": "Sick Leave",
     "startDate": "2025-06-14T19:54:29.533Z",
     "endDate": "2025-06-16T19:54:29.533Z",
@@ -66,7 +67,7 @@
     "id": "5",
     "facultyId": "F001",
     "name": "Dr. Evelyn Reed",
-    "department": "Computer Science",
+    "department": "Computer Science and Engineering (CSE)",
     "leaveType": "Casual Leave",
     "startDate": "2025-06-04T19:54:29.533Z",
     "endDate": "2025-06-05T19:54:29.533Z",
