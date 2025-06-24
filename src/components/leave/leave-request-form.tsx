@@ -29,13 +29,10 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { addRequest } from '@/app/actions';
 import { useState } from 'react';
-import { leaveTypes, departmentTypes, type LeaveType, type Department } from '@/lib/types';
+import { leaveTypes, type Department } from '@/lib/types';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  department: z.enum(departmentTypes as [string, ...string[]], {
-    required_error: 'You need to select a department.',
-  }),
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
     required_error: 'You need to select a leave type.',
   }),
@@ -51,7 +48,7 @@ const formSchema = z.object({
 
 export type LeaveRequestFormValues = z.infer<typeof formSchema>;
 
-export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
+export function LeaveRequestForm({ department, onFinished }: { department: Department; onFinished: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -68,7 +65,7 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
     try {
       await addRequest({
         name: values.name,
-        department: values.department,
+        department: department,
         leaveType: values.leaveType,
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
@@ -102,26 +99,6 @@ export function LeaveRequestForm({ onFinished }: { onFinished: () => void }) {
               <FormControl>
                 <Input placeholder="Enter your full name" {...field} />
               </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="department"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Department</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a department" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {departmentTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
-                </SelectContent>
-              </Select>
               <FormMessage />
             </FormItem>
           )}

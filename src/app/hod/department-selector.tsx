@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import {
   Select,
   SelectContent,
@@ -17,18 +17,19 @@ export function DepartmentSelector({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const handleDepartmentChange = (department: string) => {
     const params = new URLSearchParams(Array.from(searchParams.entries()));
     params.set('department', department);
-    router.push(`/hod?${params.toString()}`);
+    router.push(`${pathname}?${params.toString()}`);
   };
 
   return (
     <div className="w-72">
       <Select onValueChange={handleDepartmentChange} value={selectedDepartment}>
         <SelectTrigger className="text-base">
-          <SelectValue placeholder="Select your department..." />
+          <SelectValue placeholder="Select a department..." />
         </SelectTrigger>
         <SelectContent>
           {departmentTypes.map((dept) => (
