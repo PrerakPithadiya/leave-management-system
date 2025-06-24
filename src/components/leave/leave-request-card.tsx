@@ -95,7 +95,12 @@ export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardPr
         <DialogHeader>
           <DialogTitle className="font-headline">Leave Request Details</DialogTitle>
         </DialogHeader>
-        <LeaveRequestDetailsView request={request} role={role} onAction={onAction ? handleAction : undefined} />
+        <LeaveRequestDetailsView
+          request={request}
+          role={role}
+          onAction={onAction ? handleAction : undefined}
+          onClose={() => setIsDialogOpen(false)}
+        />
       </DialogContent>
     </Dialog>
   );

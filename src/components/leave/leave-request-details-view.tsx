@@ -13,21 +13,34 @@ import {
   Loader2,
   Sparkles,
   Clipboard,
+  Trash2,
 } from 'lucide-react';
 import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
-import { getSummary } from '@/app/actions';
+import { getSummary, deleteRequest } from '@/app/actions';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 interface LeaveRequestDetailsViewProps {
   request: LeaveRequest;
   role: 'faculty' | 'hod' | 'principal';
   onAction?: (action: 'approve' | 'reject', remarks?: string) => Promise<void>;
+  onClose?: () => void;
 }
 
 function AISummary({ request }: { request: LeaveRequest }) {
@@ -138,9 +151,11 @@ function RemarksSection({
   );
 }
 
-export function LeaveRequestDetailsView({ request, role, onAction }: LeaveRequestDetailsViewProps) {
+export function LeaveRequestDetailsView({ request, role, onAction, onClose }: LeaveRequestDetailsViewProps) {
   const [formattedDuration, setFormattedDuration] = useState('');
   const [formattedAppliedOn, setFormattedAppliedOn] = useState('');
+  const { toast } = useToast();
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     setFormattedDuration(
@@ -151,6 +166,26 @@ export function LeaveRequestDetailsView({ request, role, onAction }: LeaveReques
     );
     setFormattedAppliedOn(format(request.createdAt, 'EEE, MMM d, yyyy @ h:mm a'));
   }, [request.startDate, request.endDate, request.createdAt]);
+
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+      await deleteRequest(request.id);
+      toast({
+        title: 'Request Deleted',
+        description: 'Your leave request has been successfully deleted.',
+      });
+      onClose?.();
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Deletion Failed',
+        description: 'There was an error deleting your request. Please try again.',
+      });
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <div className="space-y-6 max-h-[80vh] overflow-y-auto p-1 pr-4">
@@ -185,6 +220,37 @@ export function LeaveRequestDetailsView({ request, role, onAction }: LeaveReques
         />
         <LeaveStatusBadge status={request.status} />
       </div>
+
+      {role === 'faculty' && (
+        <div className="mt-6">
+          <Separator />
+          <div className="py-4">
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive" className="w-full">
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  Delete Request
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action cannot be undone. This will permanently delete your leave request.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+                    {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Continue
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </div>
+      )}
 
       {role !== 'faculty' && onAction && (
         <RemarksSection role={role} request={request} onAction={onAction} />

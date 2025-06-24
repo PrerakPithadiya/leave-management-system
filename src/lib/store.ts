@@ -143,6 +143,13 @@ export async function addLeaveRequest(request: Omit<LeaveRequest, 'id' | 'create
   return newRequest;
 }
 
+export async function deleteLeaveRequest(id: string): Promise<void> {
+  noStore();
+  const requests = await readData();
+  const updatedRequests = requests.filter((req) => req.id !== id);
+  await writeData(updatedRequests);
+}
+
 export async function updateLeaveRequestStatus(
   id: string,
   status: LeaveStatus,

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flows/leave-request-summarization';
-import { addLeaveRequest, updateLeaveRequestStatus } from '@/lib/store';
+import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest } from '@/lib/store';
 import type { LeaveType, LeaveStatus, Department } from '@/lib/types';
 
 export async function getSummary(input: SummarizeLeaveRequestInput) {
@@ -27,6 +27,13 @@ export async function addRequest(data: {
     endDate: new Date(data.endDate),
     facultyId,
   });
+  revalidatePath('/faculty');
+  revalidatePath('/hod');
+  revalidatePath('/principal');
+}
+
+export async function deleteRequest(requestId: string) {
+  await deleteLeaveRequest(requestId);
   revalidatePath('/faculty');
   revalidatePath('/hod');
   revalidatePath('/principal');
