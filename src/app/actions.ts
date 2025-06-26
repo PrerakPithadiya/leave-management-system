@@ -2,8 +2,18 @@
 
 import { revalidatePath } from 'next/cache';
 import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flows/leave-request-summarization';
-import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest } from '@/lib/store';
+import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests } from '@/lib/store';
 import type { LeaveType, LeaveStatus, Department } from '@/lib/types';
+import { unstable_noStore as noStore } from 'next/cache';
+
+export async function getFacultyLeaveRequests(department: Department) {
+  noStore();
+  // In a real app, you would have proper authentication and authorization checks here.
+  // This is a simplified version for prototyping.
+  const requests = await getLeaveRequests({ department });
+  // Dates are not serializable, so we convert them to strings.
+  return JSON.parse(JSON.stringify(requests));
+}
 
 export async function getSummary(input: SummarizeLeaveRequestInput) {
   const { summary } = await summarizeLeaveRequest(input);
