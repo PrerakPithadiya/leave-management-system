@@ -1,0 +1,140 @@
+
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import { Calendar } from '@/components/ui/calendar';
+import { getFacultyLeaveRequests } from '@/app/actions';
+import type { Department, LeaveRequest } from '@/lib/types';
+import { Loader2 } from 'lucide-react';
+import { eachDayOfInterval, format } from 'date-fns';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
+import type { DayContentProps } from 'react-day-picker';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { DayContent } from 'react-day-picker';
+
+
+type LeavesByDate = Map<string, LeaveRequest[]>;
+
+function DayLeaveDetails({ leaves, date }: { leaves: LeaveRequest[], date: Date }) {
+    return (
+        <div className="space-y-2 p-4">
+            <h4 className="font-semibold text-lg">Leaves for {format(date, 'MMM d, yyyy')}</h4>
+            <hr className="my-2" />
+            <div className="space-y-3 max-h-60 overflow-y-auto">
+            {leaves.map(request => (
+                <div key={request.id} className="flex items-center justify-between text-sm gap-4">
+                    <span className="font-medium">{request.name}</span>
+                    <LeaveStatusBadge status={request.status} />
+                </div>
+            ))}
+            </div>
+        </div>
+    );
+}
+
+export function LeaveCalendarView({ department }: { department: Department }) {
+    const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        setIsLoading(true);
+        getFacultyLeaveRequests(department).then(data => {
+            const parsedRequests = data.map(r => ({
+                ...r,
+                startDate: new Date(r.startDate),
+                endDate: new Date(r.endDate),
+            }));
+            setRequests(parsedRequests);
+            setIsLoading(false);
+        });
+    }, [department]);
+
+    const leavesByDate = useMemo(() => {
+        const byDate: LeavesByDate = new Map();
+        if (requests) {
+            for (const request of requests) {
+                if (request.status.startsWith('Rejected') || request.status === 'Withdrawn') {
+                    continue;
+                }
+                const interval = eachDayOfInterval({ start: request.startDate, end: request.endDate });
+                for (const day of interval) {
+                    const dateString = format(day, 'yyyy-MM-dd');
+                    if (!byDate.has(dateString)) {
+                        byDate.set(dateString, []);
+                    }
+                    byDate.get(dateString)!.push(request);
+                }
+            }
+        }
+        return byDate;
+    }, [requests]);
+    
+    function DayWithLeaves(props: DayContentProps) {
+        const dateString = format(props.date, 'yyyy-MM-dd');
+        const leaves = leavesByDate.get(dateString);
+    
+        if (!leaves || leaves.length === 0) {
+            return <DayContent {...props} />;
+        }
+    
+        const hasApproved = leaves.some(l => l.status === 'Approved');
+        const hasPending = leaves.some(l => l.status.startsWith('Pending'));
+    
+        const buttonClassName = cn(
+            buttonVariants({ variant: 'ghost', size: 'icon' }),
+            "h-9 w-9 p-0 font-normal relative rounded-md",
+            props.activeModifiers.today && "border-2 border-primary",
+            hasApproved && !hasPending && "bg-accent text-accent-foreground hover:bg-accent/90",
+            hasPending && !hasApproved && "bg-primary/20 text-primary hover:bg-primary/30",
+            hasPending && hasApproved && "bg-gradient-to-br from-primary/20 via-primary/5 to-accent text-primary"
+        );
+    
+        return (
+            <Popover>
+                <PopoverTrigger asChild>
+                    <div className={buttonClassName} >
+                        {format(props.date, 'd')}
+                    </div>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto min-w-[20rem]" side="top" align="center">
+                    <DayLeaveDetails leaves={leaves} date={props.date} />
+                </PopoverContent>
+            </Popover>
+        );
+    }
+
+    if (isLoading) {
+        return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+    }
+    
+    const activeRequests = requests?.filter(r => !r.status.startsWith('Rejected') && r.status !== 'Withdrawn') || [];
+
+    if (activeRequests.length === 0) {
+        return (
+            <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
+              <h3 className="text-xl font-semibold">No Leave Data</h3>
+              <p className="text-muted-foreground mt-2">There are no approved or pending leaves to display on the calendar.</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="rounded-md border bg-card">
+             <div className="flex flex-wrap items-center gap-4 p-4 border-b text-sm">
+                <p className='font-semibold'>Legend:</p>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-accent" /> Approved</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-primary/20" /> Pending</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-primary/20 to-accent" /> Mixed</div>
+            </div>
+            <div className="p-2 sm:p-4">
+            <Calendar
+                mode="single"
+                className="w-full"
+                components={{ Day: DayWithLeaves }}
+            />
+            </div>
+        </div>
+    );
+}

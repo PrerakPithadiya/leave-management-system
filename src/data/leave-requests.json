@@ -1,5 +1,18 @@
-
 [
+  {
+    "facultyId": "CIVIL003",
+    "leaveType": "Compensatory Off",
+    "startDate": "2025-06-27T18:30:00.000Z",
+    "endDate": "2025-06-28T18:30:00.000Z",
+    "reason": "I have to go out of india with family.",
+    "region": "Junagadh, Gujarat, India",
+    "duration": 2,
+    "name": "Dr. Vinod Mehta",
+    "department": "Civil Engineering (CIVIL)",
+    "id": "52",
+    "createdAt": "2025-06-26T22:08:59.359Z",
+    "status": "Approved"
+  },
   {
     "facultyId": "CIVIL003",
     "leaveType": "Duty Leave",
@@ -12,7 +25,7 @@
     "department": "Civil Engineering (CIVIL)",
     "id": "51",
     "createdAt": "2025-06-26T20:28:23.064Z",
-    "status": "Pending HOD Approval"
+    "status": "Pending Principal Approval"
   },
   {
     "id": "1",

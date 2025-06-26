@@ -10,6 +10,7 @@ import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { AnalyticsView } from '@/components/analytics/analytics-view';
+import { LeaveCalendarView } from '@/components/calendar/leave-calendar-view';
 
 function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   if (requests.length === 0) {
@@ -84,10 +85,11 @@ function AuthenticatedHodView({ department }: { department: Department }) {
 
     return (
         <Tabs defaultValue="pending">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
             <TabsTrigger value="history">Department History</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="calendar">Calendar View</TabsTrigger>
           </TabsList>
           <TabsContent value="pending" className="mt-6">
             <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
@@ -97,6 +99,9 @@ function AuthenticatedHodView({ department }: { department: Department }) {
           </TabsContent>
           <TabsContent value="analytics" className="mt-6">
             <AnalyticsView department={department} />
+          </TabsContent>
+          <TabsContent value="calendar" className="mt-6">
+            <LeaveCalendarView department={department} />
           </TabsContent>
         </Tabs>
       );
