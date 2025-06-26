@@ -17,13 +17,14 @@ import {
   Trash2,
   MapPin,
   Hourglass,
+  Wand2,
 } from 'lucide-react';
 import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
-import { getSummary, deleteRequest } from '@/app/actions';
+import { getSummary, deleteRequest, getSuggestedRemark } from '@/app/actions';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -121,6 +122,8 @@ function RemarksSection({
 }) {
   const [remarks, setRemarks] = useState('');
   const [isSubmitting, setIsSubmitting] = useState<'approve' | 'reject' | null>(null);
+  const [isSuggesting, setIsSuggesting] = useState(false);
+  const { toast } = useToast();
   
   const canAct =
     (role === 'hod' && request.status === 'Pending HOD Approval') ||
@@ -132,13 +135,44 @@ function RemarksSection({
     setIsSubmitting(action);
     await onAction(action, remarks);
     setIsSubmitting(null);
-  }
+  };
+
+  const handleSuggestRemark = async () => {
+    setIsSuggesting(true);
+    try {
+      const result = await getSuggestedRemark({
+        name: request.name,
+        department: request.department,
+        leaveType: request.leaveType,
+        fromDate: format(request.startDate, 'yyyy-MM-dd'),
+        toDate: format(request.endDate, 'yyyy-MM-dd'),
+        duration: request.duration,
+        reason: request.reason,
+      });
+      if (result.remark) {
+        setRemarks(result.remark);
+        toast({ title: 'Remark Suggested', description: 'The suggested remark has been added to the text area.' });
+      } else {
+        toast({ variant: 'destructive', title: 'Suggestion Failed', description: 'Could not generate a remark.' });
+      }
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Suggestion Failed', description: 'An error occurred while suggesting a remark.' });
+    } finally {
+      setIsSuggesting(false);
+    }
+  };
 
   return (
     <div className="mt-6">
       <Separator />
-      <div className="py-4">
-        <Label htmlFor="remarks" className="font-semibold">Your Remarks (Optional)</Label>
+      <div className="py-4 space-y-2">
+        <div className="flex justify-between items-center">
+            <Label htmlFor="remarks" className="font-semibold">Your Remarks (Optional)</Label>
+            <Button variant="outline" size="sm" onClick={handleSuggestRemark} disabled={isSuggesting}>
+                {isSuggesting ? <Loader2 className="animate-spin" /> : <Wand2 />}
+                Suggest Remark
+            </Button>
+        </div>
         <Textarea
           id="remarks"
           value={remarks}
@@ -147,11 +181,11 @@ function RemarksSection({
           className="mt-2"
         />
         <div className="flex justify-end gap-2 mt-4">
-          <Button variant="destructive" onClick={() => handleAction('reject')} disabled={!!isSubmitting}>
+          <Button variant="destructive" onClick={() => handleAction('reject')} disabled={!!isSubmitting || isSuggesting}>
             {isSubmitting === 'reject' ? <Loader2 className="animate-spin" /> : <XCircle />}
             Reject
           </Button>
-          <Button onClick={() => handleAction('approve')} disabled={!!isSubmitting}>
+          <Button onClick={() => handleAction('approve')} disabled={!!isSubmitting || isSuggesting}>
             {isSubmitting === 'approve' ? <Loader2 className="animate-spin" /> : <CheckCircle />}
             Approve
           </Button>

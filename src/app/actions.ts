@@ -3,6 +3,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flows/leave-request-summarization';
+import { suggestRemark, type SuggestRemarkInput } from '@/ai/flows/suggest-remark-flow';
 import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests } from '@/lib/store';
 import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
 import type { LeaveType, LeaveStatus, Department, Faculty } from '@/lib/types';
@@ -26,6 +27,11 @@ export async function getFacultyDataAction(facultyId: string): Promise<Faculty |
 export async function getSummary(input: SummarizeLeaveRequestInput) {
   const { summary } = await summarizeLeaveRequest(input);
   return { summary };
+}
+
+export async function getSuggestedRemark(input: SuggestRemarkInput) {
+  const { remark } = await suggestRemark(input);
+  return { remark };
 }
 
 export async function addRequest(data: {
