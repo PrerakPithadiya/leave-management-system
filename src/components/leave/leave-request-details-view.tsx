@@ -51,23 +51,28 @@ function AISummary({ request }: { request: LeaveRequest }) {
   useEffect(() => {
     async function fetchSummary() {
       setIsLoading(true);
-      const result = await getSummary({
-        facultyId: request.facultyId,
-        name: request.name,
-        leaveType: request.leaveType,
-        fromDate: format(request.startDate, 'yyyy-MM-dd'),
-        toDate: format(request.endDate, 'yyyy-MM-dd'),
-        reason: request.reason,
-        status: request.status,
-        hodRemark: request.hodRemarks || '',
-        principalRemark: request.principalRemarks || '',
-      });
-      if (result.summary) {
-        setSummary(result.summary);
-      } else {
-        setSummary('Could not generate summary.');
+      try {
+        const result = await getSummary({
+            facultyId: request.facultyId,
+            name: request.name,
+            leaveType: request.leaveType,
+            fromDate: format(request.startDate, 'yyyy-MM-dd'),
+            toDate: format(request.endDate, 'yyyy-MM-dd'),
+            reason: request.reason,
+            status: request.status,
+            hodRemark: request.hodRemarks || '',
+            principalRemark: request.principalRemarks || '',
+        });
+        if (result.summary) {
+            setSummary(result.summary);
+        } else {
+            setSummary('Could not generate summary.');
+        }
+      } catch (error) {
+        setSummary('Failed to load AI summary. Please try again later.');
+      } finally {
+        setIsLoading(false);
       }
-      setIsLoading(false);
     }
     fetchSummary();
   }, [request]);
