@@ -85,7 +85,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         const buttonClassName = cn(
             buttonVariants({ variant: 'ghost', size: 'icon' }),
             "h-9 w-9 p-0 font-normal relative rounded-md",
-            props.activeModifiers.today && "border-2 border-primary",
+            props.activeModifiers?.today && "border-2 border-primary",
             hasApproved && !hasPending && "bg-accent text-accent-foreground hover:bg-accent/90",
             hasPending && !hasApproved && "bg-primary/20 text-primary hover:bg-primary/30",
             hasPending && hasApproved && "bg-gradient-to-br from-primary/20 via-primary/5 to-accent text-primary"
