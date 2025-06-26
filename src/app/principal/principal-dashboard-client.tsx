@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
-import type { Department, LeaveRequest } from '@/lib/types';
+import type { Department, LeaveRequest, LeaveStatus } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { LoginForm } from '@/app/faculty/login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
@@ -44,8 +44,10 @@ function AuthenticatedPrincipalView({ department }: { department: Department }) 
   const fetchRequests = () => {
     setIsLoading(true);
     getFacultyLeaveRequests(department).then(data => {
-        // Principal should only see requests that have been actioned by the HOD.
-        const visibleRequests = data.filter(r => r.status !== 'Pending HOD Approval');
+        // Principal should only see requests that have been approved by the HOD.
+        // This means requests that are pending principal approval, or already actioned by the principal.
+        const visibleStatuses: LeaveStatus[] = ['Pending Principal Approval', 'Approved', 'Rejected by Principal'];
+        const visibleRequests = data.filter(r => visibleStatuses.includes(r.status));
         setRequests(visibleRequests);
         setIsLoading(false);
     });
