@@ -390,7 +390,7 @@
   },
   {
     "id": "31",
-    "CIVIL001",
+    "facultyId": "CIVIL001",
     "name": "Dr. Ramesh Gupta",
     "department": "Civil Engineering (CIVIL)",
     "leaveType": "Sick Leave",
