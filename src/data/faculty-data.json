@@ -1,11 +1,10 @@
-
 [
   {
     "id": "CSE001",
     "name": "Dr. Rajesh Kumar",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 7
   },
   {
     "id": "CSE002",
@@ -33,7 +32,7 @@
     "name": "Dr. Vikram Rao",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 3
+    "leavesUsed": 6
   },
   {
     "id": "CSE006",
