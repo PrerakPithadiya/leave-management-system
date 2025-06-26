@@ -1,0 +1,353 @@
+
+[
+  {
+    "id": "CSE001",
+    "name": "Dr. Rajesh Kumar",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "CSE002",
+    "name": "Prof. Priya Sharma",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CSE003",
+    "name": "Dr. Amit Singh",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 5
+  },
+  {
+    "id": "CSE004",
+    "name": "Prof. Sunita Patil",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 1
+  },
+  {
+    "id": "CSE005",
+    "name": "Dr. Vikram Rao",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 3
+  },
+  {
+    "id": "CSE006",
+    "name": "Prof. Anjali Mehta",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CSE007",
+    "name": "Dr. Sandeep Joshi",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 1
+  },
+  {
+    "id": "CSE008",
+    "name": "Prof. Meera Desai",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 4
+  },
+  {
+    "id": "CSE009",
+    "name": "Dr. Harish Reddy",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CSE010",
+    "name": "Prof. Pooja Nair",
+    "department": "Computer Science and Engineering (CSE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "ECE001",
+    "name": "Dr. Anil Gupta",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "ECE002",
+    "name": "Prof. Kavita Reddy",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "ECE003",
+    "name": "Dr. Suresh Iyer",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 1
+  },
+  {
+    "id": "ECE004",
+    "name": "Prof. Gita Menon",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 3
+  },
+  {
+    "id": "ECE005",
+    "name": "Dr. Mohan Krishnan",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "ECE006",
+    "name": "Prof. Deepa Shah",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "ECE007",
+    "name": "Dr. Vijay Verma",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 1
+  },
+  {
+    "id": "ECE008",
+    "name": "Prof. Lakshmi Pillai",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "ECE009",
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 3
+  },
+  {
+    "id": "ECE010",
+    "name": "Prof. Rekha Choudhury",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE001",
+    "name": "Dr. Sanjay Patel",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "EEE002",
+    "name": "Prof. Malini Iyer",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE003",
+    "name": "Dr. Bimal Das",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE004",
+    "name": "Prof. Chitra Nair",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "EEE005",
+    "name": "Dr. Rakesh Sharma",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE006",
+    "name": "Prof. Usha Rani",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE007",
+    "name": "Dr. Deepak Kumar",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "EEE008",
+    "name": "Prof. Shanti Menon",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE009",
+    "name": "Dr. Alok Nath",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "EEE010",
+    "name": "Prof. Parvathi Krishnan",
+    "department": "Electrical and Electronics Engineering (EEE)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH001",
+    "name": "Dr. Ashok Kumar",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 4
+  },
+  {
+    "id": "MECH002",
+    "name": "Prof. Vasudha Rao",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH003",
+    "name": "Dr. Girish Chandra",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH004",
+    "name": "Prof. Lalita Singh",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH005",
+    "name": "Dr. Prakash Jain",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH006",
+    "name": "Prof. Sarita Gupta",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 1
+  },
+  {
+    "id": "MECH007",
+    "name": "Dr. Murali Krishna",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH008",
+    "name": "Prof. Indira Varma",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH009",
+    "name": "Dr. Anand Mohan",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "MECH010",
+    "name": "Prof. Jyoti Mishra",
+    "department": "Mechanical Engineering (MECH)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "CIVIL001",
+    "name": "Dr. Ramesh Gupta",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "CIVIL002",
+    "name": "Prof. Anuradha Reddy",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL003",
+    "name": "Dr. Vinod Mehta",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL004",
+    "name": "Prof. Sumitra Devi",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL005",
+    "name": "Dr. Kishan Singh",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL006",
+    "name": "Prof. Bhavna Patel",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL007",
+    "name": "Dr. Tarun Sharma",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL008",
+    "name": "Prof. Madhavi Iyer",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 2
+  },
+  {
+    "id": "CIVIL009",
+    "name": "Dr. Pradeep Verma",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  },
+  {
+    "id": "CIVIL010",
+    "name": "Prof. Swati Joshi",
+    "department": "Civil Engineering (CIVIL)",
+    "totalLeaves": 12,
+    "leavesUsed": 0
+  }
+]

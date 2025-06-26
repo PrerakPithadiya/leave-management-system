@@ -1,3 +1,4 @@
+
 import type { LeaveRequest, LeaveStatus, Department } from '@/lib/types';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -5,74 +6,6 @@ import { unstable_noStore as noStore } from 'next/cache';
 
 // Path to the data file
 const dataPath = path.join(process.cwd(), 'src', 'data', 'leave-requests.json');
-
-// Initial data to seed the store if it doesn't exist
-const getInitialData = (): LeaveRequest[] => [
-  {
-    id: '1',
-    facultyId: 'F001',
-    name: 'Dr. Evelyn Reed',
-    department: 'Computer Science and Engineering (CSE)',
-    leaveType: 'Sick Leave',
-    startDate: new Date('2025-06-22T19:54:29.532Z'),
-    endDate: new Date('2025-06-26T19:54:29.533Z'),
-    reason: 'Suffering from viral fever and need to rest.',
-    status: 'Pending HOD Approval',
-    createdAt: new Date('2025-06-21T19:54:29.533Z'),
-  },
-  {
-    id: '2',
-    facultyId: 'F002',
-    name: 'Prof. Samuel Greene',
-    department: 'Computer Science and Engineering (CSE)',
-    leaveType: 'Casual Leave',
-    startDate: new Date('2025-06-29T19:54:29.533Z'),
-    endDate: new Date('2025-07-01T19:54:29.533Z'),
-    reason: 'Attending a family function out of town.',
-    status: 'Pending HOD Approval',
-    createdAt: new Date('2025-06-23T19:54:29.533Z'),
-  },
-  {
-    id: '3',
-    facultyId: 'F003',
-    name: 'Dr. Anya Sharma',
-    department: 'Electronics and Communication Engineering (ECE)',
-    leaveType: 'Earned Leave',
-    startDate: new Date('2025-07-04T19:54:29.533Z'),
-    endDate: new Date('2025-07-14T19:54:29.533Z'),
-    reason: 'Personal trip to the mountains.',
-    status: 'Pending Principal Approval',
-    hodRemarks: 'Approved. Please ensure all lectures are covered.',
-    createdAt: new Date('2025-06-19T19:54:29.533Z'),
-  },
-  {
-    id: '4',
-    facultyId: 'F004',
-    name: 'Prof. Ben Carter',
-    department: 'Electronics and Communication Engineering (ECE)',
-    leaveType: 'Sick Leave',
-    startDate: new Date('2025-06-14T19:54:29.533Z'),
-    endDate: new Date('2025-06-16T19:54:29.533Z'),
-    reason: 'Recovering from a minor surgery.',
-    status: 'Approved',
-    hodRemarks: 'Approved.',
-    principalRemarks: 'Approved. Wish you a speedy recovery.',
-    createdAt: new Date('2025-06-12T19:54:29.533Z'),
-  },
-  {
-    id: '5',
-    facultyId: 'F001',
-    name: 'Dr. Evelyn Reed',
-    department: 'Computer Science and Engineering (CSE)',
-    leaveType: 'Casual Leave',
-    startDate: new Date('2025-06-04T19:54:29.533Z'),
-    endDate: new Date('2025-06-05T19:54:29.533Z'),
-    reason: 'Personal emergency.',
-    status: 'Rejected by HOD',
-    hodRemarks: 'Rejected due to upcoming exam schedule.',
-    createdAt: new Date('2025-06-02T19:54:29.533Z'),
-  },
-];
 
 async function writeData(data: LeaveRequest[]): Promise<void> {
   const dir = path.dirname(dataPath);
@@ -93,11 +26,11 @@ async function readData(): Promise<LeaveRequest[]> {
       createdAt: new Date(req.createdAt),
     }));
   } catch (error) {
-    // If file doesn't exist, create it with initial data
+    // If file doesn't exist, return empty array
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-      const initialData = getInitialData();
-      await writeData(initialData);
-      return initialData;
+        const initialData: LeaveRequest[] = [];
+        await writeData(initialData);
+        return initialData;
     }
     throw error;
   }

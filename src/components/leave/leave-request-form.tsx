@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,7 +13,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -22,17 +22,18 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Loader2 } from 'lucide-react';
+import { CalendarIcon, Loader2, User, Info } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
-import { addRequest } from '@/app/actions';
-import { useState } from 'react';
-import { leaveTypes, type Department } from '@/lib/types';
+import { addRequest, getFacultyByDepartmentAction, getFacultyDataAction } from '@/app/actions';
+import { useEffect, useState } from 'react';
+import { leaveTypes, type Department, type Faculty } from '@/lib/types';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
+  facultyId: z.string({ required_error: 'Please select your name.' }),
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
     required_error: 'You need to select a leave type.',
   }),
@@ -48,24 +49,58 @@ const formSchema = z.object({
 
 export type LeaveRequestFormValues = z.infer<typeof formSchema>;
 
+function LeaveBalanceIndicator({ faculty }: { faculty: Faculty | null }) {
+    if (!faculty) return null;
+
+    const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
+
+    return (
+        <Alert>
+            <Info className="h-4 w-4" />
+            <AlertTitle>Leave Balance</AlertTitle>
+            <AlertDescription>
+                You have <strong>{remainingLeaves} / {faculty.totalLeaves}</strong> leaves remaining for this academic year.
+            </AlertDescription>
+        </Alert>
+    )
+}
+
 export function LeaveRequestForm({ department, onFinished }: { department: Department; onFinished: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const [facultyList, setFacultyList] = useState<Faculty[]>([]);
+  const [selectedFaculty, setSelectedFaculty] = useState<Faculty | null>(null);
+  const [isLoadingFaculty, setIsLoadingFaculty] = useState(true);
+
+  useEffect(() => {
+    setIsLoadingFaculty(true);
+    getFacultyByDepartmentAction(department)
+        .then(setFacultyList)
+        .finally(() => setIsLoadingFaculty(false));
+  }, [department]);
 
   const form = useForm<LeaveRequestFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
       reason: '',
     },
   });
+
+  const handleFacultyChange = async (facultyId: string) => {
+    form.setValue('facultyId', facultyId);
+    if (facultyId) {
+        const faculty = await getFacultyDataAction(facultyId);
+        setSelectedFaculty(faculty || null);
+    } else {
+        setSelectedFaculty(null);
+    }
+  }
 
   async function onSubmit(values: LeaveRequestFormValues) {
     setIsSubmitting(true);
     try {
       await addRequest({
-        name: values.name,
-        department: department,
+        facultyId: values.facultyId,
         leaveType: values.leaveType,
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
@@ -76,11 +111,11 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
         description: 'Your leave request has been sent for approval.',
       });
       onFinished();
-    } catch (error) {
+    } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Submission Failed',
-        description: 'There was an error submitting your request. Please try again.',
+        description: error.message || 'There was an error submitting your request. Please try again.',
       });
     } finally {
       setIsSubmitting(false);
@@ -92,17 +127,27 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           control={form.control}
-          name="name"
+          name="facultyId"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Full Name</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter your full name" {...field} />
-              </FormControl>
+              <Select onValueChange={handleFacultyChange} defaultValue={field.value} disabled={isLoadingFaculty}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder={isLoadingFaculty ? "Loading faculty..." : "Select your name"} />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {facultyList.map(faculty => <SelectItem key={faculty.id} value={faculty.id}>{faculty.name}</SelectItem>)}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
         />
+        
+        {selectedFaculty && <LeaveBalanceIndicator faculty={selectedFaculty} />}
+
         <FormField
           control={form.control}
           name="leaveType"
@@ -182,7 +227,7 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
+        <Button type="submit" className="w-full" disabled={isSubmitting || !selectedFaculty}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Submit Request
         </Button>

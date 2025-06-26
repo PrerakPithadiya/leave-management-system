@@ -1,3 +1,4 @@
+
 export type LeaveStatus =
   | 'Pending HOD Approval'
   | 'Pending Principal Approval'
@@ -40,4 +41,12 @@ export interface LeaveRequest {
   hodRemarks?: string;
   principalRemarks?: string;
   createdAt: Date;
+}
+
+export interface Faculty {
+  id: string;
+  name: string;
+  department: Department;
+  totalLeaves: number;
+  leavesUsed: number;
 }
