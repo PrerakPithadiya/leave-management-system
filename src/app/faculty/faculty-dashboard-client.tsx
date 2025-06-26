@@ -67,7 +67,7 @@ export function FacultyDashboardClient({ department }: { department?: Department
   
   useEffect(() => {
     if (department) {
-      const authenticatedDept = sessionStorage.getItem('authenticatedDepartment');
+      const authenticatedDept = sessionStorage.getItem('authenticated_faculty_Department');
       if (authenticatedDept === department) {
         setIsAuthenticated(true);
       } else {
@@ -80,7 +80,7 @@ export function FacultyDashboardClient({ department }: { department?: Department
 
   const handleLoginSuccess = () => {
     if (department) {
-      sessionStorage.setItem('authenticatedDepartment', department);
+      sessionStorage.setItem('authenticated_faculty_Department', department);
       setIsAuthenticated(true);
     }
   };
