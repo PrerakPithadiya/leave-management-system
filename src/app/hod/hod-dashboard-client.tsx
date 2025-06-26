@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -8,6 +9,7 @@ import { LoginForm } from '@/app/faculty/login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
+import { AnalyticsView } from '@/components/analytics/analytics-view';
 
 function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   if (requests.length === 0) {
@@ -82,15 +84,19 @@ function AuthenticatedHodView({ department }: { department: Department }) {
 
     return (
         <Tabs defaultValue="pending">
-          <TabsList>
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
             <TabsTrigger value="history">Department History</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
           <TabsContent value="pending" className="mt-6">
             <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
           </TabsContent>
           <TabsContent value="history" className="mt-6">
             <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
+          </TabsContent>
+          <TabsContent value="analytics" className="mt-6">
+            <AnalyticsView department={department} />
           </TabsContent>
         </Tabs>
       );

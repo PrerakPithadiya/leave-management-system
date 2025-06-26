@@ -7,7 +7,7 @@ import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeave
 import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
 import type { LeaveType, LeaveStatus, Department, Faculty } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
-import { differenceInCalendarDays } from 'date-fns';
+import { differenceInCalendarDays, subMonths, format, startOfMonth } from 'date-fns';
 
 export async function getFacultyLeaveRequests(department: Department) {
   noStore();
@@ -104,4 +104,65 @@ export async function updateRequest(
     revalidatePath('/principal');
     revalidatePath('/faculty');
   }
+}
+
+export async function getLeaveAnalyticsByType(department: Department) {
+  noStore();
+  const requests = await getLeaveRequests({ department });
+  const analytics: { [key: string]: number } = {};
+
+  for (const request of requests) {
+    if (analytics[request.leaveType]) {
+      analytics[request.leaveType]++;
+    } else {
+      analytics[request.leaveType] = 1;
+    }
+  }
+
+  return Object.entries(analytics).map(([leaveType, count]) => ({
+    name: leaveType,
+    value: count,
+  }));
+}
+
+export async function getLeaveAnalyticsByMonth(department: Department) {
+  noStore();
+  const requests = await getLeaveRequests({ department });
+  const monthCounts: { [key: string]: { month: Date, count: number } } = {};
+  
+  // Initialize last 6 months
+  for (let i = 5; i >= 0; i--) {
+    const date = subMonths(new Date(), i);
+    const monthKey = format(date, 'yyyy-MM');
+    monthCounts[monthKey] = { month: startOfMonth(date), count: 0 };
+  }
+  
+  requests.forEach(request => {
+    // We need to parse the date since it comes as string from JSON
+    const requestDate = new Date(request.createdAt);
+    const monthKey = format(requestDate, 'yyyy-MM');
+    if (monthCounts[monthKey]) {
+        monthCounts[monthKey].count++;
+    }
+  });
+
+  return Object.values(monthCounts)
+    .map(data => ({ month: format(data.month, 'MMM'), count: data.count }));
+}
+
+export async function getFacultyLeaveBalanceSummary(department: Department) {
+    noStore();
+    const faculty = await getFacultyByDepartment(department);
+    const summary = faculty.reduce((acc, f) => {
+        acc.totalLeaves += f.totalLeaves;
+        acc.leavesUsed += f.leavesUsed;
+        return acc;
+    }, { totalLeaves: 0, leavesUsed: 0 });
+
+    const leavesRemaining = summary.totalLeaves - summary.leavesUsed;
+
+    return [
+        { name: 'Remaining', value: leavesRemaining, fill: 'hsl(var(--chart-2))' },
+        { name: 'Used', value: summary.leavesUsed, fill: 'hsl(var(--chart-5))' },
+    ];
 }
