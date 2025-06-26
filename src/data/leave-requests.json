@@ -1,5 +1,16 @@
-
 [
+  {
+    "facultyId": "CIVIL003",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-06-30T18:30:00.000Z",
+    "endDate": "2025-07-01T18:30:00.000Z",
+    "reason": "Visit to another college for viva.",
+    "name": "Dr. Vinod Mehta",
+    "department": "Civil Engineering (CIVIL)",
+    "id": "51",
+    "createdAt": "2025-06-26T20:28:23.064Z",
+    "status": "Pending HOD Approval"
+  },
   {
     "id": "1",
     "facultyId": "CSE001",
@@ -644,5 +655,3 @@
     "createdAt": "2025-08-20T09:00:00.000Z"
   }
 ]
-
-    

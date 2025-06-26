@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -43,7 +44,9 @@ function AuthenticatedPrincipalView({ department }: { department: Department }) 
   const fetchRequests = () => {
     setIsLoading(true);
     getFacultyLeaveRequests(department).then(data => {
-        setRequests(data);
+        // Principal should only see requests that have been actioned by the HOD.
+        const visibleRequests = data.filter(r => r.status !== 'Pending HOD Approval');
+        setRequests(visibleRequests);
         setIsLoading(false);
     });
   }
