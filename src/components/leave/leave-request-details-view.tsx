@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { LeaveRequest } from '@/lib/types';
@@ -14,6 +15,8 @@ import {
   Sparkles,
   Clipboard,
   Trash2,
+  MapPin,
+  Hourglass,
 } from 'lucide-react';
 import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
 import { Separator } from '@/components/ui/separator';
@@ -58,6 +61,8 @@ function AISummary({ request }: { request: LeaveRequest }) {
             leaveType: request.leaveType,
             fromDate: format(request.startDate, 'yyyy-MM-dd'),
             toDate: format(request.endDate, 'yyyy-MM-dd'),
+            duration: request.duration,
+            region: request.region,
             reason: request.reason,
             status: request.status,
             hodRemark: request.hodRemarks || '',
@@ -157,13 +162,13 @@ function RemarksSection({
 }
 
 export function LeaveRequestDetailsView({ request, role, onAction, onClose }: LeaveRequestDetailsViewProps) {
-  const [formattedDuration, setFormattedDuration] = useState('');
+  const [formattedDateRange, setFormattedDateRange] = useState('');
   const [formattedAppliedOn, setFormattedAppliedOn] = useState('');
   const { toast } = useToast();
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    setFormattedDuration(
+    setFormattedDateRange(
       `${format(request.startDate, 'EEE, MMM d, yyyy')} to ${format(
         request.endDate,
         'EEE, MMM d, yyyy'
@@ -200,10 +205,16 @@ export function LeaveRequestDetailsView({ request, role, onAction, onClose }: Le
         <DetailItem icon={<User />} label="Faculty Name" value={request.name} />
         <DetailItem icon={<Building />} label="Department" value={request.department} />
         <DetailItem icon={<Tag />} label="Leave Type" value={request.leaveType} />
+        <DetailItem icon={<MapPin />} label="Region" value={request.region} />
         <DetailItem
           icon={<Calendar />}
-          label="Leave Duration"
-          value={formattedDuration || '...'}
+          label="Leave Dates"
+          value={formattedDateRange || '...'}
+        />
+        <DetailItem
+          icon={<Hourglass />}
+          label="Duration"
+          value={`${request.duration} day${request.duration > 1 ? 's' : ''}`}
         />
       </div>
 

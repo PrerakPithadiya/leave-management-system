@@ -34,6 +34,7 @@ export async function addRequest(data: {
   startDate: string;
   endDate: string;
   reason: string;
+  region: string;
 }) {
   const faculty = await getFacultyById(data.facultyId);
   if (!faculty) {
@@ -57,6 +58,7 @@ export async function addRequest(data: {
     ...data,
     startDate,
     endDate,
+    duration,
     name: faculty.name,
     department: faculty.department,
   });

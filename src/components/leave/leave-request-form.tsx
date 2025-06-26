@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Loader2, User, Info } from 'lucide-react';
+import { CalendarIcon, Loader2, Info } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -31,6 +31,7 @@ import { addRequest, getFacultyByDepartmentAction, getFacultyDataAction } from '
 import { useEffect, useState } from 'react';
 import { leaveTypes, type Department, type Faculty } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Input } from '@/components/ui/input';
 
 const formSchema = z.object({
   facultyId: z.string({ required_error: 'Please select your name.' }),
@@ -45,6 +46,7 @@ const formSchema = z.object({
     path: ['from'],
   }),
   reason: z.string().min(10, { message: 'Reason must be at least 10 characters.' }).max(500),
+  region: z.string().min(2, { message: 'Region must be at least 2 characters.' }),
 });
 
 export type LeaveRequestFormValues = z.infer<typeof formSchema>;
@@ -83,6 +85,7 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
     resolver: zodResolver(formSchema),
     defaultValues: {
       reason: '',
+      region: '',
     },
   });
 
@@ -105,6 +108,7 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
         reason: values.reason,
+        region: values.region,
       });
       toast({
         title: 'Request Submitted',
@@ -222,6 +226,19 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
               <FormLabel>Reason</FormLabel>
               <FormControl>
                 <Textarea placeholder="Please provide a reason for your leave..." {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="region"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Region</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g., City, State or Country" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

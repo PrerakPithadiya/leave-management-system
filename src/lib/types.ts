@@ -36,7 +36,9 @@ export interface LeaveRequest {
   leaveType: LeaveType;
   startDate: Date;
   endDate: Date;
+  duration: number;
   reason: string;
+  region: string;
   status: LeaveStatus;
   hodRemarks?: string;
   principalRemarks?: string;
