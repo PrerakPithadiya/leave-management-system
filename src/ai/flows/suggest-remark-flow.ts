@@ -38,9 +38,11 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are an AI assistant. Your task is to write a professional remark for a leave request approval. The style of the remark depends on the approver's role.
+  prompt: `You are an AI assistant whose only job is to generate a professional remark for a leave request approval. Your response MUST be only the remark text and nothing else. Do not include any code, special characters, or formatting like "<<<...>>>".
 
-**Approver's Role:** {{role}}
+The remark you generate will depend on the role of the person approving the request.
+
+**Approver's Role:** {{{role}}}
 
 **Leave Request Details:**
 - Faculty Name: {{{name}}}
@@ -50,13 +52,11 @@ const prompt = ai.definePrompt({
 - Duration: {{duration}} days
 - Reason: {{{reason}}}
 
-**Your Task:**
-Based on the **Approver's Role**, write a single, concise (1-2 sentences) remark.
+**Instructions:**
+- If the **Approver's Role** is 'hod', generate a remark that approves the request at the department level, states it is being forwarded for final approval, and politely reminds the faculty member to arrange for their duties to be covered. For example: "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
+- If the **Approver's Role** is 'principal', generate a remark that gives the final, formal approval for the request. For example: "The leave request is formally approved."
 
-*   **If the Approver's Role is 'hod'**: Your remark must approve the request at the department level and state that it is being forwarded for final approval. It should also include a polite reminder for the faculty member to arrange for their duties to be covered.
-*   **If the Approver's Role is 'principal'**: Your remark must give the final, formal approval for the request.
-
-Do not include any other information, just the remark itself.`,
+Generate only the single, clean sentence for the remark based on the provided role and details.`,
 });
 
 
