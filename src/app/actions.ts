@@ -6,7 +6,7 @@ import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flo
 import { suggestRemark, type SuggestRemarkInput } from '@/ai/flows/suggest-remark-flow';
 import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests } from '@/lib/store';
 import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
-import type { LeaveType, LeaveStatus, Department, Faculty } from '@/lib/types';
+import type { LeaveType, LeaveStatus, Department, Faculty, Hod } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, startOfMonth } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials } from '@/lib/auth';
@@ -16,8 +16,9 @@ export async function authenticateFaculty(credentials: { username: string; passw
     return faculty ? JSON.parse(JSON.stringify(faculty)) : null;
 }
 
-export async function authenticateHod(department: Department, credentials: { username: string; password: string }): Promise<boolean> {
-    return await checkHodCredentials(department, credentials.username, credentials.password);
+export async function authenticateHod(department: Department, credentials: { username: string; password: string }): Promise<Hod | null> {
+    const hod = await checkHodCredentials(department, credentials.username, credentials.password);
+    return hod ? JSON.parse(JSON.stringify(hod)) : null;
 }
 
 export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string }) {

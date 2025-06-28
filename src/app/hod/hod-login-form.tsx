@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { authenticateHod } from '@/app/actions';
-import type { Department } from '@/lib/types';
+import type { Department, Hod } from '@/lib/types';
 import {
   Form,
   FormControl,
@@ -23,7 +23,7 @@ import { UserCog, Loader2 } from 'lucide-react';
 
 interface HodLoginFormProps {
   department: Department;
-  onLoginSuccess: () => void;
+  onLoginSuccess: (hod: Hod) => void;
 }
 
 const formSchema = z.object({
@@ -43,14 +43,14 @@ export function HodLoginForm({ department, onLoginSuccess }: HodLoginFormProps) 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     try {
-      const isAuthenticated = await authenticateHod(department, values);
+      const hod = await authenticateHod(department, values);
 
-      if (isAuthenticated) {
+      if (hod) {
         toast({
           title: 'Login Successful',
-          description: `Welcome, HOD of ${department}.`,
+          description: `Welcome, ${hod.name}.`,
         });
-        onLoginSuccess();
+        onLoginSuccess(hod);
       } else {
         toast({
           variant: 'destructive',

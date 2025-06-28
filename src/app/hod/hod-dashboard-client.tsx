@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Loader2, LogOut } from 'lucide-react';
-import type { Department, LeaveRequest } from '@/lib/types';
+import type { Department, LeaveRequest, Hod } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { HodLoginForm } from './hod-login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
@@ -39,14 +39,16 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
   );
 }
 
-function AuthenticatedHodView({ department, onLogout }: { department: Department, onLogout: () => void }) {
+function AuthenticatedHodView({ hod, onLogout }: { hod: Hod, onLogout: () => void }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const { toast } = useToast();
+    const departmentAbbreviation = hod.department.match(/\(([^)]+)\)/)?.[1] || hod.department;
+
 
     const fetchRequests = () => {
         setIsLoading(true);
-        getFacultyLeaveRequests({ department }).then(data => {
+        getFacultyLeaveRequests({ department: hod.department }).then(data => {
             setRequests(data);
             setIsLoading(false);
         });
@@ -54,7 +56,7 @@ function AuthenticatedHodView({ department, onLogout }: { department: Department
 
     useEffect(() => {
         fetchRequests();
-    }, [department]);
+    }, [hod.department]);
 
     const handleAction = async (requestId: string, action: 'approve' | 'reject', remarks?: string) => {
         try {
@@ -87,7 +89,7 @@ function AuthenticatedHodView({ department, onLogout }: { department: Department
     return (
         <>
             <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-semibold">Welcome, HOD of {department}</h3>
+                <h3 className="text-xl font-semibold">Welcome, {hod.name} ({departmentAbbreviation} HOD)</h3>
                 <Button variant="outline" onClick={onLogout}>
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
@@ -107,10 +109,10 @@ function AuthenticatedHodView({ department, onLogout }: { department: Department
                 <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
               </TabsContent>
               <TabsContent value="analytics" className="mt-6">
-                <AnalyticsView department={department} />
+                <AnalyticsView department={hod.department} />
               </TabsContent>
               <TabsContent value="calendar" className="mt-6">
-                <LeaveCalendarView department={department} />
+                <LeaveCalendarView department={hod.department} />
               </TabsContent>
             </Tabs>
         </>
@@ -118,31 +120,41 @@ function AuthenticatedHodView({ department, onLogout }: { department: Department
 }
 
 export function HodDashboardClient({ department }: { department?: Department }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authenticatedHod, setAuthenticatedHod] = useState<Hod | null>(null);
   
   useEffect(() => {
     if (department) {
-      const authenticatedDept = sessionStorage.getItem('authenticated_hod_Department');
-      if (authenticatedDept === department) {
-        setIsAuthenticated(true);
+      const storedHodJSON = sessionStorage.getItem('authenticated_hod');
+      if (storedHodJSON) {
+        try {
+            const storedHod: Hod = JSON.parse(storedHodJSON);
+            if (storedHod.department === department) {
+                setAuthenticatedHod(storedHod);
+            } else {
+                // Clear previous HOD session if department changes
+                sessionStorage.removeItem('authenticated_hod');
+                setAuthenticatedHod(null);
+            }
+        } catch (e) {
+            sessionStorage.removeItem('authenticated_hod');
+            setAuthenticatedHod(null);
+        }
       } else {
-        setIsAuthenticated(false);
+        setAuthenticatedHod(null);
       }
     } else {
-      setIsAuthenticated(false);
+      setAuthenticatedHod(null);
     }
   }, [department]);
 
-  const handleLoginSuccess = () => {
-    if (department) {
-      sessionStorage.setItem('authenticated_hod_Department', department);
-      setIsAuthenticated(true);
-    }
+  const handleLoginSuccess = (hod: Hod) => {
+    sessionStorage.setItem('authenticated_hod', JSON.stringify(hod));
+    setAuthenticatedHod(hod);
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem('authenticated_hod_Department');
-    setIsAuthenticated(false);
+    sessionStorage.removeItem('authenticated_hod');
+    setAuthenticatedHod(null);
   };
 
   if (!department) {
@@ -156,9 +168,9 @@ export function HodDashboardClient({ department }: { department?: Department }) 
     );
   }
 
-  if (!isAuthenticated) {
+  if (!authenticatedHod) {
     return <HodLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedHodView department={department} onLogout={handleLogout} />;
+  return <AuthenticatedHodView hod={authenticatedHod} onLogout={handleLogout} />;
 }

@@ -54,3 +54,8 @@ export interface Faculty {
   totalLeaves: number;
   leavesUsed: number;
 }
+
+export interface Hod {
+  name: string;
+  department: Department;
+}
