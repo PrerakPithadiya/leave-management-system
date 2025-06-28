@@ -4,16 +4,16 @@
     "id": "CSE001",
     "name": "Dr. Rajesh Kumar",
     "username": "CSE001",
-    "password": "password123",
+    "password": "CSEPASS001",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 7
+    "leavesUsed": 12
   },
   {
     "id": "CSE002",
     "name": "Prof. Priya Sharma",
     "username": "CSE002",
-    "password": "password123",
+    "password": "CSEPASS002",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -22,7 +22,7 @@
     "id": "CSE003",
     "name": "Dr. Amit Singh",
     "username": "CSE003",
-    "password": "password123",
+    "password": "CSEPASS003",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 5
@@ -31,7 +31,7 @@
     "id": "CSE004",
     "name": "Prof. Sunita Patil",
     "username": "CSE004",
-    "password": "password123",
+    "password": "CSEPASS004",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 1
@@ -40,7 +40,7 @@
     "id": "CSE005",
     "name": "Dr. Vikram Rao",
     "username": "CSE005",
-    "password": "password123",
+    "password": "CSEPASS005",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 6
@@ -49,7 +49,7 @@
     "id": "CSE006",
     "name": "Prof. Anjali Mehta",
     "username": "CSE006",
-    "password": "password123",
+    "password": "CSEPASS006",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -58,7 +58,7 @@
     "id": "CSE007",
     "name": "Dr. Sandeep Joshi",
     "username": "CSE007",
-    "password": "password123",
+    "password": "CSEPASS007",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 1
@@ -67,7 +67,7 @@
     "id": "CSE008",
     "name": "Prof. Meera Desai",
     "username": "CSE008",
-    "password": "password123",
+    "password": "CSEPASS008",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 4
@@ -76,7 +76,7 @@
     "id": "CSE009",
     "name": "Dr. Harish Reddy",
     "username": "CSE009",
-    "password": "password123",
+    "password": "CSEPASS009",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -85,7 +85,7 @@
     "id": "CSE010",
     "name": "Prof. Pooja Nair",
     "username": "CSE010",
-    "password": "password123",
+    "password": "CSEPASS010",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -94,7 +94,7 @@
     "id": "ECE001",
     "name": "Dr. Anil Gupta",
     "username": "ECE001",
-    "password": "password123",
+    "password": "ECEPASS001",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -103,7 +103,7 @@
     "id": "ECE002",
     "name": "Prof. Kavita Reddy",
     "username": "ECE002",
-    "password": "password123",
+    "password": "ECEPASS002",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -112,7 +112,7 @@
     "id": "ECE003",
     "name": "Dr. Suresh Iyer",
     "username": "ECE003",
-    "password": "password123",
+    "password": "ECEPASS003",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 1
@@ -121,7 +121,7 @@
     "id": "ECE004",
     "name": "Prof. Gita Menon",
     "username": "ECE004",
-    "password": "password123",
+    "password": "ECEPASS004",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 3
@@ -130,7 +130,7 @@
     "id": "ECE005",
     "name": "Dr. Mohan Krishnan",
     "username": "ECE005",
-    "password": "password123",
+    "password": "ECEPASS005",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -139,7 +139,7 @@
     "id": "ECE006",
     "name": "Prof. Deepa Shah",
     "username": "ECE006",
-    "password": "password123",
+    "password": "ECEPASS006",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -148,7 +148,7 @@
     "id": "ECE007",
     "name": "Dr. Vijay Verma",
     "username": "ECE007",
-    "password": "password123",
+    "password": "ECEPASS007",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 1
@@ -157,7 +157,7 @@
     "id": "ECE008",
     "name": "Prof. Lakshmi Pillai",
     "username": "ECE008",
-    "password": "password123",
+    "password": "ECEPASS008",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -166,7 +166,7 @@
     "id": "ECE009",
     "name": "Dr. Arjun Bhat",
     "username": "ECE009",
-    "password": "password123",
+    "password": "ECEPASS009",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 3
@@ -175,7 +175,7 @@
     "id": "ECE010",
     "name": "Prof. Rekha Choudhury",
     "username": "ECE010",
-    "password": "password123",
+    "password": "ECEPASS010",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -184,7 +184,7 @@
     "id": "EEE001",
     "name": "Dr. Sanjay Patel",
     "username": "EEE001",
-    "password": "password123",
+    "password": "EEEPASS001",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -193,7 +193,7 @@
     "id": "EEE002",
     "name": "Prof. Malini Iyer",
     "username": "EEE002",
-    "password": "password123",
+    "password": "EEEPASS002",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -202,7 +202,7 @@
     "id": "EEE003",
     "name": "Dr. Bimal Das",
     "username": "EEE003",
-    "password": "password123",
+    "password": "EEEPASS003",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -211,7 +211,7 @@
     "id": "EEE004",
     "name": "Prof. Chitra Nair",
     "username": "EEE004",
-    "password": "password123",
+    "password": "EEEPASS004",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -220,7 +220,7 @@
     "id": "EEE005",
     "name": "Dr. Rakesh Sharma",
     "username": "EEE005",
-    "password": "password123",
+    "password": "EEEPASS005",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -229,7 +229,7 @@
     "id": "EEE006",
     "name": "Prof. Usha Rani",
     "username": "EEE006",
-    "password": "password123",
+    "password": "EEEPASS006",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -238,7 +238,7 @@
     "id": "EEE007",
     "name": "Dr. Deepak Kumar",
     "username": "EEE007",
-    "password": "password123",
+    "password": "EEEPASS007",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -247,7 +247,7 @@
     "id": "EEE008",
     "name": "Prof. Shanti Menon",
     "username": "EEE008",
-    "password": "password123",
+    "password": "EEEPASS008",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -256,7 +256,7 @@
     "id": "EEE009",
     "name": "Dr. Alok Nath",
     "username": "EEE009",
-    "password": "password123",
+    "password": "EEEPASS009",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -265,7 +265,7 @@
     "id": "EEE010",
     "name": "Prof. Parvathi Krishnan",
     "username": "EEE010",
-    "password": "password123",
+    "password": "EEEPASS010",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -274,7 +274,7 @@
     "id": "MECH001",
     "name": "Dr. Ashok Kumar",
     "username": "MECH001",
-    "password": "password123",
+    "password": "MECHPASS001",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 4
@@ -283,7 +283,7 @@
     "id": "MECH002",
     "name": "Prof. Vasudha Rao",
     "username": "MECH002",
-    "password": "password123",
+    "password": "MECHPASS002",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -292,7 +292,7 @@
     "id": "MECH003",
     "name": "Dr. Girish Chandra",
     "username": "MECH003",
-    "password": "password123",
+    "password": "MECHPASS003",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -301,7 +301,7 @@
     "id": "MECH004",
     "name": "Prof. Lalita Singh",
     "username": "MECH004",
-    "password": "password123",
+    "password": "MECHPASS004",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -310,7 +310,7 @@
     "id": "MECH005",
     "name": "Dr. Prakash Jain",
     "username": "MECH005",
-    "password": "password123",
+    "password": "MECHPASS005",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -319,7 +319,7 @@
     "id": "MECH006",
     "name": "Prof. Sarita Gupta",
     "username": "MECH006",
-    "password": "password123",
+    "password": "MECHPASS006",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 1
@@ -328,7 +328,7 @@
     "id": "MECH007",
     "name": "Dr. Murali Krishna",
     "username": "MECH007",
-    "password": "password123",
+    "password": "MECHPASS007",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -337,7 +337,7 @@
     "id": "MECH008",
     "name": "Prof. Indira Varma",
     "username": "MECH008",
-    "password": "password123",
+    "password": "MECHPASS008",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -346,7 +346,7 @@
     "id": "MECH009",
     "name": "Dr. Anand Mohan",
     "username": "MECH009",
-    "password": "password123",
+    "password": "MECHPASS009",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -355,7 +355,7 @@
     "id": "MECH010",
     "name": "Prof. Jyoti Mishra",
     "username": "MECH010",
-    "password": "password123",
+    "password": "MECHPASS010",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -364,7 +364,7 @@
     "id": "CIVIL001",
     "name": "Dr. Ramesh Gupta",
     "username": "CIVIL001",
-    "password": "password123",
+    "password": "CIVILPASS001",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -373,7 +373,7 @@
     "id": "CIVIL002",
     "name": "Prof. Anuradha Reddy",
     "username": "CIVIL002",
-    "password": "password123",
+    "password": "CIVILPASS002",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -382,7 +382,7 @@
     "id": "CIVIL003",
     "name": "Dr. Vinod Mehta",
     "username": "CIVIL003",
-    "password": "password123",
+    "password": "CIVILPASS003",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 4
@@ -391,7 +391,7 @@
     "id": "CIVIL004",
     "name": "Prof. Sumitra Devi",
     "username": "CIVIL004",
-    "password": "password123",
+    "password": "CIVILPASS004",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -400,7 +400,7 @@
     "id": "CIVIL005",
     "name": "Dr. Kishan Singh",
     "username": "CIVIL005",
-    "password": "password123",
+    "password": "CIVILPASS005",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -409,7 +409,7 @@
     "id": "CIVIL006",
     "name": "Prof. Bhavna Patel",
     "username": "CIVIL006",
-    "password": "password123",
+    "password": "CIVILPASS006",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -418,7 +418,7 @@
     "id": "CIVIL007",
     "name": "Dr. Tarun Sharma",
     "username": "CIVIL007",
-    "password": "password123",
+    "password": "CIVILPASS007",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -427,7 +427,7 @@
     "id": "CIVIL008",
     "name": "Prof. Madhavi Iyer",
     "username": "CIVIL008",
-    "password": "password123",
+    "password": "CIVILPASS008",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 2
@@ -436,7 +436,7 @@
     "id": "CIVIL009",
     "name": "Dr. Pradeep Verma",
     "username": "CIVIL009",
-    "password": "password123",
+    "password": "CIVILPASS009",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
@@ -445,9 +445,11 @@
     "id": "CIVIL010",
     "name": "Prof. Swati Joshi",
     "username": "CIVIL010",
-    "password": "password123",
+    "password": "CIVILPASS010",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
     "leavesUsed": 0
   }
 ]
+
+    

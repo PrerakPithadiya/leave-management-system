@@ -1,5 +1,19 @@
 [
   {
+    "facultyId": "CSE001",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-06-30T18:30:00.000Z",
+    "endDate": "2025-07-04T18:30:00.000Z",
+    "reason": "I have to visit to another college for taking viva.",
+    "region": "Junagadh",
+    "duration": 5,
+    "name": "Dr. Rajesh Kumar",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "53",
+    "createdAt": "2025-06-28T13:39:23.069Z",
+    "status": "Pending HOD Approval"
+  },
+  {
     "facultyId": "CIVIL003",
     "leaveType": "Compensatory Off",
     "startDate": "2025-06-27T18:30:00.000Z",
