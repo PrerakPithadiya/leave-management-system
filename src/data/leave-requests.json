@@ -128,8 +128,9 @@
     "duration": 1,
     "reason": "Migraine attack.",
     "region": "Not Specified",
-    "status": "Pending HOD Approval",
-    "createdAt": "2025-07-11T08:00:00.000Z"
+    "status": "Pending Principal Approval",
+    "createdAt": "2025-07-11T08:00:00.000Z",
+    "hodRemarks": "Approved. Please ensure all your classes and other responsibilities are covered during your sick leave for a smooth continuation of departmental activities."
   },
   {
     "id": "7",

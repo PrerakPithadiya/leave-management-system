@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { HodLoginForm } from './hod-login-form';
@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { AnalyticsView } from '@/components/analytics/analytics-view';
 import { LeaveCalendarView } from '@/components/calendar/leave-calendar-view';
+import { Button } from '@/components/ui/button';
 
 function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   if (requests.length === 0) {
@@ -38,7 +39,7 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
   );
 }
 
-function AuthenticatedHodView({ department }: { department: Department }) {
+function AuthenticatedHodView({ department, onLogout }: { department: Department, onLogout: () => void }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const { toast } = useToast();
@@ -84,26 +85,35 @@ function AuthenticatedHodView({ department }: { department: Department }) {
     const otherRequests = requests.filter(r => r.status !== 'Pending HOD Approval');
 
     return (
-        <Tabs defaultValue="pending">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
-            <TabsTrigger value="history">Department History</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="calendar">Calendar View</TabsTrigger>
-          </TabsList>
-          <TabsContent value="pending" className="mt-6">
-            <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
-          </TabsContent>
-          <TabsContent value="history" className="mt-6">
-            <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
-          </TabsContent>
-          <TabsContent value="analytics" className="mt-6">
-            <AnalyticsView department={department} />
-          </TabsContent>
-          <TabsContent value="calendar" className="mt-6">
-            <LeaveCalendarView department={department} />
-          </TabsContent>
-        </Tabs>
+        <>
+            <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-semibold">Welcome, HOD of {department}</h3>
+                <Button variant="outline" onClick={onLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Logout
+                </Button>
+            </div>
+            <Tabs defaultValue="pending">
+              <TabsList className="grid w-full grid-cols-4">
+                <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
+                <TabsTrigger value="history">Department History</TabsTrigger>
+                <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                <TabsTrigger value="calendar">Calendar View</TabsTrigger>
+              </TabsList>
+              <TabsContent value="pending" className="mt-6">
+                <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
+              </TabsContent>
+              <TabsContent value="history" className="mt-6">
+                <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
+              </TabsContent>
+              <TabsContent value="analytics" className="mt-6">
+                <AnalyticsView department={department} />
+              </TabsContent>
+              <TabsContent value="calendar" className="mt-6">
+                <LeaveCalendarView department={department} />
+              </TabsContent>
+            </Tabs>
+        </>
       );
 }
 
@@ -130,6 +140,11 @@ export function HodDashboardClient({ department }: { department?: Department }) 
     }
   };
 
+  const handleLogout = () => {
+    sessionStorage.removeItem('authenticated_hod_Department');
+    setIsAuthenticated(false);
+  };
+
   if (!department) {
     return (
       <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
@@ -145,5 +160,5 @@ export function HodDashboardClient({ department }: { department?: Department }) 
     return <HodLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedHodView department={department} />;
+  return <AuthenticatedHodView department={department} onLogout={handleLogout} />;
 }
