@@ -146,6 +146,7 @@ function RemarksSection({
         toDate: format(request.endDate, 'yyyy-MM-dd'),
         duration: request.duration,
         reason: request.reason,
+        role: role,
       });
       if (result.remark) {
         setRemarks(result.remark);

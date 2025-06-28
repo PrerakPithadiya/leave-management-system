@@ -1,2 +1,82 @@
-
-[]
+[
+  {
+    "facultyId": "ECE009",
+    "leaveType": "Earned Leave",
+    "startDate": "2025-12-08T18:30:00.000Z",
+    "endDate": "2025-12-08T18:30:00.000Z",
+    "reason": "fgggggggggggggggggg",
+    "duration": 1,
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "id": "6",
+    "createdAt": "2025-06-28T17:18:59.826Z",
+    "status": "Approved",
+    "hodRemarks": "Approved. Kindly ensure your responsibilities are taken care of during your absence to maintain a smooth workflow in the ECE department.",
+    "principalRemarks": "Approved. Kindly ensure your responsibilities are covered during your absence to maintain a seamless workflow in the ECE department."
+  },
+  {
+    "facultyId": "ECE009",
+    "leaveType": "Sick Leave",
+    "startDate": "2025-10-06T18:30:00.000Z",
+    "endDate": "2025-10-07T18:30:00.000Z",
+    "reason": "asasasasasas",
+    "duration": 2,
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "id": "5",
+    "createdAt": "2025-06-28T17:18:16.471Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "ECE009",
+    "leaveType": "Earned Leave",
+    "startDate": "2025-08-25T18:30:00.000Z",
+    "endDate": "2025-08-25T18:30:00.000Z",
+    "reason": "aasasaaaaaaaaaaaaaa",
+    "duration": 1,
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "id": "4",
+    "createdAt": "2025-06-28T17:16:39.785Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "ECE009",
+    "leaveType": "Compensatory Off",
+    "startDate": "2025-08-09T18:30:00.000Z",
+    "endDate": "2025-08-09T18:30:00.000Z",
+    "reason": "for this demo leave",
+    "duration": 1,
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "id": "3",
+    "createdAt": "2025-06-28T17:13:50.209Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "ECE009",
+    "leaveType": "Casual Leave",
+    "startDate": "2025-06-28T18:30:00.000Z",
+    "endDate": "2025-06-28T18:30:00.000Z",
+    "reason": "Casual leave for single day picnic with family. ",
+    "duration": 1,
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "id": "2",
+    "createdAt": "2025-06-28T17:12:06.418Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "ECE009",
+    "leaveType": "Sick Leave",
+    "startDate": "2025-06-27T18:30:00.000Z",
+    "endDate": "2025-06-27T18:30:00.000Z",
+    "reason": "Sick leave",
+    "duration": 1,
+    "name": "Dr. Arjun Bhat",
+    "department": "Electronics and Communication Engineering (ECE)",
+    "id": "1",
+    "createdAt": "2025-06-28T17:10:43.482Z",
+    "status": "Pending HOD Approval"
+  }
+]

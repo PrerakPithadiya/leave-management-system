@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -19,6 +20,7 @@ const SuggestRemarkInputSchema = z.object({
     toDate: z.string().describe('The end date of the leave request (YYYY-MM-DD).'),
     duration: z.number().describe('The total length of the leave in days.'),
     reason: z.string().describe('The reason for the leave request.'),
+    role: z.enum(['hod', 'principal']).describe('The role of the person approving the leave (HOD or Principal).'),
 });
 export type SuggestRemarkInput = z.infer<typeof SuggestRemarkInputSchema>;
 
@@ -36,18 +38,22 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are an expert HR manager. A manager is reviewing a leave request and needs to provide a remark. Based on the details below, generate a professional and courteous remark for APPROVING the leave request. The remark should be concise (1-2 sentences) and encourage the faculty member to ensure their responsibilities are covered.
+  prompt: `You are an AI assistant tasked with generating professional remarks for leave request approvals. The remark should be tailored to the role of the approver (HOD or Principal).
 
-Leave Request Details:
+**Approver Role:** {{role}}
+
+**Leave Request Details:**
 - Name: {{{name}}}
 - Department: {{{department}}}
 - Leave Type: {{{leaveType}}}
 - Dates: {{{fromDate}}} to {{{toDate}}} ({{duration}} days)
 - Reason: {{{reason}}}
 
-Example approval remark: "Approved. Please ensure that all responsibilities and commitments are adequately managed during your absence to facilitate a smooth workflow."
+**Instructions:**
+- **If the role is 'hod'**: Generate a remark that approves the request at the department level and forwards it for final approval. It should remind the faculty member to arrange for their duties to be covered. The tone should be encouraging but also emphasize departmental responsibility.
+- **If the role is 'principal'**: Generate a remark that gives the final approval. The tone should be formal and confirming.
 
-Generate a suitable remark.`,
+Generate a single, concise (1-2 sentences) remark suitable for the specified role.`,
 });
 
 
