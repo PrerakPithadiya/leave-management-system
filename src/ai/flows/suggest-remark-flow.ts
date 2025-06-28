@@ -38,22 +38,25 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are an AI assistant tasked with generating professional remarks for leave request approvals. The remark should be tailored to the role of the approver (HOD or Principal).
+  prompt: `You are an AI assistant. Your task is to write a professional remark for a leave request approval. The style of the remark depends on the approver's role.
 
-**Approver Role:** {{role}}
+**Approver's Role:** {{role}}
 
 **Leave Request Details:**
-- Name: {{{name}}}
+- Faculty Name: {{{name}}}
 - Department: {{{department}}}
 - Leave Type: {{{leaveType}}}
-- Dates: {{{fromDate}}} to {{{toDate}}} ({{duration}} days)
+- Dates: {{{fromDate}}} to {{{toDate}}}
+- Duration: {{duration}} days
 - Reason: {{{reason}}}
 
-**Instructions:**
-- **If the role is 'hod'**: Generate a remark that approves the request at the department level and forwards it for final approval. It should remind the faculty member to arrange for their duties to be covered. The tone should be encouraging but also emphasize departmental responsibility.
-- **If the role is 'principal'**: Generate a remark that gives the final approval. The tone should be formal and confirming.
+**Your Task:**
+Based on the **Approver's Role**, write a single, concise (1-2 sentences) remark.
 
-Generate a single, concise (1-2 sentences) remark suitable for the specified role.`,
+*   **If the Approver's Role is 'hod'**: Your remark must approve the request at the department level and state that it is being forwarded for final approval. It should also include a polite reminder for the faculty member to arrange for their duties to be covered.
+*   **If the Approver's Role is 'principal'**: Your remark must give the final, formal approval for the request.
+
+Do not include any other information, just the remark itself.`,
 });
 
 
