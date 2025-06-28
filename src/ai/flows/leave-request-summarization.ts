@@ -19,7 +19,6 @@ const SummarizeLeaveRequestInputSchema = z.object({
   fromDate: z.string().describe('The start date of the leave request (YYYY-MM-DD).'),
   toDate: z.string().describe('The end date of the leave request (YYYY-MM-DD).'),
   duration: z.number().describe('The total length of the leave in days.'),
-  region: z.string().describe('The geographical region for the leave.'),
   reason: z.string().describe('The reason for the leave request.'),
   status: z.string().describe('The current status of the leave request.'),
   hodRemark: z.string().describe('Remarks from the Head of Department (HOD).').optional(),
@@ -40,7 +39,7 @@ const prompt = ai.definePrompt({
   name: 'summarizeLeaveRequestPrompt',
   input: {schema: SummarizeLeaveRequestInputSchema},
   output: {schema: SummarizeLeaveRequestOutputSchema},
-  prompt: `You are an AI assistant that summarizes leave requests for faculty members.  Your goal is to provide a concise and informative summary that captures the key details of the request, including the faculty member's name and ID, the type of leave, the duration (from and to dates), total days, region, and the reason for the leave.  Also include any remarks from the HOD or Principal, if available.  The summary should be no more than three sentences.
+  prompt: `You are an AI assistant that summarizes leave requests for faculty members.  Your goal is to provide a concise and informative summary that captures the key details of the request, including the faculty member's name and ID, the type of leave, the duration (from and to dates), total days, and the reason for the leave.  Also include any remarks from the HOD or Principal, if available.  The summary should be no more than three sentences.
 
 Here are the details of the leave request:
 
@@ -50,7 +49,6 @@ Leave Type: {{{leaveType}}}
 From Date: {{{fromDate}}}
 To Date: {{{toDate}}}
 Duration: {{{duration}}} days
-Region: {{{region}}}
 Reason: {{{reason}}}
 Status: {{{status}}}
 HOD Remark: {{{hodRemark}}}

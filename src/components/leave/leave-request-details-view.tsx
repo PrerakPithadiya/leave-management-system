@@ -15,7 +15,6 @@ import {
   Sparkles,
   Clipboard,
   Trash2,
-  MapPin,
   Hourglass,
   Wand2,
 } from 'lucide-react';
@@ -63,7 +62,6 @@ function AISummary({ request }: { request: LeaveRequest }) {
             fromDate: format(request.startDate, 'yyyy-MM-dd'),
             toDate: format(request.endDate, 'yyyy-MM-dd'),
             duration: request.duration,
-            region: request.region,
             reason: request.reason,
             status: request.status,
             hodRemark: request.hodRemarks || '',
@@ -239,7 +237,6 @@ export function LeaveRequestDetailsView({ request, role, onAction, onClose }: Le
         <DetailItem icon={<User />} label="Faculty Name" value={request.name} />
         <DetailItem icon={<Building />} label="Department" value={request.department} />
         <DetailItem icon={<Tag />} label="Leave Type" value={request.leaveType} />
-        <DetailItem icon={<MapPin />} label="Region" value={request.region} />
         <DetailItem
           icon={<Calendar />}
           label="Leave Dates"

@@ -56,7 +56,6 @@ export async function addRequest(data: {
   startDate: string;
   endDate: string;
   reason: string;
-  region: string;
 }) {
   const faculty = await getFacultyById(data.facultyId);
   if (!faculty) {

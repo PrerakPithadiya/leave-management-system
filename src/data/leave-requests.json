@@ -444,9 +444,10 @@
     "duration": 2,
     "reason": "Dental surgery.",
     "region": "Not Specified",
-    "status": "Pending Principal Approval",
+    "status": "Approved",
     "hodRemarks": "Approved. Get well soon.",
-    "createdAt": "2025-07-19T14:00:00.000Z"
+    "createdAt": "2025-07-19T14:00:00.000Z",
+    "principalRemarks": "Approved. Wishing you a speedy recovery, Prof. Rao. Kindly ensure your MECH responsibilities are covered during your absence."
   },
   {
     "id": "28",

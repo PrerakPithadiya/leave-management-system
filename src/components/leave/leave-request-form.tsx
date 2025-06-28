@@ -45,7 +45,6 @@ const formSchema = z.object({
     path: ['from'],
   }),
   reason: z.string().min(10, { message: 'Reason must be at least 10 characters.' }).max(500),
-  region: z.string().min(2, { message: 'Region must be at least 2 characters.' }),
 });
 
 export type LeaveRequestFormValues = z.infer<typeof formSchema>;
@@ -72,7 +71,6 @@ export function LeaveRequestForm({ faculty, onFinished }: { faculty: Faculty; on
     resolver: zodResolver(formSchema),
     defaultValues: {
       reason: '',
-      region: '',
     },
   });
 
@@ -85,7 +83,6 @@ export function LeaveRequestForm({ faculty, onFinished }: { faculty: Faculty; on
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
         reason: values.reason,
-        region: values.region,
       });
       toast({
         title: 'Request Submitted',
@@ -182,19 +179,6 @@ export function LeaveRequestForm({ faculty, onFinished }: { faculty: Faculty; on
               <FormLabel>Reason</FormLabel>
               <FormControl>
                 <Textarea placeholder="Please provide a reason for your leave..." {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="region"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Region</FormLabel>
-              <FormControl>
-                <Input placeholder="e.g., City, State or Country" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
