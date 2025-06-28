@@ -6,10 +6,10 @@ import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flo
 import { suggestRemark, type SuggestRemarkInput } from '@/ai/flows/suggest-remark-flow';
 import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests } from '@/lib/store';
 import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
-import type { LeaveType, LeaveStatus, Department, Faculty, Hod } from '@/lib/types';
+import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, startOfMonth } from 'date-fns';
-import { checkFacultyCredentials, checkHodCredentials } from '@/lib/auth';
+import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials } from '@/lib/auth';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
@@ -19,6 +19,11 @@ export async function authenticateFaculty(credentials: { username: string; passw
 export async function authenticateHod(department: Department, credentials: { username: string; password: string }): Promise<Hod | null> {
     const hod = await checkHodCredentials(department, credentials.username, credentials.password);
     return hod ? JSON.parse(JSON.stringify(hod)) : null;
+}
+
+export async function authenticatePrincipal(department: Department, credentials: { username: string; password: string }): Promise<Principal | null> {
+    const principal = await checkPrincipalCredentials(department, credentials.username, credentials.password);
+    return principal ? JSON.parse(JSON.stringify(principal)) : null;
 }
 
 export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string }) {

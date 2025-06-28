@@ -59,3 +59,7 @@ export interface Hod {
   name: string;
   department: Department;
 }
+
+export interface Principal {
+  name: string;
+}

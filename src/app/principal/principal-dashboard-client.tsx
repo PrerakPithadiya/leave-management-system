@@ -2,15 +2,16 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Loader2 } from 'lucide-react';
-import type { Department, LeaveRequest, LeaveStatus } from '@/lib/types';
+import { Loader2, LogOut } from 'lucide-react';
+import type { Department, LeaveRequest, LeaveStatus, Principal } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
-import { LoginForm } from '@/app/faculty/login-form';
+import { PrincipalLoginForm } from './principal-login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { AnalyticsView } from '@/components/analytics/analytics-view';
 import { LeaveCalendarView } from '@/components/calendar/leave-calendar-view';
+import { Button } from '@/components/ui/button';
 
 function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   if (requests.length === 0) {
@@ -38,7 +39,7 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
   );
 }
 
-function AuthenticatedPrincipalView({ department }: { department: Department }) {
+function AuthenticatedPrincipalView({ principal, department, onLogout }: { principal: Principal, department: Department, onLogout: () => void }) {
   const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
@@ -86,50 +87,74 @@ function AuthenticatedPrincipalView({ department }: { department: Department }) 
   const otherRequests = requests.filter(r => r.status !== 'Pending Principal Approval');
 
   return (
-    <Tabs defaultValue="pending">
-      <TabsList className="grid w-full grid-cols-4">
-        <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
-        <TabsTrigger value="history">All Leave History</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
-        <TabsTrigger value="calendar">Calendar View</TabsTrigger>
-      </TabsList>
-      <TabsContent value="pending" className="mt-6">
-        <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
-      </TabsContent>
-      <TabsContent value="history" className="mt-6">
-        <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
-      </TabsContent>
-      <TabsContent value="analytics" className="mt-6">
-         <AnalyticsView department={department} />
-      </TabsContent>
-      <TabsContent value="calendar" className="mt-6">
-        <LeaveCalendarView department={department} />
-      </TabsContent>
-    </Tabs>
+      <>
+        <div className="flex items-center justify-between mb-6">
+            <h3 className="text-xl font-semibold">Welcome, {principal.name} (Principal)</h3>
+            <Button variant="outline" onClick={onLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+            </Button>
+        </div>
+        <Tabs defaultValue="pending">
+        <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
+            <TabsTrigger value="history">All Leave History</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="calendar">Calendar View</TabsTrigger>
+        </TabsList>
+        <TabsContent value="pending" className="mt-6">
+            <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
+        </TabsContent>
+        <TabsContent value="history" className="mt-6">
+            <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
+        </TabsContent>
+        <TabsContent value="analytics" className="mt-6">
+            <AnalyticsView department={department} />
+        </TabsContent>
+        <TabsContent value="calendar" className="mt-6">
+            <LeaveCalendarView department={department} />
+        </TabsContent>
+        </Tabs>
+    </>
   );
 }
 
 export function PrincipalDashboardClient({ department }: { department?: Department }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authenticatedPrincipal, setAuthenticatedPrincipal] = useState<Principal | null>(null);
   
   useEffect(() => {
     if (department) {
-      const authenticatedDept = sessionStorage.getItem('authenticated_principal_Department');
-      if (authenticatedDept === department) {
-        setIsAuthenticated(true);
+      const storedPrincipalJSON = sessionStorage.getItem('authenticated_principal');
+      const storedDepartment = sessionStorage.getItem('authenticated_principal_department');
+      if (storedPrincipalJSON && storedDepartment === department) {
+        try {
+            const storedPrincipal: Principal = JSON.parse(storedPrincipalJSON);
+            setAuthenticatedPrincipal(storedPrincipal);
+        } catch (e) {
+            sessionStorage.removeItem('authenticated_principal');
+            sessionStorage.removeItem('authenticated_principal_department');
+            setAuthenticatedPrincipal(null);
+        }
       } else {
-        setIsAuthenticated(false);
+        setAuthenticatedPrincipal(null);
       }
     } else {
-      setIsAuthenticated(false);
+      setAuthenticatedPrincipal(null);
     }
   }, [department]);
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (principal: Principal) => {
+    sessionStorage.setItem('authenticated_principal', JSON.stringify(principal));
     if (department) {
-      sessionStorage.setItem('authenticated_principal_Department', department);
-      setIsAuthenticated(true);
+      sessionStorage.setItem('authenticated_principal_department', department);
     }
+    setAuthenticatedPrincipal(principal);
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem('authenticated_principal');
+    sessionStorage.removeItem('authenticated_principal_department');
+    setAuthenticatedPrincipal(null);
   };
 
   if (!department) {
@@ -143,9 +168,9 @@ export function PrincipalDashboardClient({ department }: { department?: Departme
     );
   }
 
-  if (!isAuthenticated) {
-    return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
+  if (!authenticatedPrincipal) {
+    return <PrincipalLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedPrincipalView department={department} />;
+  return <AuthenticatedPrincipalView principal={authenticatedPrincipal} department={department} onLogout={handleLogout} />;
 }
