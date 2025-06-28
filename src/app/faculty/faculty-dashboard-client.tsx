@@ -2,12 +2,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, Faculty } from '@/lib/types';
 import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
 import { LoginForm } from './login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { NewLeaveRequestDialog } from './new-leave-request-dialog';
+import { Button } from '@/components/ui/button';
 
 function LeaveRequestList({ requests }: { requests: LeaveRequest[] }) {
     if (requests.length === 0) {
@@ -36,7 +37,7 @@ function LeaveRequestList({ requests }: { requests: LeaveRequest[] }) {
     );
 }
 
-function AuthenticatedView({ faculty }: { faculty: Faculty }) {
+function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: () => void; }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -55,7 +56,13 @@ function AuthenticatedView({ faculty }: { faculty: Faculty }) {
         <>
             <div className="flex items-center justify-between">
                 <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
-                <NewLeaveRequestDialog faculty={faculty} />
+                <div className="flex items-center gap-2">
+                    <NewLeaveRequestDialog faculty={faculty} />
+                    <Button variant="outline" onClick={onLogout}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Logout
+                    </Button>
+                </div>
             </div>
             <div className="mt-6">
                 {requests && <LeaveRequestList requests={requests} />}
@@ -96,6 +103,12 @@ export function FacultyDashboardClient({ department }: { department?: Department
     setAuthenticatedFaculty(faculty);
   };
 
+  const handleLogout = () => {
+    sessionStorage.removeItem('authenticated_faculty_Id');
+    sessionStorage.removeItem('authenticated_faculty_Department');
+    setAuthenticatedFaculty(null);
+  };
+
   if (isLoading) {
       return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
   }
@@ -115,5 +128,5 @@ export function FacultyDashboardClient({ department }: { department?: Department
     return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedView faculty={authenticatedFaculty} />;
+  return <AuthenticatedView faculty={authenticatedFaculty} onLogout={handleLogout} />;
 }
