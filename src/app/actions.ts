@@ -63,7 +63,7 @@ export async function addRequest(data: {
   }
 
   const startDate = new Date(data.startDate);
-  const endDate = new new Date(data.endDate);
+  const endDate = new Date(data.endDate);
 
   if (getMonth(startDate) !== getMonth(endDate)) {
     throw new Error('Leave requests cannot span across multiple months. Please submit separate requests.');
