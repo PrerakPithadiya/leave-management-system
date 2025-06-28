@@ -48,6 +48,8 @@ export interface LeaveRequest {
 export interface Faculty {
   id: string;
   name: string;
+  username: string;
+  password: string;
   department: Department;
   totalLeaves: number;
   leavesUsed: number;

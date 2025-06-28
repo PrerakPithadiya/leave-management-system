@@ -159,8 +159,9 @@
     "duration": 2,
     "reason": "External examiner duties.",
     "region": "Not Specified",
-    "status": "Pending HOD Approval",
-    "createdAt": "2025-07-20T18:00:00.000Z"
+    "status": "Pending Principal Approval",
+    "createdAt": "2025-07-20T18:00:00.000Z",
+    "hodRemarks": "Approved. Kindly ensure all your duties are covered during your absence for a seamless operation of department activities."
   },
   {
     "id": "10",

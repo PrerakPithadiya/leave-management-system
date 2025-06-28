@@ -1,14 +1,24 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
-import type { Department, LeaveRequest } from '@/lib/types';
-import { getFacultyLeaveRequests } from '@/app/actions';
+import type { Department, LeaveRequest, Faculty } from '@/lib/types';
+import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
 import { LoginForm } from './login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { NewLeaveRequestDialog } from './new-leave-request-dialog';
 
 function LeaveRequestList({ requests }: { requests: LeaveRequest[] }) {
+    if (requests.length === 0) {
+        return (
+          <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
+            <h3 className="text-xl font-semibold">No Leave Requests Found</h3>
+            <p className="text-muted-foreground mt-2">You have not submitted any leave requests yet.</p>
+          </div>
+        );
+    }
+    
     // Dates are now strings, so we need to convert them back to Date objects for formatting.
     const parsedRequests = requests.map(r => ({
         ...r,
@@ -17,34 +27,25 @@ function LeaveRequestList({ requests }: { requests: LeaveRequest[] }) {
         createdAt: new Date(r.createdAt),
     }))
 
-  if (parsedRequests.length === 0) {
     return (
-      <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
-        <h3 className="text-xl font-semibold">No Leave Requests Found</h3>
-        <p className="text-muted-foreground mt-2">There are no leave requests in this department.</p>
-      </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {parsedRequests.map((request) => (
+            <LeaveRequestCard key={request.id} request={request} role="faculty" />
+        ))}
+        </div>
     );
-  }
-
-  return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {parsedRequests.map((request) => (
-        <LeaveRequestCard key={request.id} request={request} role="faculty" />
-      ))}
-    </div>
-  );
 }
 
-function AuthenticatedView({ department }: { department: Department }) {
+function AuthenticatedView({ faculty }: { faculty: Faculty }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        getFacultyLeaveRequests(department).then(data => {
+        getFacultyLeaveRequests({ facultyId: faculty.id }).then(data => {
             setRequests(data);
             setIsLoading(false);
         });
-    }, [department]);
+    }, [faculty.id]);
 
     if (isLoading) {
         return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
@@ -52,8 +53,9 @@ function AuthenticatedView({ department }: { department: Department }) {
 
     return (
         <>
-            <div className="flex items-center justify-end">
-                <NewLeaveRequestDialog department={department} />
+            <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
+                <NewLeaveRequestDialog faculty={faculty} />
             </div>
             <div className="mt-6">
                 {requests && <LeaveRequestList requests={requests} />}
@@ -63,27 +65,40 @@ function AuthenticatedView({ department }: { department: Department }) {
 }
 
 export function FacultyDashboardClient({ department }: { department?: Department }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authenticatedFaculty, setAuthenticatedFaculty] = useState<Faculty | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
+    setIsLoading(true);
     if (department) {
-      const authenticatedDept = sessionStorage.getItem('authenticated_faculty_Department');
-      if (authenticatedDept === department) {
-        setIsAuthenticated(true);
+      const storedFacultyId = sessionStorage.getItem('authenticated_faculty_Id');
+      const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
+      if (storedFacultyId && storedDepartment === department) {
+        getFacultyDataAction(storedFacultyId).then(faculty => {
+            if (faculty) {
+                setAuthenticatedFaculty(faculty);
+            }
+            setIsLoading(false);
+        })
       } else {
-        setIsAuthenticated(false);
+        setAuthenticatedFaculty(null);
+        setIsLoading(false);
       }
     } else {
-      setIsAuthenticated(false);
+      setAuthenticatedFaculty(null);
+      setIsLoading(false);
     }
   }, [department]);
 
-  const handleLoginSuccess = () => {
-    if (department) {
-      sessionStorage.setItem('authenticated_faculty_Department', department);
-      setIsAuthenticated(true);
-    }
+  const handleLoginSuccess = (faculty: Faculty) => {
+    sessionStorage.setItem('authenticated_faculty_Id', faculty.id);
+    sessionStorage.setItem('authenticated_faculty_Department', faculty.department);
+    setAuthenticatedFaculty(faculty);
   };
+
+  if (isLoading) {
+      return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+  }
 
   if (!department) {
     return (
@@ -96,9 +111,9 @@ export function FacultyDashboardClient({ department }: { department?: Department
     );
   }
 
-  if (!isAuthenticated) {
+  if (!authenticatedFaculty) {
     return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedView department={department} />;
+  return <AuthenticatedView faculty={authenticatedFaculty} />;
 }

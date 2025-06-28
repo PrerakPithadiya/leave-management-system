@@ -9,10 +9,16 @@ import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/li
 import type { LeaveType, LeaveStatus, Department, Faculty } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, startOfMonth } from 'date-fns';
+import { checkFacultyCredentials } from '@/lib/auth';
 
-export async function getFacultyLeaveRequests(department: Department) {
+export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
+    const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
+    return faculty ? JSON.parse(JSON.stringify(faculty)) : null;
+}
+
+export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string }) {
   noStore();
-  const requests = await getLeaveRequests({ department });
+  const requests = await getLeaveRequests(filters);
   return JSON.parse(JSON.stringify(requests));
 }
 

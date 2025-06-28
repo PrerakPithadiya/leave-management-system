@@ -45,7 +45,7 @@ function AuthenticatedHodView({ department }: { department: Department }) {
 
     const fetchRequests = () => {
         setIsLoading(true);
-        getFacultyLeaveRequests(department).then(data => {
+        getFacultyLeaveRequests({ department }).then(data => {
             setRequests(data);
             setIsLoading(false);
         });

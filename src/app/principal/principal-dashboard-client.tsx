@@ -45,8 +45,8 @@ function AuthenticatedPrincipalView({ department }: { department: Department }) 
 
   const fetchRequests = () => {
     setIsLoading(true);
-    getFacultyLeaveRequests(department).then(data => {
-        const visibleStatuses: LeaveStatus[] = ['Pending Principal Approval', 'Approved', 'Rejected by Principal', 'Rejected by HOD'];
+    getFacultyLeaveRequests({ department }).then(data => {
+        const visibleStatuses: LeaveStatus[] = ['Pending Principal Approval', 'Approved', 'Rejected by Principal'];
         const visibleRequests = data.filter(r => visibleStatuses.includes(r.status));
         setRequests(visibleRequests);
         setIsLoading(false);

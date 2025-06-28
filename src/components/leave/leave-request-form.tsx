@@ -27,14 +27,13 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
-import { addRequest, getFacultyByDepartmentAction, getFacultyDataAction } from '@/app/actions';
-import { useEffect, useState } from 'react';
-import { leaveTypes, type Department, type Faculty } from '@/lib/types';
+import { addRequest } from '@/app/actions';
+import { useState } from 'react';
+import { leaveTypes, type Faculty } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Input } from '@/components/ui/input';
 
 const formSchema = z.object({
-  facultyId: z.string({ required_error: 'Please select your name.' }),
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
     required_error: 'You need to select a leave type.',
   }),
@@ -51,15 +50,13 @@ const formSchema = z.object({
 
 export type LeaveRequestFormValues = z.infer<typeof formSchema>;
 
-function LeaveBalanceIndicator({ faculty }: { faculty: Faculty | null }) {
-    if (!faculty) return null;
-
+function LeaveBalanceIndicator({ faculty }: { faculty: Faculty }) {
     const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
 
     return (
         <Alert>
             <Info className="h-4 w-4" />
-            <AlertTitle>Leave Balance</AlertTitle>
+            <AlertTitle>Your Leave Balance</AlertTitle>
             <AlertDescription>
                 You have <strong>{remainingLeaves} / {faculty.totalLeaves}</strong> leaves remaining for this academic year.
             </AlertDescription>
@@ -67,19 +64,9 @@ function LeaveBalanceIndicator({ faculty }: { faculty: Faculty | null }) {
     )
 }
 
-export function LeaveRequestForm({ department, onFinished }: { department: Department; onFinished: () => void }) {
+export function LeaveRequestForm({ faculty, onFinished }: { faculty: Faculty; onFinished: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  const [facultyList, setFacultyList] = useState<Faculty[]>([]);
-  const [selectedFaculty, setSelectedFaculty] = useState<Faculty | null>(null);
-  const [isLoadingFaculty, setIsLoadingFaculty] = useState(true);
-
-  useEffect(() => {
-    setIsLoadingFaculty(true);
-    getFacultyByDepartmentAction(department)
-        .then(setFacultyList)
-        .finally(() => setIsLoadingFaculty(false));
-  }, [department]);
 
   const form = useForm<LeaveRequestFormValues>({
     resolver: zodResolver(formSchema),
@@ -89,21 +76,11 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
     },
   });
 
-  const handleFacultyChange = async (facultyId: string) => {
-    form.setValue('facultyId', facultyId);
-    if (facultyId) {
-        const faculty = await getFacultyDataAction(facultyId);
-        setSelectedFaculty(faculty || null);
-    } else {
-        setSelectedFaculty(null);
-    }
-  }
-
   async function onSubmit(values: LeaveRequestFormValues) {
     setIsSubmitting(true);
     try {
       await addRequest({
-        facultyId: values.facultyId,
+        facultyId: faculty.id,
         leaveType: values.leaveType,
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
@@ -129,28 +106,7 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <FormField
-          control={form.control}
-          name="facultyId"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Full Name</FormLabel>
-              <Select onValueChange={handleFacultyChange} defaultValue={field.value} disabled={isLoadingFaculty}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder={isLoadingFaculty ? "Loading faculty..." : "Select your name"} />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {facultyList.map(faculty => <SelectItem key={faculty.id} value={faculty.id}>{faculty.name}</SelectItem>)}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        
-        {selectedFaculty && <LeaveBalanceIndicator faculty={selectedFaculty} />}
+        <LeaveBalanceIndicator faculty={faculty} />
 
         <FormField
           control={form.control}
@@ -244,7 +200,7 @@ export function LeaveRequestForm({ department, onFinished }: { department: Depar
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full" disabled={isSubmitting || !selectedFaculty}>
+        <Button type="submit" className="w-full" disabled={isSubmitting}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Submit Request
         </Button>
