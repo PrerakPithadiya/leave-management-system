@@ -9,11 +9,15 @@ import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/li
 import type { LeaveType, LeaveStatus, Department, Faculty } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, startOfMonth } from 'date-fns';
-import { checkFacultyCredentials } from '@/lib/auth';
+import { checkFacultyCredentials, checkHodCredentials } from '@/lib/auth';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
     return faculty ? JSON.parse(JSON.stringify(faculty)) : null;
+}
+
+export async function authenticateHod(department: Department, credentials: { username: string; password: string }): Promise<boolean> {
+    return await checkHodCredentials(department, credentials.username, credentials.password);
 }
 
 export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string }) {

@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
 import type { Department, LeaveRequest } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
-import { LoginForm } from '@/app/faculty/login-form';
+import { HodLoginForm } from './hod-login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
@@ -142,7 +142,7 @@ export function HodDashboardClient({ department }: { department?: Department }) 
   }
 
   if (!isAuthenticated) {
-    return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
+    return <HodLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
   return <AuthenticatedHodView department={department} />;
