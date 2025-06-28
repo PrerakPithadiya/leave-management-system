@@ -1,5 +1,31 @@
 [
   {
+    "facultyId": "CSE007",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-07-31T18:30:00.000Z",
+    "endDate": "2025-07-31T18:30:00.000Z",
+    "reason": "klkllkkkkkkkkkkkkk",
+    "duration": 1,
+    "name": "Dr. Sandeep Joshi",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "55",
+    "createdAt": "2025-06-28T16:26:25.478Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "CSE007",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-06-30T18:30:00.000Z",
+    "endDate": "2025-06-30T18:30:00.000Z",
+    "reason": "Another college visit.",
+    "duration": 1,
+    "name": "Dr. Sandeep Joshi",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "54",
+    "createdAt": "2025-06-28T16:25:08.105Z",
+    "status": "Pending HOD Approval"
+  },
+  {
     "facultyId": "CSE001",
     "leaveType": "Duty Leave",
     "startDate": "2025-06-30T18:30:00.000Z",
