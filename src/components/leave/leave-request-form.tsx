@@ -55,9 +55,10 @@ function LeaveBalanceIndicator({ faculty }: { faculty: Faculty }) {
     return (
         <Alert>
             <Info className="h-4 w-4" />
-            <AlertTitle>Your Leave Balance</AlertTitle>
+            <AlertTitle>Your Leave Policy</AlertTitle>
             <AlertDescription>
-                You have <strong>{remainingLeaves} / {faculty.totalLeaves}</strong> leaves remaining for this academic year.
+                <p>You have <strong>{remainingLeaves} / {faculty.totalLeaves}</strong> leaves remaining for the year.</p>
+                <p className="text-xs mt-1">You may take a maximum of 2 days of leave per month.</p>
             </AlertDescription>
         </Alert>
     )

@@ -8,7 +8,7 @@ import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeave
 import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
 import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
-import { differenceInCalendarDays, subMonths, format, startOfMonth } from 'date-fns';
+import { differenceInCalendarDays, subMonths, format, startOfMonth, getMonth } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials } from '@/lib/auth';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
@@ -63,16 +63,43 @@ export async function addRequest(data: {
   }
 
   const startDate = new Date(data.startDate);
-  const endDate = new Date(data.endDate);
+  const endDate = new new Date(data.endDate);
+
+  if (getMonth(startDate) !== getMonth(endDate)) {
+    throw new Error('Leave requests cannot span across multiple months. Please submit separate requests.');
+  }
+
   const duration = differenceInCalendarDays(endDate, startDate) + 1;
-  const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
 
   if (duration <= 0) {
     throw new Error('End date must be after or the same as the start date.');
   }
+  
+  if (duration > 2) {
+    throw new Error('You cannot request more than 2 days of leave in a single request.');
+  }
 
+  const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
   if (duration > remainingLeaves) {
-    throw new Error(`You only have ${remainingLeaves} leaves remaining. You cannot request ${duration} days.`);
+    throw new Error(`You only have ${remainingLeaves} leaves remaining for the year. You cannot request ${duration} days.`);
+  }
+
+  const allFacultyRequests = await getLeaveRequests({ facultyId: data.facultyId });
+  const requestMonth = getMonth(startDate);
+  const requestYear = startDate.getFullYear();
+
+  const leavesInMonth = allFacultyRequests
+    .filter(req => {
+        if (req.status.startsWith('Rejected') || req.status === 'Withdrawn') {
+            return false;
+        }
+        const reqDate = new Date(req.startDate);
+        return getMonth(reqDate) === requestMonth && reqDate.getFullYear() === requestYear;
+    })
+    .reduce((total, req) => total + req.duration, 0);
+
+  if (leavesInMonth + duration > 2) {
+      throw new Error(`You can only take a maximum of 2 leave days per month. You have already taken/requested ${leavesInMonth} days this month.`);
   }
 
   await addLeaveRequest({

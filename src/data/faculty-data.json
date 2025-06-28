@@ -7,7 +7,7 @@
     "password": "CSEPASS001",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 12
+    "leavesUsed": 0
   },
   {
     "id": "CSE002",
@@ -25,7 +25,7 @@
     "password": "CSEPASS003",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 5
+    "leavesUsed": 0
   },
   {
     "id": "CSE004",
@@ -34,7 +34,7 @@
     "password": "CSEPASS004",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 0
   },
   {
     "id": "CSE005",
@@ -43,7 +43,7 @@
     "password": "CSEPASS005",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 6
+    "leavesUsed": 0
   },
   {
     "id": "CSE006",
@@ -61,7 +61,7 @@
     "password": "CSEPASS007",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 0
   },
   {
     "id": "CSE008",
@@ -70,7 +70,7 @@
     "password": "CSEPASS008",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 0
   },
   {
     "id": "CSE009",
@@ -88,7 +88,7 @@
     "password": "CSEPASS010",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "ECE001",
@@ -97,7 +97,7 @@
     "password": "ECEPASS001",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "ECE002",
@@ -115,7 +115,7 @@
     "password": "ECEPASS003",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 0
   },
   {
     "id": "ECE004",
@@ -124,7 +124,7 @@
     "password": "ECEPASS004",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 3
+    "leavesUsed": 0
   },
   {
     "id": "ECE005",
@@ -133,7 +133,7 @@
     "password": "ECEPASS005",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "ECE006",
@@ -151,7 +151,7 @@
     "password": "ECEPASS007",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 0
   },
   {
     "id": "ECE008",
@@ -169,7 +169,7 @@
     "password": "ECEPASS009",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 3
+    "leavesUsed": 0
   },
   {
     "id": "ECE010",
@@ -187,7 +187,7 @@
     "password": "EEEPASS001",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "EEE002",
@@ -214,7 +214,7 @@
     "password": "EEEPASS004",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "EEE005",
@@ -241,7 +241,7 @@
     "password": "EEEPASS007",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "EEE008",
@@ -277,7 +277,7 @@
     "password": "MECHPASS001",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 0
   },
   {
     "id": "MECH002",
@@ -322,7 +322,7 @@
     "password": "MECHPASS006",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 0
   },
   {
     "id": "MECH007",
@@ -358,7 +358,7 @@
     "password": "MECHPASS010",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "CIVIL001",
@@ -367,7 +367,7 @@
     "password": "CIVILPASS001",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "CIVIL002",
@@ -385,7 +385,7 @@
     "password": "CIVILPASS003",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 0
   },
   {
     "id": "CIVIL004",
@@ -430,7 +430,7 @@
     "password": "CIVILPASS008",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 0
   },
   {
     "id": "CIVIL009",
@@ -451,5 +451,3 @@
     "leavesUsed": 0
   }
 ]
-
-    
