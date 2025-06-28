@@ -25,7 +25,8 @@
     "department": "Electronics and Communication Engineering (ECE)",
     "id": "5",
     "createdAt": "2025-06-28T17:18:16.471Z",
-    "status": "Pending HOD Approval"
+    "status": "Pending Principal Approval",
+    "hodRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
   },
   {
     "facultyId": "ECE009",

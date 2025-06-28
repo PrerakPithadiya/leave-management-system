@@ -38,13 +38,23 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are an AI assistant whose only job is to generate a professional remark for a leave request approval. Your response MUST be only the remark text and nothing else. Do not include any code, special characters, or formatting like "<<<...>>>".
+  prompt: `You are an AI assistant whose only job is to generate a professional remark for a leave request approval. Your response MUST be only the remark text and nothing else. Do not include any code, special characters, or formatting.
 
-The remark you generate will depend on the role of the person approving the request.
+Based *strictly* on the **Approver's Role** provided below, select ONE of the following remark templates and generate the final text.
 
 **Approver's Role:** {{{role}}}
 
-**Leave Request Details:**
+---
+**Role-Based Templates:**
+
+**If Role is "hod":**
+"Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
+
+**If Role is "principal":**
+"The leave request is formally approved."
+---
+
+**Leave Request Details (for context, do not include in output):**
 - Faculty Name: {{{name}}}
 - Department: {{{department}}}
 - Leave Type: {{{leaveType}}}
@@ -52,11 +62,7 @@ The remark you generate will depend on the role of the person approving the requ
 - Duration: {{duration}} days
 - Reason: {{{reason}}}
 
-**Instructions:**
-- If the **Approver's Role** is 'hod', generate a remark that approves the request at the department level, states it is being forwarded for final approval, and politely reminds the faculty member to arrange for their duties to be covered. For example: "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
-- If the **Approver's Role** is 'principal', generate a remark that gives the final, formal approval for the request. For example: "The leave request is formally approved."
-
-Generate only the single, clean sentence for the remark based on the provided role and details.`,
+Now, generate the single, appropriate remark based on the **Approver's Role**.`,
 });
 
 
