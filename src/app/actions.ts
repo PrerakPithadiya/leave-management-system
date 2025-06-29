@@ -186,31 +186,60 @@ export async function getLeaveAnalyticsByType(department: Department) {
   }));
 }
 
+export async function getLeaveAnalyticsByStatus(department: Department) {
+  noStore();
+  const requests = await getLeaveRequests({ department });
+  const analytics: { [key in LeaveStatus]?: number } = {};
+
+  for (const request of requests) {
+    if (analytics[request.status]) {
+      analytics[request.status]!++;
+    } else {
+      analytics[request.status] = 1;
+    }
+  }
+
+  return Object.entries(analytics)
+    .map(([status, count]) => ({
+      name: status,
+      value: count,
+    }))
+    .sort((a, b) => b.value - a.value);
+}
+
 export async function getLeaveAnalyticsByMonth(department: Department) {
   noStore();
   const requests = await getLeaveRequests({ department });
   const currentYear = new Date().getFullYear();
 
-  // Initialize all 12 months of the current year
-  const monthCounts = Array.from({ length: 12 }, (_, i) => ({
+  const monthCounts: { month: Date; approved: number; pending: number; rejected: number }[] = Array.from({ length: 12 }, (_, i) => ({
     month: new Date(currentYear, i, 1),
-    count: 0,
+    approved: 0,
+    pending: 0,
+    rejected: 0,
   }));
   
   requests.forEach(request => {
     const requestDate = new Date(request.createdAt);
-    // Check if the request is in the current year
     if (getYear(requestDate) === currentYear) {
         const monthIndex = getMonth(requestDate);
         if (monthCounts[monthIndex]) {
-            monthCounts[monthIndex].count++;
+            if (request.status === 'Approved') {
+                monthCounts[monthIndex].approved++;
+            } else if (request.status.startsWith('Pending')) {
+                monthCounts[monthIndex].pending++;
+            } else if (request.status.startsWith('Rejected')) {
+                monthCounts[monthIndex].rejected++;
+            }
         }
     }
   });
 
   return monthCounts.map(data => ({ 
       month: format(data.month, 'MMM'), 
-      count: data.count 
+      approved: data.approved,
+      pending: data.pending,
+      rejected: data.rejected
   }));
 }
 
