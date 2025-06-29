@@ -6,12 +6,12 @@ import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/u
 import type { LeaveStatus } from '@/lib/types';
 
 const STATUS_COLORS: Partial<Record<LeaveStatus, string>> = {
-  'Approved': 'hsl(var(--chart-2))',
-  'Pending Principal Approval': 'hsl(var(--chart-4))',
-  'Pending HOD Approval': 'hsl(var(--chart-1))',
-  'Rejected by HOD': 'hsl(var(--chart-5))',
-  'Rejected by Principal': 'hsl(var(--chart-5))',
-  'Withdrawn': 'hsl(var(--muted))',
+  'Approved': '#28a745',
+  'Pending Principal Approval': '#007bff',
+  'Pending HOD Approval': '#ffc107',
+  'Rejected by HOD': '#dc3545',
+  'Rejected by Principal': '#dc3545',
+  'Withdrawn': '#6c757d',
 };
 
 const getStatusColor = (status: string) => {
@@ -31,7 +31,15 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
       <ResponsiveContainer width="100%" height={250}>
         <PieChart>
-          <Tooltip content={<ChartTooltipContent nameKey="name" hideLabel />} />
+          <Tooltip 
+            content={
+              <ChartTooltipContent 
+                nameKey="name" 
+                hideLabel
+                className="min-w-[14rem] p-3"
+              />
+            } 
+          />
           <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80}>
             {data.map((entry) => (
               <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} />
