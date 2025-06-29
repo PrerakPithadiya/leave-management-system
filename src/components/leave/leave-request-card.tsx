@@ -28,9 +28,10 @@ interface LeaveRequestCardProps {
   request: LeaveRequest;
   role: 'faculty' | 'hod' | 'principal';
   onAction?: (requestId: string, action: 'approve' | 'reject', remarks?: string) => Promise<void>;
+  onDelete?: () => void;
 }
 
-export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardProps) {
+export function LeaveRequestCard({ request, role, onAction, onDelete }: LeaveRequestCardProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [timeAgo, setTimeAgo] = useState('');
   const [formattedDateRange, setFormattedDateRange] = useState('');
@@ -99,6 +100,7 @@ export function LeaveRequestCard({ request, role, onAction }: LeaveRequestCardPr
           request={request}
           role={role}
           onAction={onAction ? handleAction : undefined}
+          onDelete={onDelete}
           onClose={() => setIsDialogOpen(false)}
         />
       </DialogContent>

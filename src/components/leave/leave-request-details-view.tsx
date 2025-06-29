@@ -43,6 +43,7 @@ interface LeaveRequestDetailsViewProps {
   request: LeaveRequest;
   role: 'faculty' | 'hod' | 'principal';
   onAction?: (action: 'approve' | 'reject', remarks?: string) => Promise<void>;
+  onDelete?: () => void;
   onClose?: () => void;
 }
 
@@ -194,7 +195,7 @@ function RemarksSection({
   );
 }
 
-export function LeaveRequestDetailsView({ request, role, onAction, onClose }: LeaveRequestDetailsViewProps) {
+export function LeaveRequestDetailsView({ request, role, onAction, onDelete, onClose }: LeaveRequestDetailsViewProps) {
   const [formattedDateRange, setFormattedDateRange] = useState('');
   const [formattedAppliedOn, setFormattedAppliedOn] = useState('');
   const { toast } = useToast();
@@ -218,6 +219,7 @@ export function LeaveRequestDetailsView({ request, role, onAction, onClose }: Le
         title: 'Request Deleted',
         description: 'Your leave request has been successfully deleted.',
       });
+      onDelete?.();
       onClose?.();
     } catch (error) {
       toast({

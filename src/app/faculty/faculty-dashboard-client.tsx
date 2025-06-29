@@ -10,7 +10,7 @@ import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { NewLeaveRequestDialog } from './new-leave-request-dialog';
 import { Button } from '@/components/ui/button';
 
-function LeaveRequestList({ requests }: { requests: LeaveRequest[] }) {
+function LeaveRequestList({ requests, onDelete }: { requests: LeaveRequest[], onDelete: () => void }) {
     if (requests.length === 0) {
         return (
           <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
@@ -31,7 +31,7 @@ function LeaveRequestList({ requests }: { requests: LeaveRequest[] }) {
     return (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {parsedRequests.map((request) => (
-            <LeaveRequestCard key={request.id} request={request} role="faculty" />
+            <LeaveRequestCard key={request.id} request={request} role="faculty" onDelete={onDelete} />
         ))}
         </div>
     );
@@ -70,7 +70,7 @@ function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: 
                 </div>
             </div>
             <div className="mt-6">
-                {requests && <LeaveRequestList requests={requests} />}
+                {requests && <LeaveRequestList requests={requests} onDelete={refreshLeaveRequests} />}
             </div>
         </>
     );

@@ -114,21 +114,6 @@
     "createdAt": "2025-05-25T12:00:00.000Z"
   },
   {
-    "id": "9",
-    "facultyId": "CSE009",
-    "name": "Dr. Harish Reddy",
-    "department": "Computer Science and Engineering (CSE)",
-    "leaveType": "Casual Leave",
-    "startDate": "2025-07-07T00:00:00.000Z",
-    "endDate": "2025-07-07T00:00:00.000Z",
-    "duration": 1,
-    "reason": "Bank related work.",
-    "status": "Approved",
-    "createdAt": "2025-07-01T15:00:00.000Z",
-    "hodRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence.",
-    "principalRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
-  },
-  {
     "id": "10",
     "facultyId": "CSE010",
     "name": "Prof. Pooja Nair",
