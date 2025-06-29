@@ -1,7 +1,7 @@
 'use client';
 
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
-import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { ChartConfig, ChartContainer, ChartTooltipContent, ChartLegendContent } from '@/components/ui/chart';
 import type { LeaveStatus } from '@/lib/types';
 
 const STATUS_COLORS: Partial<Record<LeaveStatus, string>> = {
@@ -44,6 +44,7 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
               <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} />
             ))}
           </Pie>
+          <Legend content={<ChartLegendContent nameKey="name" />} />
         </PieChart>
       </ResponsiveContainer>
     </ChartContainer>
