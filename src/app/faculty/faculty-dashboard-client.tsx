@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, Faculty } from '@/lib/types';
 import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
@@ -41,12 +41,17 @@ function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: 
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
+    const refreshLeaveRequests = useCallback(() => {
+        setIsLoading(true);
         getFacultyLeaveRequests({ facultyId: faculty.id }).then(data => {
             setRequests(data);
             setIsLoading(false);
         });
     }, [faculty.id]);
+
+    useEffect(() => {
+        refreshLeaveRequests();
+    }, [refreshLeaveRequests]);
 
     if (isLoading) {
         return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
@@ -57,7 +62,7 @@ function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: 
             <div className="flex items-center justify-between">
                 <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
                 <div className="flex items-center gap-2">
-                    <NewLeaveRequestDialog faculty={faculty} />
+                    <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
                     <Button variant="outline" onClick={onLogout}>
                         <LogOut className="mr-2 h-4 w-4" />
                         Logout

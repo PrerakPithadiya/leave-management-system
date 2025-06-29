@@ -13,8 +13,14 @@ import { LeaveRequestForm } from '@/components/leave/leave-request-form';
 import { PlusCircle } from 'lucide-react';
 import type { Faculty } from '@/lib/types';
 
-export function NewLeaveRequestDialog({ faculty }: { faculty: Faculty }) {
+export function NewLeaveRequestDialog({ faculty, onLeaveRequestCreated }: { faculty: Faculty; onLeaveRequestCreated: () => void; }) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const handleFinish = () => {
+    setIsOpen(false);
+    onLeaveRequestCreated();
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -29,7 +35,7 @@ export function NewLeaveRequestDialog({ faculty }: { faculty: Faculty }) {
         </DialogHeader>
         <LeaveRequestForm
             faculty={faculty}
-            onFinished={() => setIsOpen(false)}
+            onFinished={handleFinish}
         />
       </DialogContent>
     </Dialog>
