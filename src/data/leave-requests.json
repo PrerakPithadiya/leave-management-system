@@ -1,4 +1,3 @@
-
 [
   {
     "id": "1",
@@ -124,8 +123,10 @@
     "endDate": "2025-07-07T00:00:00.000Z",
     "duration": 1,
     "reason": "Bank related work.",
-    "status": "Pending HOD Approval",
-    "createdAt": "2025-07-01T15:00:00.000Z"
+    "status": "Approved",
+    "createdAt": "2025-07-01T15:00:00.000Z",
+    "hodRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence.",
+    "principalRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
   },
   {
     "id": "10",
@@ -137,9 +138,10 @@
     "endDate": "2025-07-16T00:00:00.000Z",
     "duration": 2,
     "reason": "Family gathering.",
-    "status": "Pending Principal Approval",
+    "status": "Approved",
     "hodRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence.",
-    "createdAt": "2025-07-10T11:00:00.000Z"
+    "createdAt": "2025-07-10T11:00:00.000Z",
+    "principalRemarks": "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
   },
   {
     "id": "11",
@@ -185,5 +187,3 @@
     "createdAt": "2025-11-05T17:00:00.000Z"
   }
 ]
-
-    

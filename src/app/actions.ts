@@ -259,3 +259,16 @@ export async function getFacultyLeaveBalanceSummary(department: Department) {
         { name: 'Used', value: summary.leavesUsed, fill: 'hsl(var(--chart-5))' },
     ];
 }
+
+export async function getFacultyLeaveBalances(department: Department) {
+    noStore();
+    const faculty = await getFacultyByDepartment(department);
+    const balances = faculty.map(f => ({
+        name: f.name,
+        leavesUsed: f.leavesUsed,
+        totalLeaves: f.totalLeaves,
+        remainingLeaves: f.totalLeaves - f.leavesUsed,
+    }));
+    // Sort by remaining leaves, ascending
+    return balances.sort((a, b) => a.remainingLeaves - b.remainingLeaves);
+}

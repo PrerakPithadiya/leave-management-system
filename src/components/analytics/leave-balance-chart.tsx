@@ -1,7 +1,7 @@
 
 'use client';
 
-import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 const chartConfig = {
@@ -20,10 +20,11 @@ const chartConfig = {
 
 
 export function LeaveBalanceChart({ data }: { data: { name: string; value: number; fill: string }[] }) {
-    const total = data.reduce((acc, curr) => acc + curr.value, 0);
+    const totalValue = data.reduce((acc, curr) => acc + curr.value, 0);
+    const remainingValue = data.find(item => item.name === 'Remaining')?.value || 0;
 
   return (
-    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
+    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[160px]">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Tooltip
@@ -34,24 +35,32 @@ export function LeaveBalanceChart({ data }: { data: { name: string; value: numbe
             data={data}
             dataKey="value"
             nameKey="name"
-            innerRadius={60}
+            innerRadius={45}
             strokeWidth={5}
+            cy="50%"
           >
             {data.map((entry) => (
                 <Cell key={entry.name} fill={entry.fill} />
             ))}
           </Pie>
-          <Legend
-            iconSize={10}
-            layout="horizontal"
-            verticalAlign="bottom"
-            align="center"
-            wrapperStyle={{
-                bottom: 0,
-                left: '50%',
-                transform: 'translateX(-50%)',
-            }}
-          />
+           <text
+                x="50%"
+                y="50%"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                className="fill-foreground text-2xl font-bold"
+            >
+                {remainingValue}
+            </text>
+            <text
+                x="50%"
+                y="65%"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                className="fill-muted-foreground text-sm"
+            >
+                Remaining
+            </text>
         </PieChart>
       </ResponsiveContainer>
     </ChartContainer>

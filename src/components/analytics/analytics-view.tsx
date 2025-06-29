@@ -6,7 +6,8 @@ import {
     getLeaveAnalyticsByType, 
     getLeaveAnalyticsByMonth, 
     getFacultyLeaveBalanceSummary,
-    getLeaveAnalyticsByStatus
+    getLeaveAnalyticsByStatus,
+    getFacultyLeaveBalances
 } from '@/app/actions';
 import type { Department } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
@@ -15,32 +16,39 @@ import { LeaveTrendChart } from './leave-trend-chart';
 import { LeaveBalanceChart } from './leave-balance-chart';
 import { LeaveStatusDistributionChart } from './leave-status-distribution-chart';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { FacultyLeaveBreakdown } from './faculty-leave-breakdown';
+import { Separator } from '@/components/ui/separator';
 
 type LeaveByTypeData = { name: string; value: number }[];
 type LeaveByMonthData = { month: string; approved: number; pending: number; rejected: number }[];
 type LeaveBalanceData = { name: string; value: number; fill: string }[];
 type LeaveByStatusData = { name: string; value: number }[];
+type FacultyBalanceData = { name: string; leavesUsed: number; totalLeaves: number; remainingLeaves: number }[];
+
 
 export function AnalyticsView({ department }: { department: Department }) {
   const [leaveByType, setLeaveByType] = useState<LeaveByTypeData | null>(null);
   const [leaveByMonth, setLeaveByMonth] = useState<LeaveByMonthData | null>(null);
   const [leaveBalance, setLeaveBalance] = useState<LeaveBalanceData | null>(null);
   const [leaveByStatus, setLeaveByStatus] = useState<LeaveByStatusData | null>(null);
+  const [facultyBalances, setFacultyBalances] = useState<FacultyBalanceData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchData() {
       setIsLoading(true);
-      const [byTypeData, byMonthData, balanceData, byStatusData] = await Promise.all([
+      const [byTypeData, byMonthData, balanceData, byStatusData, facultyBalancesData] = await Promise.all([
         getLeaveAnalyticsByType(department),
         getLeaveAnalyticsByMonth(department),
         getFacultyLeaveBalanceSummary(department),
         getLeaveAnalyticsByStatus(department),
+        getFacultyLeaveBalances(department)
       ]);
       setLeaveByType(byTypeData);
       setLeaveByMonth(byMonthData);
       setLeaveBalance(balanceData);
       setLeaveByStatus(byStatusData);
+      setFacultyBalances(facultyBalancesData);
       setIsLoading(false);
     }
     fetchData();
@@ -81,13 +89,15 @@ export function AnalyticsView({ department }: { department: Department }) {
                     {leaveByStatus && <LeaveStatusDistributionChart data={leaveByStatus} />}
                 </CardContent>
             </Card>
-            <Card>
+            <Card className="flex flex-col">
                 <CardHeader>
                     <CardTitle>Department Leave Balance</CardTitle>
                     <CardDescription>Summary of used vs. remaining leaves.</CardDescription>
                 </CardHeader>
-                <CardContent className="flex justify-center">
+                <CardContent className="flex-grow flex flex-col">
                     {leaveBalance && <LeaveBalanceChart data={leaveBalance} />}
+                    <Separator className="my-4" />
+                    {facultyBalances && <FacultyLeaveBreakdown data={facultyBalances} />}
                 </CardContent>
             </Card>
         </div>
