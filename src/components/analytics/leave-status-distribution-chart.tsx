@@ -29,7 +29,7 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
 
   return (
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={250}>
         <PieChart>
           <Tooltip 
             content={
@@ -40,7 +40,7 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
               />
             } 
           />
-          <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="45%" outerRadius={80}>
+          <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="40%" outerRadius={80}>
             {data.map((entry) => (
               <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} />
             ))}
@@ -49,7 +49,7 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
             layout="vertical"
             verticalAlign="bottom"
             align="center"
-            wrapperStyle={{ paddingTop: '24px' }}
+            wrapperStyle={{ paddingTop: '10px' }}
           />
         </PieChart>
       </ResponsiveContainer>
