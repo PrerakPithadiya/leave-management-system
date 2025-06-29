@@ -23,6 +23,7 @@ export function LeaveTrendChart({ data }: { data: { month: string; count: number
                     axisLine={false}
                     tickMargin={8}
                     fontSize={12}
+                    interval={0}
                 />
                 <YAxis allowDecimals={false} domain={[0, 20]} />
                 <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
