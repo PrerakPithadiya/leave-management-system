@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, LeaveStatus, Principal } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
@@ -44,7 +44,7 @@ function AuthenticatedPrincipalView({ principal, department, onLogout }: { princ
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
-  const fetchRequests = () => {
+  const fetchRequests = useCallback(() => {
     setIsLoading(true);
     getFacultyLeaveRequests({ department }).then(data => {
         const visibleStatuses: LeaveStatus[] = ['Pending Principal Approval', 'Approved', 'Rejected by Principal'];
@@ -52,11 +52,11 @@ function AuthenticatedPrincipalView({ principal, department, onLogout }: { princ
         setRequests(visibleRequests);
         setIsLoading(false);
     });
-  }
+  }, [department]);
 
   useEffect(() => {
     fetchRequests();
-  }, [department]);
+  }, [fetchRequests]);
 
   const handleAction = async (requestId: string, action: 'approve' | 'reject', remarks?: string) => {
     try {

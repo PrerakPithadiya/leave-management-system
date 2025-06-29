@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, Hod } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
@@ -46,17 +46,17 @@ function AuthenticatedHodView({ hod, onLogout }: { hod: Hod, onLogout: () => voi
     const departmentAbbreviation = hod.department.match(/\(([^)]+)\)/)?.[1] || hod.department;
 
 
-    const fetchRequests = () => {
+    const fetchRequests = useCallback(() => {
         setIsLoading(true);
         getFacultyLeaveRequests({ department: hod.department }).then(data => {
             setRequests(data);
             setIsLoading(false);
         });
-    }
+    }, [hod.department]);
 
     useEffect(() => {
         fetchRequests();
-    }, [hod.department]);
+    }, [fetchRequests]);
 
     const handleAction = async (requestId: string, action: 'approve' | 'reject', remarks?: string) => {
         try {
