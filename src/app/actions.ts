@@ -8,7 +8,7 @@ import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeave
 import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
 import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
-import { differenceInCalendarDays, subMonths, format, startOfMonth, getMonth } from 'date-fns';
+import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials } from '@/lib/auth';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
@@ -189,27 +189,29 @@ export async function getLeaveAnalyticsByType(department: Department) {
 export async function getLeaveAnalyticsByMonth(department: Department) {
   noStore();
   const requests = await getLeaveRequests({ department });
-  const monthCounts: { [key: string]: { month: Date, count: number } } = {};
-  
-  // Initialize last 12 months
-  for (let i = 11; i >= 0; i--) {
-    const date = subMonths(new Date(), i);
-    const monthKey = format(date, 'yyyy-MM');
-    monthCounts[monthKey] = { month: startOfMonth(date), count: 0 };
-  }
+  const currentYear = new Date().getFullYear();
+
+  // Initialize all 12 months of the current year
+  const monthCounts = Array.from({ length: 12 }, (_, i) => ({
+    month: new Date(currentYear, i, 1),
+    count: 0,
+  }));
   
   requests.forEach(request => {
-    // We need to parse the date since it comes as string from JSON
     const requestDate = new Date(request.createdAt);
-    const monthKey = format(requestDate, 'yyyy-MM');
-    if (monthCounts[monthKey]) {
-        monthCounts[monthKey].count++;
+    // Check if the request is in the current year
+    if (getYear(requestDate) === currentYear) {
+        const monthIndex = getMonth(requestDate);
+        if (monthCounts[monthIndex]) {
+            monthCounts[monthIndex].count++;
+        }
     }
   });
 
-  return Object.values(monthCounts)
-    .sort((a, b) => a.month.getTime() - b.month.getTime())
-    .map(data => ({ month: format(data.month, 'MMM'), count: data.count }));
+  return monthCounts.map(data => ({ 
+      month: format(data.month, 'MMM'), 
+      count: data.count 
+  }));
 }
 
 export async function getFacultyLeaveBalanceSummary(department: Department) {
