@@ -1,31 +1,22 @@
-
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
-import type { LeaveType } from '@/lib/types';
 
-const LEAVE_TYPE_COLORS: Record<LeaveType, string> = {
-  'Sick Leave': '#28a745',
-  'Casual Leave': '#007bff',
-  'Earned Leave': '#6f42c1',
-  'Maternity Leave': '#fd7e14',
-  'Paternity Leave': '#20c997',
-  'Duty Leave': '#dc3545',
-  'Compensatory Off': '#ffc107',
-  'Leave Without Pay': '#6c757d',
-};
-
-const getLeaveTypeColor = (leaveType: string) => {
-    return LEAVE_TYPE_COLORS[leaveType as LeaveType] || 'hsl(var(--muted))';
-}
-
+const THEME_COLORS = [
+    'hsl(var(--chart-1))',
+    'hsl(var(--chart-2))',
+    'hsl(var(--chart-3))',
+    'hsl(var(--chart-4))',
+    'hsl(var(--chart-5))',
+    'hsl(var(--muted))',
+];
 
 export function LeaveByTypeChart({ data }: { data: { name: string; value: number }[] }) {
-    const chartConfig = data.reduce((acc, item) => {
+    const chartConfig = data.reduce((acc, item, index) => {
         acc[item.name] = {
             label: item.name,
-            color: getLeaveTypeColor(item.name),
+            color: THEME_COLORS[index % THEME_COLORS.length],
         };
         return acc;
     }, {} as ChartConfig);
@@ -44,8 +35,8 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
             } 
           />
           <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80}>
-            {data.map((entry) => (
-              <Cell key={`cell-${entry.name}`} fill={getLeaveTypeColor(entry.name)} />
+            {data.map((entry, index) => (
+              <Cell key={`cell-${entry.name}`} fill={THEME_COLORS[index % THEME_COLORS.length]} />
             ))}
           </Pie>
           <Legend

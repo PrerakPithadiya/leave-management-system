@@ -1,4 +1,3 @@
-
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
@@ -6,12 +5,12 @@ import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/u
 import type { LeaveStatus } from '@/lib/types';
 
 const STATUS_COLORS: Partial<Record<LeaveStatus, string>> = {
-  'Approved': '#28a745',
-  'Pending Principal Approval': '#007bff',
-  'Pending HOD Approval': '#ffc107',
-  'Rejected by HOD': '#dc3545',
-  'Rejected by Principal': '#dc3545',
-  'Withdrawn': '#6c757d',
+  'Approved': 'hsl(var(--chart-2))',
+  'Pending Principal Approval': 'hsl(var(--chart-1))',
+  'Pending HOD Approval': 'hsl(var(--chart-4))',
+  'Rejected by HOD': 'hsl(var(--chart-5))',
+  'Rejected by Principal': 'hsl(var(--chart-5))',
+  'Withdrawn': 'hsl(var(--muted))',
 };
 
 const getStatusColor = (status: string) => {
