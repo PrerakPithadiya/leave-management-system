@@ -208,6 +208,7 @@ export async function getLeaveAnalyticsByMonth(department: Department) {
   });
 
   return Object.values(monthCounts)
+    .sort((a, b) => a.month.getTime() - b.month.getTime())
     .map(data => ({ month: format(data.month, 'MMM'), count: data.count }));
 }
 
