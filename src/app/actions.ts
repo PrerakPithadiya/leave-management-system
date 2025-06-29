@@ -85,7 +85,7 @@ export async function addRequest(data: {
     !req.status.startsWith('Rejected') && req.status !== 'Withdrawn'
   );
 
-  const requestDate = startDate;
+  const requestDate = new Date(startDate);
   const requestMonth = getMonth(requestDate);
   const requestYear = requestDate.getFullYear();
 
@@ -191,8 +191,8 @@ export async function getLeaveAnalyticsByMonth(department: Department) {
   const requests = await getLeaveRequests({ department });
   const monthCounts: { [key: string]: { month: Date, count: number } } = {};
   
-  // Initialize last 6 months
-  for (let i = 5; i >= 0; i--) {
+  // Initialize last 12 months
+  for (let i = 11; i >= 0; i--) {
     const date = subMonths(new Date(), i);
     const monthKey = format(date, 'yyyy-MM');
     monthCounts[monthKey] = { month: startOfMonth(date), count: 0 };

@@ -6,7 +6,7 @@
     "password": "CSEPASS001",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 3
   },
   {
     "id": "CSE002",
@@ -78,7 +78,7 @@
     "password": "CSEPASS009",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 2
   },
   {
     "id": "CSE010",

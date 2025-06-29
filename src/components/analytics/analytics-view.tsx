@@ -64,7 +64,7 @@ export function AnalyticsView({ department }: { department: Department }) {
         <Card className="lg:col-span-2">
             <CardHeader>
                 <CardTitle>Leave Requests Over Time</CardTitle>
-                <CardDescription>Number of leave requests over the last 6 months.</CardDescription>
+                <CardDescription>Number of leave requests over the last 12 months.</CardDescription>
             </CardHeader>
             <CardContent>
                 {leaveByMonth && <LeaveTrendChart data={leaveByMonth} />}

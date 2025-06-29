@@ -1,5 +1,31 @@
 [
   {
+    "facultyId": "CSE009",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-08-12T18:30:00.000Z",
+    "endDate": "2025-08-13T18:30:00.000Z",
+    "reason": "ERERERERERRER",
+    "duration": 2,
+    "name": "Dr. Harish Reddy",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "9",
+    "createdAt": "2025-06-29T14:02:59.396Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "CSE001",
+    "leaveType": "Maternity Leave",
+    "startDate": "2025-08-12T18:30:00.000Z",
+    "endDate": "2025-08-12T18:30:00.000Z",
+    "reason": "ppppppppppppppppppp",
+    "duration": 1,
+    "name": "Dr. Rajesh Kumar",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "8",
+    "createdAt": "2025-06-29T13:57:14.448Z",
+    "status": "Pending HOD Approval"
+  },
+  {
     "facultyId": "CSE001",
     "leaveType": "Sick Leave",
     "startDate": "2025-06-28T18:30:00.000Z",

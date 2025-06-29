@@ -24,7 +24,7 @@ export function LeaveTrendChart({ data }: { data: { month: string; count: number
                     tickMargin={8}
                     fontSize={12}
                 />
-                <YAxis allowDecimals={false} />
+                <YAxis allowDecimals={false} domain={[0, 20]} />
                 <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                 <Bar dataKey="count" fill="var(--color-count)" radius={4} />
             </BarChart>
