@@ -1,7 +1,7 @@
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { ChartConfig, ChartContainer, ChartTooltipContent, ChartLegendContent } from '@/components/ui/chart';
+import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 const THEME_COLORS = [
     'hsl(var(--chart-1))',
@@ -23,7 +23,7 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
 
   return (
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-      <ResponsiveContainer width="100%" height={250}>
+      <ResponsiveContainer width="100%" height={300}>
         <PieChart>
           <Tooltip 
             content={
@@ -34,12 +34,17 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
               />
             } 
           />
-          <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80}>
+          <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="40%" outerRadius={80}>
             {data.map((entry, index) => (
               <Cell key={`cell-${entry.name}`} fill={THEME_COLORS[index % THEME_COLORS.length]} />
             ))}
           </Pie>
-          <Legend content={<ChartLegendContent nameKey="name" />} />
+          <Legend
+            layout="vertical"
+            verticalAlign="bottom"
+            align="center"
+            wrapperStyle={{ paddingTop: '10px' }}
+          />
         </PieChart>
       </ResponsiveContainer>
     </ChartContainer>
