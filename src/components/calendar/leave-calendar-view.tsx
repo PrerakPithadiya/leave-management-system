@@ -82,7 +82,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                 buttonVariants({ variant: 'ghost' }),
                 'h-16 w-16 p-0 grid place-items-center rounded-full',
                 isToday && 'bg-accent text-accent-foreground',
-                isOutside ? "text-muted-foreground opacity-50" : "font-bold"
+                isOutside ? "text-muted-foreground opacity-50 font-normal" : "font-bold"
             );
             return (
                 <div className={regularDayClassName}>
@@ -111,7 +111,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                 : hasApproved 
                 ? "bg-green-100 text-green-900 hover:bg-green-100/80 hover:text-green-900"
                 : "",
-            isOutside ? "text-muted-foreground opacity-50" : "font-bold"
+            isOutside ? "text-muted-foreground opacity-50 font-normal" : "font-bold"
         );
     
         return (
@@ -162,12 +162,6 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                         classNames={{
                             head_cell: 'w-16 rounded-md font-normal text-[0.8rem]',
                             cell: 'h-16 w-16 text-center text-base p-0 relative',
-                            day: cn(
-                                buttonVariants({ variant: 'ghost' }),
-                                'h-16 w-16 p-0 font-bold grid place-items-center rounded-full'
-                            ),
-                            day_today: 'bg-accent text-accent-foreground',
-                            day_outside: "text-muted-foreground opacity-50",
                         }}
                     />
                 </div>
