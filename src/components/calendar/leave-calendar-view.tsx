@@ -86,10 +86,12 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         const statusCount = [hasApproved, hasPendingPrincipal, hasPendingHOD].filter(Boolean).length;
         const isMixed = statusCount > 1;
     
+        const isOutside = !!props.activeModifiers?.outside;
+
         const dayClassName = cn(
             buttonVariants({ variant: 'ghost' }),
             "h-16 w-16 p-0 font-normal relative rounded-full grid place-items-center",
-            props.activeModifiers?.today && "border-2 border-primary",
+            props.activeModifiers?.today && !isOutside && "border-2 border-primary",
             isMixed 
                 ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900 font-bold"
                 : hasPendingPrincipal 
@@ -99,7 +101,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                 : hasApproved 
                 ? "bg-green-100 text-green-900 hover:bg-green-100/80 hover:text-green-900 font-bold"
                 : "",
-            props.activeModifiers?.outside && "opacity-50"
+            isOutside && "opacity-40"
         );
     
         return (
@@ -155,7 +157,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                                 'h-16 w-16 p-0 font-normal grid place-items-center rounded-full'
                             ),
                             day_today: 'bg-accent text-accent-foreground',
-                            day_outside: "text-muted-foreground opacity-50",
+                            day_outside: "text-muted-foreground opacity-40",
                         }}
                     />
                 </div>
