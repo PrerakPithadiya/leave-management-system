@@ -7,7 +7,7 @@
     "password": "CSEPASS001",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 6
+    "leavesUsed": 3
   },
   {
     "id": "CSE002",
@@ -16,7 +16,7 @@
     "password": "CSEPASS002",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 5
   },
   {
     "id": "CSE003",
@@ -25,7 +25,7 @@
     "password": "CSEPASS003",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "CSE004",
@@ -34,7 +34,7 @@
     "password": "CSEPASS004",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 3
   },
   {
     "id": "CSE005",
@@ -43,7 +43,7 @@
     "password": "CSEPASS005",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 4
   },
   {
     "id": "CSE006",
@@ -52,7 +52,7 @@
     "password": "CSEPASS006",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 4
   },
   {
     "id": "CSE007",
@@ -61,7 +61,7 @@
     "password": "CSEPASS007",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "CSE008",
@@ -70,7 +70,7 @@
     "password": "CSEPASS008",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "CSE009",
@@ -79,7 +79,7 @@
     "password": "CSEPASS009",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "CSE010",
@@ -88,7 +88,7 @@
     "password": "CSEPASS010",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "ECE001",
