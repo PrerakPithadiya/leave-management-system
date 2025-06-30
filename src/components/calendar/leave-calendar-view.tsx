@@ -88,16 +88,16 @@ export function LeaveCalendarView({ department }: { department: Department }) {
     
         const dayClassName = cn(
             buttonVariants({ variant: 'ghost' }),
-            "h-16 w-16 p-0 font-normal relative rounded-md text-base",
+            "h-16 w-16 p-0 font-normal relative rounded-md text-base flex items-center justify-center",
             props.activeModifiers?.today && "border-2 border-primary",
             isMixed 
-                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-800"
+                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 font-bold"
                 : hasPendingPrincipal 
-                ? "bg-blue-100 text-blue-800 hover:bg-blue-100/80"
+                ? "bg-blue-100 text-blue-900 hover:bg-blue-100/80 font-bold"
                 : hasPendingHOD 
-                ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100/80"
+                ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-100/80 font-bold"
                 : hasApproved 
-                ? "bg-green-100 text-green-800 hover:bg-green-100/80"
+                ? "bg-green-100 text-green-900 hover:bg-green-100/80 font-bold"
                 : ""
         );
     
@@ -151,7 +151,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                             cell: 'h-16 w-16 text-center text-base p-0 relative',
                             day: cn(
                                 buttonVariants({ variant: 'ghost' }),
-                                'h-16 w-16 p-0 font-normal'
+                                'h-16 w-16 p-0 font-normal flex items-center justify-center'
                             ),
                             day_today: 'bg-accent text-accent-foreground',
                         }}
