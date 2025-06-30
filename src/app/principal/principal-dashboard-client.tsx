@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, LogOut } from 'lucide-react';
+import { Loader2, LogOut, User } from 'lucide-react';
 import type { Department, LeaveRequest, LeaveStatus, Principal } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { PrincipalLoginForm } from './principal-login-form';
@@ -12,6 +12,15 @@ import { useToast } from '@/hooks/use-toast';
 import { AnalyticsView } from '@/components/analytics/analytics-view';
 import { LeaveCalendarView } from '@/components/calendar/leave-calendar-view';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
+
 
 function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   if (requests.length === 0) {
@@ -39,7 +48,7 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
   );
 }
 
-function AuthenticatedPrincipalView({ principal, department, onLogout }: { principal: Principal, department: Department, onLogout: () => void }) {
+function AuthenticatedPrincipalView({ principal, department, onLogout }: { principal: Omit<Principal, 'password'>, department: Department, onLogout: () => void }) {
   const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
@@ -90,10 +99,24 @@ function AuthenticatedPrincipalView({ principal, department, onLogout }: { princ
       <>
         <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-semibold">Welcome, {principal.name} (Principal)</h3>
-            <Button variant="outline" onClick={onLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                Logout
-            </Button>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon">
+                    <User className="h-4 w-4" />
+                    <span className="sr-only">User Menu</span>
+                </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                    <Link href="/profile">Profile</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={onLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Logout</span>
+                </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
         </div>
         <Tabs defaultValue="pending">
         <TabsList className="grid w-full grid-cols-4">
@@ -120,7 +143,7 @@ function AuthenticatedPrincipalView({ principal, department, onLogout }: { princ
 }
 
 export function PrincipalDashboardClient({ department }: { department?: Department }) {
-  const [authenticatedPrincipal, setAuthenticatedPrincipal] = useState<Principal | null>(null);
+  const [authenticatedPrincipal, setAuthenticatedPrincipal] = useState<Omit<Principal, 'password'> | null>(null);
   
   useEffect(() => {
     if (department) {
@@ -133,6 +156,7 @@ export function PrincipalDashboardClient({ department }: { department?: Departme
         } catch (e) {
             sessionStorage.removeItem('authenticated_principal');
             sessionStorage.removeItem('authenticated_principal_department');
+            sessionStorage.removeItem('authenticated_user_role');
             setAuthenticatedPrincipal(null);
         }
       } else {
@@ -143,17 +167,19 @@ export function PrincipalDashboardClient({ department }: { department?: Departme
     }
   }, [department]);
 
-  const handleLoginSuccess = (principal: Principal) => {
+  const handleLoginSuccess = (principal: Omit<Principal, 'password'>) => {
     sessionStorage.setItem('authenticated_principal', JSON.stringify(principal));
     if (department) {
       sessionStorage.setItem('authenticated_principal_department', department);
     }
+    sessionStorage.setItem('authenticated_user_role', 'principal');
     setAuthenticatedPrincipal(principal);
   };
 
   const handleLogout = () => {
     sessionStorage.removeItem('authenticated_principal');
     sessionStorage.removeItem('authenticated_principal_department');
+    sessionStorage.removeItem('authenticated_user_role');
     setAuthenticatedPrincipal(null);
   };
 

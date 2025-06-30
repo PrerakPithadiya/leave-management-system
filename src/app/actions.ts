@@ -5,7 +5,9 @@ import { revalidatePath } from 'next/cache';
 import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flows/leave-request-summarization';
 import { suggestRemark, type SuggestRemarkInput } from '@/ai/flows/suggest-remark-flow';
 import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests } from '@/lib/store';
-import { getFacultyByDepartment, getFacultyById, updateFacultyLeave } from '@/lib/faculty-store';
+import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLeave } from '@/lib/faculty-store';
+import { getHodByDepartment, updateHod } from '@/lib/hod-store';
+import { getPrincipalByDepartment, updatePrincipal } from '@/lib/principal-store';
 import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
@@ -13,17 +15,23 @@ import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
-    return faculty ? JSON.parse(JSON.stringify(faculty)) : null;
+    if (!faculty) return null;
+    const { password, ...facultyData } = faculty;
+    return JSON.parse(JSON.stringify(facultyData));
 }
 
 export async function authenticateHod(department: Department, credentials: { username: string; password: string }): Promise<Hod | null> {
     const hod = await checkHodCredentials(department, credentials.username, credentials.password);
-    return hod ? JSON.parse(JSON.stringify(hod)) : null;
+    if (!hod) return null;
+    const { password, ...hodData } = hod;
+    return JSON.parse(JSON.stringify(hodData));
 }
 
 export async function authenticatePrincipal(department: Department, credentials: { username: string; password: string }): Promise<Principal | null> {
     const principal = await checkPrincipalCredentials(department, credentials.username, credentials.password);
-    return principal ? JSON.parse(JSON.stringify(principal)) : null;
+    if (!principal) return null;
+    const { password, ...principalData } = principal;
+    return JSON.parse(JSON.stringify(principalData));
 }
 
 export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string }) {
@@ -33,12 +41,68 @@ export async function getFacultyLeaveRequests(filters: { department?: Department
 }
 
 export async function getFacultyByDepartmentAction(department: Department): Promise<Faculty[]> {
-    return getFacultyByDepartment(department);
+    const faculty = await getFacultyByDepartment(department);
+    return faculty.map(({ password, ...rest}) => rest);
 }
 
-export async function getFacultyDataAction(facultyId: string): Promise<Faculty | undefined> {
-    return getFacultyById(facultyId);
+export async function getFacultyDataAction(facultyId: string): Promise<Omit<Faculty, 'password'> | undefined> {
+    const faculty = await getFacultyById(facultyId);
+    if (!faculty) return undefined;
+    const { password, ...facultyData } = faculty;
+    return facultyData;
 }
+
+export async function getHodDataAction(department: Department): Promise<Omit<Hod, 'password'> | undefined> {
+    const hod = await getHodByDepartment(department);
+    if (!hod) return undefined;
+    const { password, ...hodData } = hod;
+    return hodData;
+}
+
+export async function getPrincipalDataAction(department: Department): Promise<Omit<Principal, 'password'> | undefined> {
+    const principal = await getPrincipalByDepartment(department);
+    if (!principal) return undefined;
+    const { password, ...principalData } = principal;
+    return principalData;
+}
+
+export async function changePasswordAction(
+    role: 'faculty' | 'hod' | 'principal',
+    username: string,
+    department: Department | undefined,
+    oldPassword: string,
+    newPassword: string
+): Promise<{ success: boolean; message: string }> {
+    if (role === 'faculty') {
+        const faculty = await checkFacultyCredentials(username, oldPassword);
+        if (!faculty) {
+            return { success: false, message: 'Current password is incorrect.' };
+        }
+        await updateFaculty(username, { password: newPassword });
+        return { success: true, message: 'Password updated successfully.' };
+    }
+
+    if (role === 'hod' && department) {
+        const hod = await checkHodCredentials(department, username, oldPassword);
+        if (!hod) {
+            return { success: false, message: 'Current password is incorrect.' };
+        }
+        await updateHod(username, { password: newPassword });
+        return { success: true, message: 'Password updated successfully.' };
+    }
+    
+    if (role === 'principal' && department) {
+        const principal = await checkPrincipalCredentials(department, username, oldPassword);
+        if (!principal) {
+            return { success: false, message: 'Current password is incorrect.' };
+        }
+        await updatePrincipal(username, { password: newPassword });
+        return { success: true, message: 'Password updated successfully.' };
+    }
+
+    return { success: false, message: 'Invalid role or missing department information.' };
+}
+
 
 export async function getSummary(input: SummarizeLeaveRequestInput) {
   const { summary } = await summarizeLeaveRequest(input);

@@ -36,7 +36,7 @@ export async function getFacultyByDepartment(department: string): Promise<Facult
 export async function getFacultyById(id: string): Promise<Faculty | undefined> {
     noStore();
     const faculty = await readData();
-    return faculty.find(f => f.id === id);
+    return faculty.find(f => f.id === id || f.username === id);
 }
 
 export async function updateFacultyLeave(id: string, daysUsed: number): Promise<Faculty | undefined> {
@@ -45,6 +45,18 @@ export async function updateFacultyLeave(id: string, daysUsed: number): Promise<
     const facultyIndex = faculty.findIndex(f => f.id === id);
     if (facultyIndex !== -1) {
         faculty[facultyIndex].leavesUsed += daysUsed;
+        await writeData(faculty);
+        return faculty[facultyIndex];
+    }
+    return undefined;
+}
+
+export async function updateFaculty(username: string, data: Partial<Faculty>): Promise<Faculty | undefined> {
+    noStore();
+    const faculty = await readData();
+    const facultyIndex = faculty.findIndex(f => f.username === username);
+    if (facultyIndex !== -1) {
+        faculty[facultyIndex] = { ...faculty[facultyIndex], ...data };
         await writeData(faculty);
         return faculty[facultyIndex];
     }

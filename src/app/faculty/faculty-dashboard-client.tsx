@@ -2,13 +2,21 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, LogOut } from 'lucide-react';
+import { Loader2, LogOut, User } from 'lucide-react';
 import type { Department, LeaveRequest, Faculty } from '@/lib/types';
 import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
 import { LoginForm } from './login-form';
 import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { NewLeaveRequestDialog } from './new-leave-request-dialog';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
 
 function LeaveRequestList({ requests, onDelete }: { requests: LeaveRequest[], onDelete: () => void }) {
     if (requests.length === 0) {
@@ -37,7 +45,7 @@ function LeaveRequestList({ requests, onDelete }: { requests: LeaveRequest[], on
     );
 }
 
-function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: () => void; }) {
+function AuthenticatedView({ faculty, onLogout }: { faculty: Omit<Faculty, 'password'>; onLogout: () => void; }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -63,10 +71,24 @@ function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: 
                 <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
                 <div className="flex items-center gap-2">
                     <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
-                    <Button variant="outline" onClick={onLogout}>
-                        <LogOut className="mr-2 h-4 w-4" />
-                        Logout
-                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="icon">
+                          <User className="h-4 w-4" />
+                          <span className="sr-only">User Menu</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem asChild>
+                          <Link href="/profile">Profile</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={onLogout}>
+                          <LogOut className="mr-2 h-4 w-4" />
+                          <span>Logout</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                 </div>
             </div>
             <div className="mt-6">
@@ -77,7 +99,7 @@ function AuthenticatedView({ faculty, onLogout }: { faculty: Faculty; onLogout: 
 }
 
 export function FacultyDashboardClient({ department }: { department?: Department }) {
-  const [authenticatedFaculty, setAuthenticatedFaculty] = useState<Faculty | null>(null);
+  const [authenticatedFaculty, setAuthenticatedFaculty] = useState<Omit<Faculty, 'password'> | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
@@ -102,15 +124,19 @@ export function FacultyDashboardClient({ department }: { department?: Department
     }
   }, [department]);
 
-  const handleLoginSuccess = (faculty: Faculty) => {
+  const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
     sessionStorage.setItem('authenticated_faculty_Id', faculty.id);
     sessionStorage.setItem('authenticated_faculty_Department', faculty.department);
+    sessionStorage.setItem('authenticated_user_role', 'faculty');
+    sessionStorage.setItem('authenticated_user', JSON.stringify(faculty));
     setAuthenticatedFaculty(faculty);
   };
 
   const handleLogout = () => {
     sessionStorage.removeItem('authenticated_faculty_Id');
     sessionStorage.removeItem('authenticated_faculty_Department');
+    sessionStorage.removeItem('authenticated_user_role');
+    sessionStorage.removeItem('authenticated_user');
     setAuthenticatedFaculty(null);
   };
 

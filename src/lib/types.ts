@@ -57,8 +57,13 @@ export interface Faculty {
 export interface Hod {
   name: string;
   department: Department;
+  username: string;
+  password: string;
 }
 
 export interface Principal {
   name: string;
+  department: Department;
+  username: string;
+  password: string;
 }

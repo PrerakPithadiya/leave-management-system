@@ -1,0 +1,33 @@
+
+[
+  {
+    "name": "Ms. Anjali Sharma",
+    "username": "CSE111",
+    "password": "CSEPRL111",
+    "department": "Computer Science and Engineering (CSE)"
+  },
+  {
+    "name": "Prof. Suresh Menon",
+    "username": "ECE111",
+    "password": "ECEPRL111",
+    "department": "Electronics and Communication Engineering (ECE)"
+  },
+  {
+    "name": "Mr. Rohit Kumar",
+    "username": "EEE111",
+    "password": "EEEPRL111",
+    "department": "Electrical and Electronics Engineering (EEE)"
+  },
+  {
+    "name": "Ms. Divya Rao",
+    "username": "MECH111",
+    "password": "MECHPRL111",
+    "department": "Mechanical Engineering (MECH)"
+  },
+  {
+    "name": "Dr. Neha Patel",
+    "username": "CIVIL111",
+    "password": "CIVILPRL111",
+    "department": "Civil Engineering (CIVIL)"
+  }
+]

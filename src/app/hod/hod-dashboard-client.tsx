@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, LogOut } from 'lucide-react';
+import { Loader2, LogOut, User } from 'lucide-react';
 import type { Department, LeaveRequest, Hod } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { HodLoginForm } from './hod-login-form';
@@ -12,6 +12,14 @@ import { useToast } from '@/hooks/use-toast';
 import { AnalyticsView } from '@/components/analytics/analytics-view';
 import { LeaveCalendarView } from '@/components/calendar/leave-calendar-view';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
 
 function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
   if (requests.length === 0) {
@@ -39,7 +47,7 @@ function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[]
   );
 }
 
-function AuthenticatedHodView({ hod, onLogout }: { hod: Hod, onLogout: () => void }) {
+function AuthenticatedHodView({ hod, onLogout }: { hod: Omit<Hod, 'password'>, onLogout: () => void }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const { toast } = useToast();
@@ -90,10 +98,24 @@ function AuthenticatedHodView({ hod, onLogout }: { hod: Hod, onLogout: () => voi
         <>
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-semibold">Welcome, {hod.name} ({departmentAbbreviation} HOD)</h3>
-                <Button variant="outline" onClick={onLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Logout
-                </Button>
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="icon">
+                        <User className="h-4 w-4" />
+                        <span className="sr-only">User Menu</span>
+                    </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                    <DropdownMenuItem asChild>
+                        <Link href="/profile">Profile</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={onLogout}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>Logout</span>
+                    </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
             <Tabs defaultValue="pending">
               <TabsList className="grid w-full grid-cols-4">
@@ -120,7 +142,7 @@ function AuthenticatedHodView({ hod, onLogout }: { hod: Hod, onLogout: () => voi
 }
 
 export function HodDashboardClient({ department }: { department?: Department }) {
-  const [authenticatedHod, setAuthenticatedHod] = useState<Hod | null>(null);
+  const [authenticatedHod, setAuthenticatedHod] = useState<Omit<Hod, 'password'> | null>(null);
   
   useEffect(() => {
     if (department) {
@@ -131,12 +153,13 @@ export function HodDashboardClient({ department }: { department?: Department }) 
             if (storedHod.department === department) {
                 setAuthenticatedHod(storedHod);
             } else {
-                // Clear previous HOD session if department changes
                 sessionStorage.removeItem('authenticated_hod');
+                sessionStorage.removeItem('authenticated_user_role');
                 setAuthenticatedHod(null);
             }
         } catch (e) {
             sessionStorage.removeItem('authenticated_hod');
+            sessionStorage.removeItem('authenticated_user_role');
             setAuthenticatedHod(null);
         }
       } else {
@@ -147,13 +170,15 @@ export function HodDashboardClient({ department }: { department?: Department }) 
     }
   }, [department]);
 
-  const handleLoginSuccess = (hod: Hod) => {
+  const handleLoginSuccess = (hod: Omit<Hod, 'password'>) => {
     sessionStorage.setItem('authenticated_hod', JSON.stringify(hod));
+    sessionStorage.setItem('authenticated_user_role', 'hod');
     setAuthenticatedHod(hod);
   };
 
   const handleLogout = () => {
     sessionStorage.removeItem('authenticated_hod');
+    sessionStorage.removeItem('authenticated_user_role');
     setAuthenticatedHod(null);
   };
 
