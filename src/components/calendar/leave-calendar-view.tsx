@@ -88,7 +88,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
     
         const dayClassName = cn(
             buttonVariants({ variant: 'ghost' }),
-            "h-16 w-16 p-0 font-normal relative rounded-md text-base flex items-center justify-center",
+            "h-16 w-16 p-0 font-normal relative rounded-md text-base grid place-items-center",
             props.activeModifiers?.today && "border-2 border-primary",
             isMixed 
                 ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900 font-bold"
@@ -151,7 +151,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                             cell: 'h-16 w-16 text-center text-base p-0 relative',
                             day: cn(
                                 buttonVariants({ variant: 'ghost' }),
-                                'h-16 w-16 p-0 font-normal flex items-center justify-center'
+                                'h-16 w-16 p-0 font-normal grid place-items-center'
                             ),
                             day_today: 'bg-accent text-accent-foreground',
                         }}
