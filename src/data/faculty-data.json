@@ -1,3 +1,4 @@
+
 [
   {
     "id": "CSE001",
@@ -33,7 +34,7 @@
     "password": "CSEPASS004",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 5
   },
   {
     "id": "CSE005",
@@ -42,7 +43,7 @@
     "password": "CSEPASS005",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 3
   },
   {
     "id": "CSE006",
@@ -96,7 +97,7 @@
     "password": "ECEPASS001",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 7
   },
   {
     "id": "ECE002",
@@ -105,7 +106,7 @@
     "password": "ECEPASS002",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "ECE003",
@@ -186,7 +187,7 @@
     "password": "EEEPASS001",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 3
   },
   {
     "id": "EEE002",
@@ -195,7 +196,7 @@
     "password": "EEEPASS002",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 6
   },
   {
     "id": "EEE003",
@@ -285,7 +286,7 @@
     "password": "MECHPASS002",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "MECH003",
@@ -294,7 +295,7 @@
     "password": "MECHPASS003",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 5
   },
   {
     "id": "MECH004",
@@ -366,7 +367,7 @@
     "password": "CIVILPASS001",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 4
   },
   {
     "id": "CIVIL002",
@@ -375,7 +376,7 @@
     "password": "CIVILPASS002",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 6
   },
   {
     "id": "CIVIL003",
@@ -450,3 +451,5 @@
     "leavesUsed": 0
   }
 ]
+
+    
