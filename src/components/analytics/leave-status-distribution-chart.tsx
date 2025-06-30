@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
@@ -46,9 +47,9 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
                 />
               } 
             />
-            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} strokeWidth={2}>
+            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} strokeWidth={0}>
               {data.map((entry) => (
-                <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} stroke='hsl(var(--background))' />
+                <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} />
               ))}
             </Pie>
           </PieChart>
