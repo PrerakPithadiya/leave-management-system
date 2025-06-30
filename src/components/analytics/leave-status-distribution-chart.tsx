@@ -10,7 +10,7 @@ const STATUS_COLORS: Partial<Record<LeaveStatus, string>> = {
   'Pending Principal Approval': 'hsl(var(--chart-1))',
   'Pending HOD Approval': 'hsl(var(--chart-4))',
   'Rejected by HOD': 'hsl(var(--chart-5))',
-  'Rejected by Principal': 'hsl(var(--chart-5))',
+  'Rejected by Principal': 'hsl(var(--chart-3))',
   'Withdrawn': 'hsl(var(--muted))',
 };
 
