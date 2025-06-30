@@ -137,7 +137,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                 <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-green-100" /> Approved</div>
                 <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-yellow-100" /> Pending HOD</div>
                 <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-blue-100" /> Pending Principal</div>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100" /> Mixed</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100" /> Multiple Statuses</div>
             </div>
             <div className="p-2 sm:p-4 flex justify-center">
             <Calendar
