@@ -7,7 +7,7 @@ import { getFacultyLeaveRequests } from '@/app/actions';
 import type { Department, LeaveRequest } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 import { eachDayOfInterval, format } from 'date-fns';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
 import type { DayContentProps } from 'react-day-picker';
 import { buttonVariants } from '@/components/ui/button';
@@ -87,8 +87,8 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         const isMixed = statusCount > 1;
     
         const dayClassName = cn(
-            buttonVariants({ variant: 'ghost', size: 'icon' }),
-            "h-9 w-9 p-0 font-normal relative rounded-md",
+            buttonVariants({ variant: 'ghost' }),
+            "h-16 w-16 p-0 font-normal relative rounded-md text-base",
             props.activeModifiers?.today && "border-2 border-primary",
             isMixed 
                 ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-800"
@@ -102,16 +102,16 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         );
     
         return (
-            <Popover>
-                <PopoverTrigger asChild>
-                    <div className={dayClassName} >
+            <Tooltip delayDuration={100}>
+                <TooltipTrigger asChild>
+                    <div className={dayClassName}>
                         {format(props.date, 'd')}
                     </div>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto min-w-[20rem]" side="top" align="center">
+                </TooltipTrigger>
+                <TooltipContent className="w-auto min-w-[20rem] p-0" side="top" align="center">
                     <DayLeaveDetails leaves={leaves} date={props.date} />
-                </PopoverContent>
-            </Popover>
+                </TooltipContent>
+            </Tooltip>
         );
     }
 
@@ -139,12 +139,25 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                 <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-blue-100" /> Pending Principal</div>
                 <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100" /> Multiple Statuses</div>
             </div>
-            <div className="p-2 sm:p-4 flex justify-center">
-            <Calendar
-                mode="single"
-                components={{ Day: DayWithLeaves }}
-            />
-            </div>
+            <TooltipProvider>
+                <div className="p-4 flex justify-center">
+                    <Calendar
+                        fixedWeeks
+                        mode="single"
+                        components={{ Day: DayWithLeaves }}
+                        className="p-0"
+                        classNames={{
+                            head_cell: 'w-16 rounded-md font-normal text-[0.8rem]',
+                            cell: 'h-16 w-16 text-center text-base p-0 relative',
+                            day: cn(
+                                buttonVariants({ variant: 'ghost' }),
+                                'h-16 w-16 p-0 font-normal'
+                            ),
+                            day_today: 'bg-accent text-accent-foreground',
+                        }}
+                    />
+                </div>
+            </TooltipProvider>
         </div>
     );
 }
