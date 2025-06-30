@@ -99,7 +99,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                 : hasApproved 
                 ? "bg-green-100 text-green-900 hover:bg-green-100/80 hover:text-green-900 font-bold"
                 : "",
-            props.activeModifiers.outside && "opacity-50"
+            props.activeModifiers?.outside && "opacity-50"
         );
     
         return (
