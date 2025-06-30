@@ -144,41 +144,6 @@ export async function addRequest(data: {
     throw new Error(`You only have ${remainingLeaves} leaves remaining for the year. You cannot request ${duration} days.`);
   }
 
-  const allFacultyRequests = await getLeaveRequests({ facultyId: data.facultyId });
-  const activeRequests = allFacultyRequests.filter(req => 
-    !req.status.startsWith('Rejected') && req.status !== 'Withdrawn'
-  );
-
-  const requestDate = new Date(startDate);
-  const requestMonth = getMonth(requestDate);
-  const requestYear = requestDate.getFullYear();
-
-  const prevMonthDate = subMonths(requestDate, 1);
-  const prevMonth = getMonth(prevMonthDate);
-  const prevMonthYear = prevMonthDate.getFullYear();
-
-  const leavesInPreviousMonth = activeRequests
-    .filter(req => {
-        const reqDate = new Date(req.startDate);
-        return getMonth(reqDate) === prevMonth && reqDate.getFullYear() === prevMonthYear;
-    })
-    .reduce((total, req) => total + req.duration, 0);
-
-  if (leavesInPreviousMonth >= 2) {
-    throw new Error("You have already used this month's leave allowance by taking two leaves last month. Your next available leave is next month.");
-  }
-  
-  const leavesInCurrentMonth = activeRequests
-    .filter(req => {
-        const reqDate = new Date(req.startDate);
-        return getMonth(reqDate) === requestMonth && reqDate.getFullYear() === requestYear;
-    })
-    .reduce((total, req) => total + req.duration, 0);
-  
-  if (leavesInCurrentMonth + duration > 2) {
-    throw new Error(`You cannot take more than 2 days of leave in a single month. You have already taken/requested ${leavesInCurrentMonth} days this month.`);
-  }
-
   await addLeaveRequest({
     ...data,
     startDate,
