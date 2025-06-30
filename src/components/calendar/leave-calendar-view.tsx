@@ -90,18 +90,18 @@ export function LeaveCalendarView({ department }: { department: Department }) {
 
         const dayClassName = cn(
             buttonVariants({ variant: 'ghost' }),
-            "h-16 w-16 p-0 font-normal relative rounded-full grid place-items-center",
+            "h-16 w-16 p-0 relative rounded-full grid place-items-center",
             props.activeModifiers?.today && !isOutside && "border-2 border-primary",
             isMixed 
-                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900 font-bold"
+                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900"
                 : hasPendingPrincipal 
-                ? "bg-blue-100 text-blue-900 hover:bg-blue-100/80 hover:text-blue-900 font-bold"
+                ? "bg-blue-100 text-blue-900 hover:bg-blue-100/80 hover:text-blue-900"
                 : hasPendingHOD 
-                ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-100/80 hover:text-yellow-900 font-bold"
+                ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-100/80 hover:text-yellow-900"
                 : hasApproved 
-                ? "bg-green-100 text-green-900 hover:bg-green-100/80 hover:text-green-900 font-bold"
+                ? "bg-green-100 text-green-900 hover:bg-green-100/80 hover:text-green-900"
                 : "",
-            isOutside && "opacity-40"
+            isOutside ? "opacity-40 font-normal" : "font-bold"
         );
     
         return (
@@ -154,10 +154,10 @@ export function LeaveCalendarView({ department }: { department: Department }) {
                             cell: 'h-16 w-16 text-center text-base p-0 relative',
                             day: cn(
                                 buttonVariants({ variant: 'ghost' }),
-                                'h-16 w-16 p-0 font-normal grid place-items-center rounded-full'
+                                'h-16 w-16 p-0 font-bold grid place-items-center rounded-full'
                             ),
                             day_today: 'bg-accent text-accent-foreground',
-                            day_outside: "text-muted-foreground opacity-40",
+                            day_outside: "text-muted-foreground opacity-40 font-normal",
                         }}
                     />
                 </div>
