@@ -138,6 +138,10 @@ export async function addRequest(data: {
   if (duration <= 0) {
     throw new Error('End date must be after or the same as the start date.');
   }
+
+  if (duration > 2) {
+    throw new Error('Leave requests cannot exceed 2 days in a single month.');
+  }
   
   const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
   if (duration > remainingLeaves) {
