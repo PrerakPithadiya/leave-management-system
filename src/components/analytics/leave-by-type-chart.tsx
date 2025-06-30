@@ -32,7 +32,7 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
 
   return (
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-      <ResponsiveContainer width="100%" height={250}>
+      <ResponsiveContainer width="100%" height={300}>
         <PieChart>
           <Tooltip 
             content={
@@ -43,17 +43,24 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
               />
             } 
           />
-          <Pie data={data} dataKey="value" nameKey="name" cx="35%" cy="50%" outerRadius={80}>
+           <Legend
+            verticalAlign="top"
+            content={({ payload }) => (
+                <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 mb-4">
+                    {payload?.map((entry, index) => (
+                        <li key={`item-${index}`} className="flex items-center gap-2 text-sm">
+                            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: entry.color }} />
+                            <span>{entry.value}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+          />
+          <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} innerRadius={50}>
             {data.map((entry) => (
               <Cell key={`cell-${entry.name}`} fill={getLeaveTypeColor(entry.name)} />
             ))}
           </Pie>
-          <Legend
-            layout="vertical"
-            verticalAlign="middle"
-            align="right"
-            wrapperStyle={{ paddingLeft: '30px' }}
-          />
         </PieChart>
       </ResponsiveContainer>
     </ChartContainer>
