@@ -40,7 +40,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
 
     useEffect(() => {
         setIsLoading(true);
-        getFacultyLeaveRequests(department).then(data => {
+        getFacultyLeaveRequests({ department }).then(data => {
             const parsedRequests = data.map(r => ({
                 ...r,
                 startDate: new Date(r.startDate),
