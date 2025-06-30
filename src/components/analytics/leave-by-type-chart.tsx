@@ -1,4 +1,3 @@
-
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
@@ -7,7 +6,7 @@ import type { LeaveType } from '@/lib/types';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import React from 'react';
 
-const LEAVE_TYPE_COLORS: Partial<Record<LeaveType, string>> = {
+const LEAVE_TYPE_COLORS: Record<LeaveType, string> = {
   'Sick Leave': 'hsl(var(--chart-1))',
   'Casual Leave': 'hsl(var(--chart-2))',
   'Earned Leave': 'hsl(var(--chart-3))',
@@ -50,29 +49,11 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
                 />
                 } 
             />
-            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={70} innerRadius={50} startAngle={90} endAngle={450}>
+            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} strokeWidth={2}>
                 {data.map((entry) => (
-                <Cell key={`cell-${entry.name}`} fill={getLeaveTypeColor(entry.name)} />
+                <Cell key={`cell-${entry.name}`} fill={getLeaveTypeColor(entry.name)} stroke='hsl(var(--background))' />
                 ))}
             </Pie>
-            <text
-                x="50%"
-                y="50%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                className="fill-foreground text-2xl font-bold"
-            >
-                {totalValue.toLocaleString()}
-            </text>
-            <text
-                x="50%"
-                y="65%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                className="fill-muted-foreground text-sm"
-            >
-                Requests
-            </text>
             </PieChart>
         </ResponsiveContainer>
         </ChartContainer>
@@ -88,6 +69,10 @@ export function LeaveByTypeChart({ data }: { data: { name: string; value: number
                             <TableCell className="text-right py-1.5 px-2 font-semibold">{item.value}</TableCell>
                         </TableRow>
                     ))}
+                    <TableRow className="border-t-2 border-border font-bold mt-2">
+                        <TableCell className="py-2 px-2">Total Requests</TableCell>
+                        <TableCell className="text-right py-2 px-2">{totalValue}</TableCell>
+                    </TableRow>
                 </TableBody>
             </Table>
         </div>

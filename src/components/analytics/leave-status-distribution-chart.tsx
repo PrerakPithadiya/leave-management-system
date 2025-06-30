@@ -1,4 +1,3 @@
-
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
@@ -47,29 +46,11 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
                 />
               } 
             />
-            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={70} innerRadius={50} startAngle={90} endAngle={450}>
+            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} strokeWidth={2}>
               {data.map((entry) => (
-                <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} />
+                <Cell key={`cell-${entry.name}`} fill={getStatusColor(entry.name)} stroke='hsl(var(--background))' />
               ))}
             </Pie>
-            <text
-                x="50%"
-                y="50%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                className="fill-foreground text-2xl font-bold"
-            >
-                {totalValue.toLocaleString()}
-            </text>
-            <text
-                x="50%"
-                y="65%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                className="fill-muted-foreground text-sm"
-            >
-                Requests
-            </text>
           </PieChart>
         </ResponsiveContainer>
       </ChartContainer>
@@ -85,6 +66,10 @@ export function LeaveStatusDistributionChart({ data }: { data: { name: string; v
                         <TableCell className="text-right py-1.5 px-2 font-semibold">{item.value}</TableCell>
                     </TableRow>
                 ))}
+                 <TableRow className="border-t-2 border-border font-bold mt-2">
+                    <TableCell className="py-2 px-2">Total Requests</TableCell>
+                    <TableCell className="text-right py-2 px-2">{totalValue}</TableCell>
+                </TableRow>
             </TableBody>
         </Table>
       </div>
