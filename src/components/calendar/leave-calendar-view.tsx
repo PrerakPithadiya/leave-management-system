@@ -88,7 +88,7 @@ export function LeaveCalendarView({ department }: { department: Department }) {
     
         const dayClassName = cn(
             buttonVariants({ variant: 'ghost' }),
-            "h-16 w-16 p-0 font-normal relative rounded-md text-base grid place-items-center",
+            "h-16 w-16 p-0 font-normal relative rounded-full text-base grid place-items-center",
             props.activeModifiers?.today && "border-2 border-primary",
             isMixed 
                 ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900 font-bold"
@@ -134,10 +134,10 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         <div className="rounded-md border bg-card">
              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 p-4 border-b text-sm">
                 <p className='font-semibold'>Legend:</p>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-green-100" /> Approved</div>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-yellow-100" /> Pending HOD</div>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-blue-100" /> Pending Principal</div>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100" /> Multiple Statuses</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-green-100" /> Approved</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-yellow-100" /> Pending HOD</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-blue-100" /> Pending Principal</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100" /> Multiple Statuses</div>
             </div>
             <TooltipProvider>
                 <div className="p-4 flex justify-center">
