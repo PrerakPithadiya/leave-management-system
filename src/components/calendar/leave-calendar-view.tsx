@@ -12,7 +12,6 @@ import { LeaveStatusBadge } from '@/components/leave/leave-status-badge';
 import type { DayContentProps } from 'react-day-picker';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { DayContent } from 'react-day-picker';
 
 
 type LeavesByDate = Map<string, LeaveRequest[]>;
@@ -75,8 +74,21 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         const dateString = format(props.date, 'yyyy-MM-dd');
         const leaves = leavesByDate.get(dateString);
     
+        const isOutside = !!props.activeModifiers?.outside;
+        const isToday = !!props.activeModifiers?.today && !isOutside;
+
         if (!leaves || leaves.length === 0) {
-            return <DayContent {...props} />;
+            const regularDayClassName = cn(
+                buttonVariants({ variant: 'ghost' }),
+                'h-16 w-16 p-0 grid place-items-center rounded-full',
+                isToday && 'bg-accent text-accent-foreground',
+                isOutside ? "text-muted-foreground opacity-40 font-normal" : "font-bold"
+            );
+            return (
+                <div className={regularDayClassName}>
+                    {format(props.date, 'd')}
+                </div>
+            );
         }
     
         const hasApproved = leaves.some(l => l.status === 'Approved');
@@ -86,12 +98,10 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         const statusCount = [hasApproved, hasPendingPrincipal, hasPendingHOD].filter(Boolean).length;
         const isMixed = statusCount > 1;
     
-        const isOutside = !!props.activeModifiers?.outside;
-
         const dayClassName = cn(
             buttonVariants({ variant: 'ghost' }),
             "h-16 w-16 p-0 relative rounded-full grid place-items-center",
-            props.activeModifiers?.today && !isOutside && "border-2 border-primary",
+            isToday && "border-2 border-primary",
             isMixed 
                 ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900"
                 : hasPendingPrincipal 
