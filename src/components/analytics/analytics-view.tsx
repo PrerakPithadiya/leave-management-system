@@ -71,21 +71,21 @@ export function AnalyticsView({ department }: { department: Department }) {
   return (
     <div className="grid gap-6">
         <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
-            <Card>
+            <Card className="flex flex-col">
                 <CardHeader>
                     <CardTitle>Leaves by Type</CardTitle>
                     <CardDescription>Distribution of different leave types requested.</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-1">
                     {leaveByType && <LeaveByTypeChart data={leaveByType} />}
                 </CardContent>
             </Card>
-            <Card>
+            <Card className="flex flex-col">
                 <CardHeader>
                     <CardTitle>Leaves by Status</CardTitle>
                     <CardDescription>Distribution of current leave statuses.</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-1">
                     {leaveByStatus && <LeaveStatusDistributionChart data={leaveByStatus} />}
                 </CardContent>
             </Card>
