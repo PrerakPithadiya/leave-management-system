@@ -80,21 +80,31 @@ export function LeaveCalendarView({ department }: { department: Department }) {
         }
     
         const hasApproved = leaves.some(l => l.status === 'Approved');
-        const hasPending = leaves.some(l => l.status.startsWith('Pending'));
+        const hasPendingPrincipal = leaves.some(l => l.status === 'Pending Principal Approval');
+        const hasPendingHOD = leaves.some(l => l.status === 'Pending HOD Approval');
+
+        const statusCount = [hasApproved, hasPendingPrincipal, hasPendingHOD].filter(Boolean).length;
+        const isMixed = statusCount > 1;
     
-        const buttonClassName = cn(
+        const dayClassName = cn(
             buttonVariants({ variant: 'ghost', size: 'icon' }),
             "h-9 w-9 p-0 font-normal relative rounded-md",
             props.activeModifiers?.today && "border-2 border-primary",
-            hasApproved && !hasPending && "bg-accent text-accent-foreground hover:bg-accent/90",
-            hasPending && !hasApproved && "bg-primary/20 text-primary hover:bg-primary/30",
-            hasPending && hasApproved && "bg-gradient-to-br from-primary/20 via-primary/5 to-accent text-primary"
+            isMixed 
+                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-800"
+                : hasPendingPrincipal 
+                ? "bg-blue-100 text-blue-800 hover:bg-blue-100/80"
+                : hasPendingHOD 
+                ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100/80"
+                : hasApproved 
+                ? "bg-green-100 text-green-800 hover:bg-green-100/80"
+                : ""
         );
     
         return (
             <Popover>
                 <PopoverTrigger asChild>
-                    <div className={buttonClassName} >
+                    <div className={dayClassName} >
                         {format(props.date, 'd')}
                     </div>
                 </PopoverTrigger>
@@ -122,16 +132,16 @@ export function LeaveCalendarView({ department }: { department: Department }) {
 
     return (
         <div className="rounded-md border bg-card">
-             <div className="flex flex-wrap items-center gap-4 p-4 border-b text-sm">
+             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 p-4 border-b text-sm">
                 <p className='font-semibold'>Legend:</p>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-accent" /> Approved</div>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-primary/20" /> Pending</div>
-                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-primary/20 to-accent" /> Mixed</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-green-100" /> Approved</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-yellow-100" /> Pending HOD</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-blue-100" /> Pending Principal</div>
+                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-md bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100" /> Mixed</div>
             </div>
-            <div className="p-2 sm:p-4">
+            <div className="p-2 sm:p-4 flex justify-center">
             <Calendar
                 mode="single"
-                className="w-full"
                 components={{ Day: DayWithLeaves }}
             />
             </div>
