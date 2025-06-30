@@ -91,13 +91,13 @@ export function LeaveCalendarView({ department }: { department: Department }) {
             "h-16 w-16 p-0 font-normal relative rounded-md text-base flex items-center justify-center",
             props.activeModifiers?.today && "border-2 border-primary",
             isMixed 
-                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 font-bold"
+                ? "bg-gradient-to-br from-yellow-100 via-blue-100 to-green-100 text-slate-900 hover:text-slate-900 font-bold"
                 : hasPendingPrincipal 
-                ? "bg-blue-100 text-blue-900 hover:bg-blue-100/80 font-bold"
+                ? "bg-blue-100 text-blue-900 hover:bg-blue-100/80 hover:text-blue-900 font-bold"
                 : hasPendingHOD 
-                ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-100/80 font-bold"
+                ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-100/80 hover:text-yellow-900 font-bold"
                 : hasApproved 
-                ? "bg-green-100 text-green-900 hover:bg-green-100/80 font-bold"
+                ? "bg-green-100 text-green-900 hover:bg-green-100/80 hover:text-green-900 font-bold"
                 : ""
         );
     
