@@ -25,7 +25,7 @@ export default function WelcomePage() {
           </Button>
         </div>
       </main>
-      <div className="w-full">
+      <footer className="w-full text-center text-muted-foreground text-sm">
         <Image
           src="https://placehold.co/1920x600.png"
           alt="Noble University Campus"
@@ -34,9 +34,9 @@ export default function WelcomePage() {
           className="object-cover w-full h-64 md:h-96"
           data-ai-hint="university campus"
         />
-      </div>
-      <footer className="w-full py-6 text-center text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} Noble University. All rights reserved.</p>
+        <div className="py-6">
+          <p>&copy; {new Date().getFullYear()} Noble University. All rights reserved.</p>
+        </div>
       </footer>
     </div>
   );
