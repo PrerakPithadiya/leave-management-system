@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 
 export default function WelcomePage() {
   return (
@@ -25,18 +24,8 @@ export default function WelcomePage() {
           </Button>
         </div>
       </main>
-      <footer className="w-full text-center text-muted-foreground text-sm">
-        <Image
-          src="https://placehold.co/1920x600.png"
-          alt="Noble University Campus"
-          width={1920}
-          height={600}
-          className="object-cover w-full h-64 md:h-96"
-          data-ai-hint="university campus"
-        />
-        <div className="py-6">
-          <p>&copy; {new Date().getFullYear()} Noble University. All rights reserved.</p>
-        </div>
+      <footer className="w-full text-center text-muted-foreground text-sm py-6">
+        <p>&copy; {new Date().getFullYear()} Noble University. All rights reserved.</p>
       </footer>
     </div>
   );
