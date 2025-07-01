@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'LeaveLogic',
-  description: 'A faculty leave management system.',
+  title: 'Noble University | LeaveLogic',
+  description: 'A faculty leave management system for Noble University.',
 };
 
 export default function RootLayout({

@@ -15,7 +15,7 @@ export function Header({ title }: { title: string }) {
       <div className="flex items-center gap-4">
         <Link href="/" className="flex items-center gap-2">
           <University className="w-6 h-6 text-primary" />
-          <span className="text-lg font-semibold text-primary font-headline">LeaveLogic</span>
+          <span className="text-lg font-semibold text-primary font-headline">Noble University</span>
         </Link>
         <h1 className="hidden md:block text-xl font-semibold text-foreground/80">{title}</h1>
       </div>
@@ -39,7 +39,7 @@ export function Header({ title }: { title: string }) {
             <div className="grid gap-4 py-6">
               <Link href="/" className="flex items-center gap-2 mb-4">
                 <University className="w-6 h-6 text-primary" />
-                <span className="text-lg font-semibold text-primary font-headline">LeaveLogic</span>
+                <span className="text-lg font-semibold text-primary font-headline">Noble University</span>
               </Link>
               {navItems.map((item) => (
                 <Link
