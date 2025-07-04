@@ -19,6 +19,7 @@ export default function HODDashboard({
 
   const year = typeof searchParams?.year === 'string' ? searchParams.year : undefined;
   const month = typeof searchParams?.month === 'string' ? searchParams.month : undefined;
+  const tab = typeof searchParams?.tab === 'string' ? searchParams.tab : undefined;
 
   return (
     <DashboardPage
@@ -30,7 +31,7 @@ export default function HODDashboard({
         </div>
       }
     >
-      <HodDashboardClient department={department} year={year} month={month} />
+      <HodDashboardClient department={department} year={year} month={month} tab={tab} />
     </DashboardPage>
   );
 }

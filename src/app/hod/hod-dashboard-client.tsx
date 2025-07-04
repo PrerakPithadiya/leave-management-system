@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { Loader2, LogOut, User } from 'lucide-react';
 import type { Department, LeaveRequest, Hod } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
@@ -25,17 +26,23 @@ function AuthenticatedHodView({
   hod,
   year,
   month,
+  tab,
   onLogout,
 }: {
   hod: Omit<Hod, 'password'>,
   year?: string;
   month?: string;
+  tab?: string;
   onLogout: () => void;
 }) {
   const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
   const departmentAbbreviation = hod.department.match(/\(([^)]+)\)/)?.[1] || hod.department;
+  
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   const fetchRequests = useCallback(() => {
     setIsLoading(true);
@@ -66,6 +73,12 @@ function AuthenticatedHodView({
     }
   };
 
+  const handleTabChange = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('tab', value);
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
   if (isLoading) {
     return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
   }
@@ -76,6 +89,9 @@ function AuthenticatedHodView({
 
   const pendingRequests = requests.filter(r => r.status === 'Pending HOD Approval');
   const otherRequests = requests.filter(r => r.status !== 'Pending HOD Approval');
+  
+  const validTabs = ['pending', 'history', 'analytics', 'calendar'];
+  const defaultTab = tab && validTabs.includes(tab) ? tab : 'pending';
 
   return (
     <>
@@ -100,7 +116,7 @@ function AuthenticatedHodView({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <Tabs defaultValue="pending">
+      <Tabs defaultValue={defaultTab} onValueChange={handleTabChange}>
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
           <TabsTrigger value="history">Department History</TabsTrigger>
@@ -128,10 +144,12 @@ export function HodDashboardClient({
   department,
   year,
   month,
+  tab,
 }: {
   department?: Department;
   year?: string;
   month?: string;
+  tab?: string;
 }) {
   const [authenticatedHod, setAuthenticatedHod] = useState<Omit<Hod, 'password'> | null>(null);
 
@@ -188,5 +206,5 @@ export function HodDashboardClient({
     return <HodLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedHodView hod={authenticatedHod} year={year} month={month} onLogout={handleLogout} />;
+  return <AuthenticatedHodView hod={authenticatedHod} year={year} month={month} tab={tab} onLogout={handleLogout} />;
 }
