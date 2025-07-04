@@ -6,7 +6,6 @@ import { Loader2, LogOut, User } from 'lucide-react';
 import type { Department, LeaveRequest, Faculty } from '@/lib/types';
 import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
 import { LoginForm } from './login-form';
-import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { NewLeaveRequestDialog } from './new-leave-request-dialog';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,33 +16,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
-
-function LeaveRequestList({ requests, onDelete }: { requests: LeaveRequest[], onDelete: () => void }) {
-    if (requests.length === 0) {
-        return (
-          <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
-            <h3 className="text-xl font-semibold">No Leave Requests Found</h3>
-            <p className="text-muted-foreground mt-2">You have not submitted any leave requests yet.</p>
-          </div>
-        );
-    }
-    
-    // Dates are now strings, so we need to convert them back to Date objects for formatting.
-    const parsedRequests = requests.map(r => ({
-        ...r,
-        startDate: new Date(r.startDate),
-        endDate: new Date(r.endDate),
-        createdAt: new Date(r.createdAt),
-    }))
-
-    return (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {parsedRequests.map((request) => (
-            <LeaveRequestCard key={request.id} request={request} role="faculty" onDelete={onDelete} />
-        ))}
-        </div>
-    );
-}
+import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 
 function AuthenticatedView({ faculty, onLogout }: { faculty: Omit<Faculty, 'password'>; onLogout: () => void; }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
@@ -92,7 +65,7 @@ function AuthenticatedView({ faculty, onLogout }: { faculty: Omit<Faculty, 'pass
                 </div>
             </div>
             <div className="mt-6">
-                {requests && <LeaveRequestList requests={requests} onDelete={refreshLeaveRequests} />}
+                {requests && <LeaveRequestTable requests={requests} role="faculty" onDelete={refreshLeaveRequests} />}
             </div>
         </>
     );

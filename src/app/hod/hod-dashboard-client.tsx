@@ -6,7 +6,6 @@ import { Loader2, LogOut, User } from 'lucide-react';
 import type { Department, LeaveRequest, Hod } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { HodLoginForm } from './hod-login-form';
-import { LeaveRequestCard } from '@/components/leave/leave-request-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { AnalyticsView } from '@/components/analytics/analytics-view';
@@ -20,32 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
-
-function LeaveRequestList({ requests, handleAction }: { requests: LeaveRequest[], handleAction: (requestId: string, action: "approve" | "reject", remarks?: string) => Promise<void> }) {
-  if (requests.length === 0) {
-    return (
-      <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
-        <h3 className="text-xl font-semibold">No Requests Found</h3>
-        <p className="text-muted-foreground mt-2">There are no leave requests to show in this category.</p>
-      </div>
-    );
-  }
-
-  const parsedRequests = requests.map(r => ({
-      ...r,
-      startDate: new Date(r.startDate),
-      endDate: new Date(r.endDate),
-      createdAt: new Date(r.createdAt),
-  }))
-
-  return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {parsedRequests.map((request) => (
-        <LeaveRequestCard key={request.id} request={request} role="hod" onAction={handleAction} />
-      ))}
-    </div>
-  );
-}
+import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 
 function AuthenticatedHodView({ hod, onLogout }: { hod: Omit<Hod, 'password'>, onLogout: () => void }) {
     const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
@@ -125,10 +99,10 @@ function AuthenticatedHodView({ hod, onLogout }: { hod: Omit<Hod, 'password'>, o
                 <TabsTrigger value="calendar">Calendar View</TabsTrigger>
               </TabsList>
               <TabsContent value="pending" className="mt-6">
-                <LeaveRequestList requests={pendingRequests} handleAction={handleAction} />
+                <LeaveRequestTable requests={pendingRequests} role="hod" onAction={handleAction} />
               </TabsContent>
               <TabsContent value="history" className="mt-6">
-                <LeaveRequestList requests={otherRequests} handleAction={handleAction} />
+                <LeaveRequestTable requests={otherRequests} role="hod" onAction={handleAction} />
               </TabsContent>
               <TabsContent value="analytics" className="mt-6">
                 <AnalyticsView department={hod.department} />

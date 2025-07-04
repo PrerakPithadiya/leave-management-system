@@ -1,5 +1,17 @@
-
 [
+  {
+    "facultyId": "CSE001",
+    "leaveType": "Duty Leave",
+    "startDate": "2025-07-04T18:30:00.000Z",
+    "endDate": "2025-07-05T18:30:00.000Z",
+    "reason": "QQQQQQQQQQQQQQQQ",
+    "duration": 2,
+    "name": "Dr. Rajesh Kumar",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "30",
+    "createdAt": "2025-07-04T06:31:35.339Z",
+    "status": "Pending HOD Approval"
+  },
   {
     "id": "1",
     "facultyId": "CSE001",
@@ -75,7 +87,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-10-05T11:30:00.000Z"
   },
-   {
+  {
     "id": "6",
     "facultyId": "CSE002",
     "name": "Prof. Priya Sharma",
@@ -105,7 +117,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-02-02T09:00:00.000Z"
   },
-    {
+  {
     "id": "8",
     "facultyId": "CSE003",
     "name": "Dr. Amit Singh",
@@ -120,7 +132,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-11-02T09:00:00.000Z"
   },
-   {
+  {
     "id": "9",
     "facultyId": "CSE003",
     "name": "Dr. Amit Singh",
@@ -148,7 +160,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-03-01T09:30:00.000Z"
   },
-    {
+  {
     "id": "11",
     "facultyId": "CSE004",
     "name": "Prof. Sunita Patil",
@@ -178,7 +190,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-03-10T13:00:00.000Z"
   },
-   {
+  {
     "id": "13",
     "facultyId": "CSE005",
     "name": "Dr. Vikram Rao",
@@ -326,7 +338,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-08-10T10:00:00.000Z"
   },
-   {
+  {
     "id": "23",
     "facultyId": "CSE008",
     "name": "Prof. Meera Desai",
@@ -369,7 +381,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-09-11T12:00:00.000Z"
   },
-   {
+  {
     "id": "26",
     "facultyId": "CSE009",
     "name": "Dr. Harish Reddy",
@@ -399,7 +411,7 @@
     "principalRemarks": "The leave request is formally approved.",
     "createdAt": "2025-07-01T13:00:00.000Z"
   },
-    {
+  {
     "id": "28",
     "facultyId": "CSE010",
     "name": "Prof. Pooja Nair",
