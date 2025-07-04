@@ -8,66 +8,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ChangePasswordForm } from './change-password-form';
 import { LeaveHistoryTable } from './leave-history-table';
 import { getFacultyDataAction, getHodDataAction, getPrincipalDataAction } from '../actions';
+import { ProfilePhotoEditor } from './profile-photo-editor';
+import { Separator } from '@/components/ui/separator';
 
 type UserData = Omit<Faculty, 'password'> | Omit<Hod, 'password'> | Omit<Principal, 'password'>;
 type UserRole = 'faculty' | 'hod' | 'principal';
-
-function UserInfoCard({ user, role }: { user: UserData; role: UserRole }) {
-  const facultyUser = role === 'faculty' ? (user as Omit<Faculty, 'password'>) : null;
-  const hodUser = role === 'hod' ? (user as Omit<Hod, 'password'>) : null;
-  const principalUser = role === 'principal' ? (user as Omit<Principal, 'password'>) : null;
-
-  const department = facultyUser?.department || hodUser?.department || principalUser?.department;
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-3">
-            <UserCircle className="w-6 h-6 text-primary" />
-            <div>
-                <CardTitle>Personal Information</CardTitle>
-                <CardDescription>Your profile details.</CardDescription>
-            </div>
-        </div>
-      </CardHeader>
-      <CardContent className="grid sm:grid-cols-2 gap-4 text-sm">
-        <div className="flex items-center gap-2">
-            <UserCircle className="w-4 h-4 text-muted-foreground"/>
-            <div>
-                <p className="text-muted-foreground text-xs">Name</p>
-                <p className="font-medium">{user.name}</p>
-            </div>
-        </div>
-        <div className="flex items-center gap-2">
-            <Briefcase className="w-4 h-4 text-muted-foreground"/>
-            <div>
-                <p className="text-muted-foreground text-xs">Role</p>
-                <p className="font-medium capitalize">{role}</p>
-            </div>
-        </div>
-        {department && (
-          <div className="flex items-center gap-2">
-              <Building className="w-4 h-4 text-muted-foreground"/>
-              <div>
-                  <p className="text-muted-foreground text-xs">Department</p>
-                  <p className="font-medium">{department}</p>
-              </div>
-          </div>
-        )}
-        {facultyUser && (
-           <div className="flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-muted-foreground"/>
-              <div>
-                  <p className="text-muted-foreground text-xs">Faculty ID</p>
-                  <p className="font-medium">{facultyUser.id}</p>
-              </div>
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
-
 
 export function ProfileClient() {
   const [role, setRole] = useState<UserRole | null>(null);
@@ -75,31 +20,37 @@ export function ProfileClient() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsLoading(true);
-    const userRole = sessionStorage.getItem('authenticated_user_role') as UserRole | null;
-    setRole(userRole);
+    const fetchUserData = async () => {
+      setIsLoading(true);
+      const userRole = sessionStorage.getItem('authenticated_user_role') as UserRole | null;
+      setRole(userRole);
 
-    if (userRole === 'faculty') {
-        const facultyId = sessionStorage.getItem('authenticated_faculty_Id');
-        if (facultyId) {
-            getFacultyDataAction(facultyId).then(data => setUserData(data || null));
-        }
-    } else if (userRole === 'hod') {
-        const hodString = sessionStorage.getItem('authenticated_hod');
-        if (hodString) {
+      let data: UserData | null = null;
+      try {
+        if (userRole === 'faculty') {
+          const facultyId = sessionStorage.getItem('authenticated_faculty_Id');
+          if (facultyId) data = (await getFacultyDataAction(facultyId)) || null;
+        } else if (userRole === 'hod') {
+          const hodString = sessionStorage.getItem('authenticated_hod');
+          if (hodString) {
             const hod: Hod = JSON.parse(hodString);
-            getHodDataAction(hod.department).then(data => setUserData(data || null));
+            data = (await getHodDataAction(hod.department)) || null;
+          }
+        } else if (userRole === 'principal') {
+          const department = sessionStorage.getItem('authenticated_principal_department') as Department;
+          if (department) {
+            data = (await getPrincipalDataAction(department)) || null;
+          }
         }
-    } else if (userRole === 'principal') {
-        const principalString = sessionStorage.getItem('authenticated_principal');
-        const department = sessionStorage.getItem('authenticated_principal_department') as Department;
-        if (principalString && department) {
-            getPrincipalDataAction(department).then(data => setUserData(data || null));
-        }
-    }
-    
-    setIsLoading(false);
+      } catch (error) {
+        console.error("Failed to fetch user data:", error);
+      }
+      
+      setUserData(data);
+      setIsLoading(false);
+    };
 
+    fetchUserData();
   }, []);
 
   if (isLoading) {
@@ -115,12 +66,66 @@ export function ProfileClient() {
   }
 
   const departmentForAction = (userData as any).department as Department | undefined;
+  const facultyUser = role === 'faculty' ? (userData as Omit<Faculty, 'password'>) : null;
   
   return (
-    <div className="space-y-8">
-      <UserInfoCard user={userData} role={role} />
-      <ChangePasswordForm role={role} username={userData.username} department={departmentForAction} />
-      {role === 'faculty' && <LeaveHistoryTable facultyId={(userData as Faculty).id} />}
+    <div className="grid md:grid-cols-3 gap-8 items-start">
+        <div className="md:col-span-1 space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Profile</CardTitle>
+                    <CardDescription>Your personal information and photo.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    <ProfilePhotoEditor 
+                        role={role}
+                        username={userData.username}
+                        department={departmentForAction}
+                        currentPhotoUrl={userData.photoUrl}
+                        name={userData.name}
+                    />
+                    <Separator />
+                     <div className="space-y-4 text-sm">
+                        <div className="flex items-center gap-3">
+                            <UserCircle className="w-5 h-5 text-muted-foreground"/>
+                            <div>
+                                <p className="text-muted-foreground text-xs">Name</p>
+                                <p className="font-medium">{userData.name}</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <Briefcase className="w-5 h-5 text-muted-foreground"/>
+                            <div>
+                                <p className="text-muted-foreground text-xs">Role</p>
+                                <p className="font-medium capitalize">{role}</p>
+                            </div>
+                        </div>
+                        {departmentForAction && (
+                        <div className="flex items-center gap-3">
+                            <Building className="w-5 h-5 text-muted-foreground"/>
+                            <div>
+                                <p className="text-muted-foreground text-xs">Department</p>
+                                <p className="font-medium">{departmentForAction}</p>
+                            </div>
+                        </div>
+                        )}
+                        {facultyUser && (
+                        <div className="flex items-center gap-3">
+                            <Briefcase className="w-5 h-5 text-muted-foreground"/>
+                            <div>
+                                <p className="text-muted-foreground text-xs">Faculty ID</p>
+                                <p className="font-medium">{facultyUser.id}</p>
+                            </div>
+                        </div>
+                        )}
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+        <div className="md:col-span-2 space-y-8">
+            <ChangePasswordForm role={role} username={userData.username} department={departmentForAction} />
+            {role === 'faculty' && <LeaveHistoryTable facultyId={(userData as Faculty).id} />}
+        </div>
     </div>
   );
 }

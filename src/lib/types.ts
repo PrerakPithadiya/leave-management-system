@@ -52,6 +52,7 @@ export interface Faculty {
   department: Department;
   totalLeaves: number;
   leavesUsed: number;
+  photoUrl?: string;
 }
 
 export interface Hod {
@@ -59,6 +60,7 @@ export interface Hod {
   department: Department;
   username: string;
   password: string;
+  photoUrl?: string;
 }
 
 export interface Principal {
@@ -66,4 +68,5 @@ export interface Principal {
   department: Department;
   username: string;
   password: string;
+  photoUrl?: string;
 }

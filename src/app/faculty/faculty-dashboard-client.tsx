@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, LogOut, User } from 'lucide-react';
+import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, Faculty } from '@/lib/types';
 import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
 import { LoginForm } from './login-form';
@@ -20,6 +20,15 @@ import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 import { DashboardPage } from '@/components/dashboard-page';
 import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from '../hod/department-selector';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+const getInitials = (name: string) => {
+  const names = name.split(' ');
+  if (names.length > 1) {
+    return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
+  }
+  return name.substring(0, 2).toUpperCase();
+};
 
 function AuthenticatedView({
   faculty,
@@ -59,9 +68,11 @@ function AuthenticatedView({
           <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon">
-                <User className="h-4 w-4" />
-                <span className="sr-only">User Menu</span>
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                <Avatar className="h-10 w-10">
+                  <AvatarImage src={faculty.photoUrl} alt={faculty.name} data-ai-hint="person" />
+                  <AvatarFallback>{getInitials(faculty.name)}</AvatarFallback>
+                </Avatar>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

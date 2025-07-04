@@ -1,3 +1,4 @@
+
 [
   {
     "id": "CSE001",
@@ -6,7 +7,8 @@
     "password": "CSEPASS001",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 5
+    "leavesUsed": 5,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE002",
@@ -15,7 +17,8 @@
     "password": "CSEPASS002",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 5
+    "leavesUsed": 5,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE003",
@@ -24,7 +27,8 @@
     "password": "CSEPASS003",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE004",
@@ -33,7 +37,8 @@
     "password": "CSEPASS004",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 3
+    "leavesUsed": 3,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE005",
@@ -42,7 +47,8 @@
     "password": "CSEPASS005",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE006",
@@ -51,7 +57,8 @@
     "password": "CSEPASS006",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE007",
@@ -60,7 +67,8 @@
     "password": "CSEPASS007",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE008",
@@ -69,7 +77,8 @@
     "password": "CSEPASS008",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE009",
@@ -78,7 +87,8 @@
     "password": "CSEPASS009",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CSE010",
@@ -87,7 +97,8 @@
     "password": "CSEPASS010",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 4
+    "leavesUsed": 4,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE001",
@@ -96,7 +107,8 @@
     "password": "ECEPASS001",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE002",
@@ -105,7 +117,8 @@
     "password": "ECEPASS002",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE003",
@@ -114,7 +127,8 @@
     "password": "ECEPASS003",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE004",
@@ -123,7 +137,8 @@
     "password": "ECEPASS004",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE005",
@@ -132,7 +147,8 @@
     "password": "ECEPASS005",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE006",
@@ -141,7 +157,8 @@
     "password": "ECEPASS006",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE007",
@@ -150,7 +167,8 @@
     "password": "ECEPASS007",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE008",
@@ -159,7 +177,8 @@
     "password": "ECEPASS008",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE009",
@@ -168,7 +187,8 @@
     "password": "ECEPASS009",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "ECE010",
@@ -177,7 +197,8 @@
     "password": "ECEPASS010",
     "department": "Electronics and Communication Engineering (ECE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE001",
@@ -186,7 +207,8 @@
     "password": "EEEPASS001",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE002",
@@ -195,7 +217,8 @@
     "password": "EEEPASS002",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE003",
@@ -204,7 +227,8 @@
     "password": "EEEPASS003",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE004",
@@ -213,7 +237,8 @@
     "password": "EEEPASS004",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE005",
@@ -222,7 +247,8 @@
     "password": "EEEPASS005",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE006",
@@ -231,7 +257,8 @@
     "password": "EEEPASS006",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE007",
@@ -240,7 +267,8 @@
     "password": "EEEPASS007",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE008",
@@ -249,7 +277,8 @@
     "password": "EEEPASS008",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE009",
@@ -258,7 +287,8 @@
     "password": "EEEPASS009",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "EEE010",
@@ -267,7 +297,8 @@
     "password": "EEEPASS010",
     "department": "Electrical and Electronics Engineering (EEE)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH001",
@@ -276,7 +307,8 @@
     "password": "MECHPASS001",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH002",
@@ -285,7 +317,8 @@
     "password": "MECHPASS002",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH003",
@@ -294,7 +327,8 @@
     "password": "MECHPASS003",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH004",
@@ -303,7 +337,8 @@
     "password": "MECHPASS004",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH005",
@@ -312,7 +347,8 @@
     "password": "MECHPASS005",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 1
+    "leavesUsed": 1,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH006",
@@ -321,7 +357,8 @@
     "password": "MECHPASS006",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH007",
@@ -330,7 +367,8 @@
     "password": "MECHPASS007",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH008",
@@ -339,7 +377,8 @@
     "password": "MECHPASS008",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH009",
@@ -348,7 +387,8 @@
     "password": "MECHPASS009",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "MECH010",
@@ -357,7 +397,8 @@
     "password": "MECHPASS010",
     "department": "Mechanical Engineering (MECH)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL001",
@@ -366,7 +407,8 @@
     "password": "CIVILPASS001",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL002",
@@ -375,7 +417,8 @@
     "password": "CIVILPASS002",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL003",
@@ -384,7 +427,8 @@
     "password": "CIVILPASS003",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL004",
@@ -393,7 +437,8 @@
     "password": "CIVILPASS004",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL005",
@@ -402,7 +447,8 @@
     "password": "CIVILPASS005",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 2
+    "leavesUsed": 2,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL006",
@@ -411,7 +457,8 @@
     "password": "CIVILPASS006",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL007",
@@ -420,7 +467,8 @@
     "password": "CIVILPASS007",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL008",
@@ -429,7 +477,8 @@
     "password": "CIVILPASS008",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL009",
@@ -438,7 +487,8 @@
     "password": "CIVILPASS009",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   },
   {
     "id": "CIVIL010",
@@ -447,6 +497,7 @@
     "password": "CIVILPASS010",
     "department": "Civil Engineering (CIVIL)",
     "totalLeaves": 12,
-    "leavesUsed": 0
+    "leavesUsed": 0,
+    "photoUrl": "https://placehold.co/100x100.png"
   }
 ]

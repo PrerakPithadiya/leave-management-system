@@ -103,6 +103,33 @@ export async function changePasswordAction(
     return { success: false, message: 'Invalid role or missing department information.' };
 }
 
+export async function updateUserProfilePhoto(
+    role: 'faculty' | 'hod' | 'principal',
+    username: string,
+    department: Department | undefined,
+    photoUrl: string,
+): Promise<{ success: boolean; message: string }> {
+    try {
+        if (role === 'faculty') {
+            await updateFaculty(username, { photoUrl });
+        } else if (role === 'hod' && department) {
+            await updateHod(username, { photoUrl });
+        } else if (role === 'principal' && department) {
+            await updatePrincipal(username, { photoUrl });
+        } else {
+            return { success: false, message: 'Invalid role or missing information.' };
+        }
+        revalidatePath('/profile');
+        revalidatePath('/faculty', 'layout');
+        revalidatePath('/hod', 'layout');
+        revalidatePath('/principal', 'layout');
+        return { success: true, message: 'Profile photo updated successfully.' };
+    } catch (error) {
+        console.error('Error updating profile photo:', error);
+        return { success: false, message: 'An unexpected error occurred.' };
+    }
+}
+
 
 export async function getSummary(input: SummarizeLeaveRequestInput) {
   const { summary } = await summarizeLeaveRequest(input);

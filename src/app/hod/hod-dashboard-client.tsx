@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { Loader2, LogOut, User } from 'lucide-react';
+import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, Hod } from '@/lib/types';
 import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
 import { HodLoginForm } from './hod-login-form';
@@ -24,6 +24,15 @@ import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 import { DashboardPage } from '@/components/dashboard-page';
 import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from './department-selector';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+const getInitials = (name: string) => {
+  const names = name.split(' ');
+  if (names.length > 1) {
+    return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
+  }
+  return name.substring(0, 2).toUpperCase();
+};
 
 function AuthenticatedHodView({
   hod,
@@ -102,9 +111,11 @@ function AuthenticatedHodView({
         <h3 className="text-xl font-semibold">Welcome, {hod.name} ({departmentAbbreviation} HOD)</h3>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="icon">
-              <User className="h-4 w-4" />
-              <span className="sr-only">User Menu</span>
+            <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={hod.photoUrl} alt={hod.name} data-ai-hint="person" />
+                <AvatarFallback>{getInitials(hod.name)}</AvatarFallback>
+              </Avatar>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
