@@ -3,6 +3,7 @@ import type { LeaveRequest, LeaveStatus, Department } from '@/lib/types';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { unstable_noStore as noStore } from 'next/cache';
+import { getMonth, getYear } from 'date-fns';
 
 // Path to the data file
 const dataPath = path.join(process.cwd(), 'src', 'data', 'leave-requests.json');
@@ -37,7 +38,7 @@ async function readData(): Promise<LeaveRequest[]> {
 }
 
 export async function getLeaveRequests(
-  filters?: Partial<{ status: LeaveStatus; facultyId: string; department: Department }>
+  filters?: Partial<{ status: LeaveStatus; facultyId: string; department: Department; year: string; month: string }>
 ): Promise<LeaveRequest[]> {
   noStore();
   const requests = await readData();
@@ -51,6 +52,16 @@ export async function getLeaveRequests(
     }
     if (filters.department) {
       filteredRequests = filteredRequests.filter(req => req.department === filters.department);
+    }
+    if (filters.year && filters.year !== 'all') {
+      const year = parseInt(filters.year, 10);
+      filteredRequests = filteredRequests.filter(req => getYear(req.createdAt) === year);
+
+      if (filters.month && filters.month !== 'all') {
+        const month = parseInt(filters.month, 10);
+        // getMonth is 0-indexed, so subtract 1
+        filteredRequests = filteredRequests.filter(req => getMonth(req.createdAt) === month - 1);
+      }
     }
   }
   return [...filteredRequests].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());

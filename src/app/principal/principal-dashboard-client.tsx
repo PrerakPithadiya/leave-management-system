@@ -22,20 +22,32 @@ import Link from 'next/link';
 import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 
 
-function AuthenticatedPrincipalView({ principal, department, onLogout }: { principal: Omit<Principal, 'password'>, department: Department, onLogout: () => void }) {
+function AuthenticatedPrincipalView({
+  principal,
+  department,
+  year,
+  month,
+  onLogout,
+}: {
+  principal: Omit<Principal, 'password'>,
+  department: Department,
+  year?: string,
+  month?: string,
+  onLogout: () => void;
+}) {
   const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
   const fetchRequests = useCallback(() => {
     setIsLoading(true);
-    getFacultyLeaveRequests({ department }).then(data => {
-        const visibleStatuses: LeaveStatus[] = ['Pending Principal Approval', 'Approved', 'Rejected by Principal'];
-        const visibleRequests = data.filter(r => visibleStatuses.includes(r.status));
-        setRequests(visibleRequests);
-        setIsLoading(false);
+    getFacultyLeaveRequests({ department, year, month }).then(data => {
+      const visibleStatuses: LeaveStatus[] = ['Pending Principal Approval', 'Approved', 'Rejected by Principal'];
+      const visibleRequests = data.filter(r => visibleStatuses.includes(r.status));
+      setRequests(visibleRequests);
+      setIsLoading(false);
     });
-  }, [department]);
+  }, [department, year, month]);
 
   useEffect(() => {
     fetchRequests();
@@ -59,79 +71,87 @@ function AuthenticatedPrincipalView({ principal, department, onLogout }: { princ
   };
 
   if (isLoading) {
-      return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+    return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
   }
 
   if (!requests) {
-      return null;
+    return null;
   }
 
   const pendingRequests = requests.filter(r => r.status === 'Pending Principal Approval');
   const otherRequests = requests.filter(r => r.status !== 'Pending Principal Approval');
 
   return (
-      <>
-        <div className="flex items-center justify-between mb-6">
-            <h3 className="text-xl font-semibold">Welcome, {principal.name} (Principal)</h3>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon">
-                    <User className="h-4 w-4" />
-                    <span className="sr-only">User Menu</span>
-                </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                    <Link href="/profile">Profile</Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={onLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Logout</span>
-                </DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
-        </div>
-        <Tabs defaultValue="pending">
+    <>
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-xl font-semibold">Welcome, {principal.name} (Principal)</h3>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="icon">
+              <User className="h-4 w-4" />
+              <span className="sr-only">User Menu</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild>
+              <Link href="/profile">Profile</Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={onLogout}>
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Logout</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <Tabs defaultValue="pending">
         <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
-            <TabsTrigger value="history">All Leave History</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="calendar">Calendar View</TabsTrigger>
+          <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
+          <TabsTrigger value="history">All Leave History</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
+          <TabsTrigger value="calendar">Calendar View</TabsTrigger>
         </TabsList>
         <TabsContent value="pending" className="mt-6">
-            <LeaveRequestTable requests={pendingRequests} role="principal" onAction={handleAction} />
+          <LeaveRequestTable requests={pendingRequests} role="principal" onAction={handleAction} />
         </TabsContent>
         <TabsContent value="history" className="mt-6">
-            <LeaveRequestTable requests={otherRequests} role="principal" onAction={handleAction} />
+          <LeaveRequestTable requests={otherRequests} role="principal" onAction={handleAction} />
         </TabsContent>
         <TabsContent value="analytics" className="mt-6">
-            <AnalyticsView department={department} />
+          <AnalyticsView department={department} />
         </TabsContent>
         <TabsContent value="calendar" className="mt-6">
-            <LeaveCalendarView department={department} />
+          <LeaveCalendarView department={department} />
         </TabsContent>
-        </Tabs>
+      </Tabs>
     </>
   );
 }
 
-export function PrincipalDashboardClient({ department }: { department?: Department }) {
+export function PrincipalDashboardClient({
+  department,
+  year,
+  month,
+}: {
+  department?: Department;
+  year?: string;
+  month?: string;
+}) {
   const [authenticatedPrincipal, setAuthenticatedPrincipal] = useState<Omit<Principal, 'password'> | null>(null);
-  
+
   useEffect(() => {
     if (department) {
       const storedPrincipalJSON = sessionStorage.getItem('authenticated_principal');
       const storedDepartment = sessionStorage.getItem('authenticated_principal_department');
       if (storedPrincipalJSON && storedDepartment === department) {
         try {
-            const storedPrincipal: Principal = JSON.parse(storedPrincipalJSON);
-            setAuthenticatedPrincipal(storedPrincipal);
+          const storedPrincipal: Principal = JSON.parse(storedPrincipalJSON);
+          setAuthenticatedPrincipal(storedPrincipal);
         } catch (e) {
-            sessionStorage.removeItem('authenticated_principal');
-            sessionStorage.removeItem('authenticated_principal_department');
-            sessionStorage.removeItem('authenticated_user_role');
-            setAuthenticatedPrincipal(null);
+          sessionStorage.removeItem('authenticated_principal');
+          sessionStorage.removeItem('authenticated_principal_department');
+          sessionStorage.removeItem('authenticated_user_role');
+          setAuthenticatedPrincipal(null);
         }
       } else {
         setAuthenticatedPrincipal(null);
@@ -172,5 +192,5 @@ export function PrincipalDashboardClient({ department }: { department?: Departme
     return <PrincipalLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedPrincipalView principal={authenticatedPrincipal} department={department} onLogout={handleLogout} />;
+  return <AuthenticatedPrincipalView principal={authenticatedPrincipal} department={department} year={year} month={month} onLogout={handleLogout} />;
 }

@@ -1,7 +1,9 @@
+
 import { DashboardPage } from '@/components/dashboard-page';
 import { DepartmentSelector } from './department-selector';
 import { departmentTypes, type Department } from '@/lib/types';
 import { HodDashboardClient } from './hod-dashboard-client';
+import { LeaveFilter } from '@/components/leave/leave-filter';
 
 export default function HODDashboard({
   searchParams,
@@ -15,12 +17,20 @@ export default function HODDashboard({
       ? (departmentParam as Department)
       : undefined;
 
+  const year = typeof searchParams?.year === 'string' ? searchParams.year : undefined;
+  const month = typeof searchParams?.month === 'string' ? searchParams.month : undefined;
+
   return (
     <DashboardPage
       title="HOD Dashboard"
-      actions={<DepartmentSelector selectedDepartment={department} />}
+      actions={
+        <div className="flex items-center gap-4">
+          <LeaveFilter selectedYear={year} selectedMonth={month} />
+          <DepartmentSelector selectedDepartment={department} />
+        </div>
+      }
     >
-      <HodDashboardClient department={department} />
+      <HodDashboardClient department={department} year={year} month={month} />
     </DashboardPage>
   );
 }

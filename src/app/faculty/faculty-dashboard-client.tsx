@@ -18,63 +18,81 @@ import {
 import Link from 'next/link';
 import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 
-function AuthenticatedView({ faculty, onLogout }: { faculty: Omit<Faculty, 'password'>; onLogout: () => void; }) {
-    const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+function AuthenticatedView({
+  faculty,
+  year,
+  month,
+  onLogout,
+}: {
+  faculty: Omit<Faculty, 'password'>;
+  year?: string;
+  month?: string;
+  onLogout: () => void;
+}) {
+  const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-    const refreshLeaveRequests = useCallback(() => {
-        setIsLoading(true);
-        getFacultyLeaveRequests({ facultyId: faculty.id }).then(data => {
-            setRequests(data);
-            setIsLoading(false);
-        });
-    }, [faculty.id]);
+  const refreshLeaveRequests = useCallback(() => {
+    setIsLoading(true);
+    getFacultyLeaveRequests({ facultyId: faculty.id, year, month }).then(data => {
+      setRequests(data);
+      setIsLoading(false);
+    });
+  }, [faculty.id, year, month]);
 
-    useEffect(() => {
-        refreshLeaveRequests();
-    }, [refreshLeaveRequests]);
+  useEffect(() => {
+    refreshLeaveRequests();
+  }, [refreshLeaveRequests]);
 
-    if (isLoading) {
-        return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
-    }
+  if (isLoading) {
+    return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+  }
 
-    return (
-        <>
-            <div className="flex items-center justify-between">
-                <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
-                <div className="flex items-center gap-2">
-                    <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="outline" size="icon">
-                          <User className="h-4 w-4" />
-                          <span className="sr-only">User Menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem asChild>
-                          <Link href="/profile">Profile</Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={onLogout}>
-                          <LogOut className="mr-2 h-4 w-4" />
-                          <span>Logout</span>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
-            </div>
-            <div className="mt-6">
-                {requests && <LeaveRequestTable requests={requests} role="faculty" onDelete={refreshLeaveRequests} />}
-            </div>
-        </>
-    );
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
+        <div className="flex items-center gap-2">
+          <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon">
+                <User className="h-4 w-4" />
+                <span className="sr-only">User Menu</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link href="/profile">Profile</Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={onLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Logout</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+      <div className="mt-6">
+        {requests && <LeaveRequestTable requests={requests} role="faculty" onDelete={refreshLeaveRequests} />}
+      </div>
+    </>
+  );
 }
 
-export function FacultyDashboardClient({ department }: { department?: Department }) {
+export function FacultyDashboardClient({
+  department,
+  year,
+  month,
+}: {
+  department?: Department;
+  year?: string;
+  month?: string;
+}) {
   const [authenticatedFaculty, setAuthenticatedFaculty] = useState<Omit<Faculty, 'password'> | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  
+
   useEffect(() => {
     setIsLoading(true);
     if (department) {
@@ -82,11 +100,11 @@ export function FacultyDashboardClient({ department }: { department?: Department
       const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
       if (storedFacultyId && storedDepartment === department) {
         getFacultyDataAction(storedFacultyId).then(faculty => {
-            if (faculty) {
-                setAuthenticatedFaculty(faculty);
-            }
-            setIsLoading(false);
-        })
+          if (faculty) {
+            setAuthenticatedFaculty(faculty);
+          }
+          setIsLoading(false);
+        });
       } else {
         setAuthenticatedFaculty(null);
         setIsLoading(false);
@@ -114,7 +132,7 @@ export function FacultyDashboardClient({ department }: { department?: Department
   };
 
   if (isLoading) {
-      return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+    return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
   }
 
   if (!department) {
@@ -132,5 +150,5 @@ export function FacultyDashboardClient({ department }: { department?: Department
     return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
   }
 
-  return <AuthenticatedView faculty={authenticatedFaculty} onLogout={handleLogout} />;
+  return <AuthenticatedView faculty={authenticatedFaculty} year={year} month={month} onLogout={handleLogout} />;
 }

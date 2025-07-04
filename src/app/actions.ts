@@ -34,7 +34,7 @@ export async function authenticatePrincipal(department: Department, credentials:
     return JSON.parse(JSON.stringify(principalData));
 }
 
-export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string }) {
+export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string, year?: string, month?: string }) {
   noStore();
   const requests = await getLeaveRequests(filters);
   return JSON.parse(JSON.stringify(requests));
