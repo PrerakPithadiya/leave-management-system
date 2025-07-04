@@ -103,7 +103,7 @@ export function LeaveFilter({
         <SelectTrigger className="w-40">
           <SelectValue placeholder="Month" />
         </SelectTrigger>
-        <SelectContent className="max-h-[350px]">
+        <SelectContent>
           <SelectItem value="all">All Months</SelectItem>
           {months.map((month) => (
             <SelectItem key={month.value} value={month.value}>
