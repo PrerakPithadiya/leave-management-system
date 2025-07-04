@@ -55,12 +55,12 @@ export async function getLeaveRequests(
     }
     if (filters.year && filters.year !== 'all') {
       const year = parseInt(filters.year, 10);
-      filteredRequests = filteredRequests.filter(req => getYear(req.createdAt) === year);
+      filteredRequests = filteredRequests.filter(req => getYear(req.startDate) === year);
 
       if (filters.month && filters.month !== 'all') {
         const month = parseInt(filters.month, 10);
         // getMonth is 0-indexed, so subtract 1
-        filteredRequests = filteredRequests.filter(req => getMonth(req.createdAt) === month - 1);
+        filteredRequests = filteredRequests.filter(req => getMonth(req.startDate) === month - 1);
       }
     }
   }
