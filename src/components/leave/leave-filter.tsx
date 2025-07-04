@@ -9,15 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-
-const generateYears = () => {
-  const currentYear = new Date().getFullYear();
-  const years = [];
-  for (let i = currentYear + 1; i >= 2022; i--) {
-    years.push(i.toString());
-  }
-  return years;
-};
+import { Input } from '@/components/ui/input';
+import { useState, useEffect } from 'react';
 
 const months = [
   { value: '1', label: 'January' },
@@ -44,47 +37,73 @@ export function LeaveFilter({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const years = generateYears();
+  const [yearInput, setYearInput] = useState(selectedYear || '');
 
-  const handleValueChange = (key: 'year' | 'month', value: string) => {
+  useEffect(() => {
+    // Sync input with URL search param
+    setYearInput(selectedYear || '');
+  }, [selectedYear]);
+
+  const handleYearInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setYearInput(e.target.value);
+  };
+
+  const applyYearFilter = () => {
+    const params = new URLSearchParams(Array.from(searchParams.entries()));
+    const yearRegex = /^\d{4}$/;
+
+    if (yearInput.trim() === '') {
+      params.delete('year');
+      params.delete('month'); // Clear month if year is cleared
+    } else if (yearRegex.test(yearInput.trim())) {
+      params.set('year', yearInput.trim());
+    } else {
+      // Revert to old value if input is invalid
+      setYearInput(selectedYear || '');
+      return;
+    }
+    router.push(`${pathname}?${params.toString()}`);
+  };
+  
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === 'Enter') {
+          applyYearFilter();
+          // Blur the input to prevent multiple submissions
+          e.currentTarget.blur();
+      }
+  }
+
+  const handleMonthChange = (value: string) => {
     const params = new URLSearchParams(Array.from(searchParams.entries()));
     if (value === 'all') {
-      params.delete(key);
-    } else {
-      params.set(key, value);
-    }
-
-    if (key === 'year') {
-      // Reset month when year changes
       params.delete('month');
+    } else {
+      params.set('month', value);
     }
     router.push(`${pathname}?${params.toString()}`);
   };
 
   return (
     <div className="flex items-center gap-2">
-      <Select onValueChange={(value) => handleValueChange('year', value)} value={selectedYear}>
-        <SelectTrigger className="w-32">
-          <SelectValue placeholder="Year" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">All Years</SelectItem>
-          {years.map((year) => (
-            <SelectItem key={year} value={year}>
-              {year}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <Input
+        type="number"
+        placeholder="Year"
+        value={yearInput}
+        onChange={handleYearInputChange}
+        onBlur={applyYearFilter}
+        onKeyDown={handleKeyDown}
+        className="w-32"
+        aria-label="Filter by year"
+      />
       <Select
-        onValueChange={(value) => handleValueChange('month', value)}
+        onValueChange={handleMonthChange}
         value={selectedMonth}
-        disabled={!selectedYear || selectedYear === 'all'}
+        disabled={!selectedYear}
       >
         <SelectTrigger className="w-40">
           <SelectValue placeholder="Month" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="max-h-[350px]">
           <SelectItem value="all">All Months</SelectItem>
           {months.map((month) => (
             <SelectItem key={month.value} value={month.value}>
