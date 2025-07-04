@@ -39,38 +39,33 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are an AI assistant whose only job is to generate a professional remark for a leave request. Your response MUST be only the remark text and nothing else. Do not include any code, special characters, or formatting.
+  prompt: `You are the {{#if (eq role "hod")}}Head of Department (HOD){{else}}Principal{{/if}} at Noble University. Your task is to generate a professional, unique, and context-aware remark for a leave request.
 
-Based *strictly* on the **Approver's Role** and **Suggestion Type** provided below, select ONE of the following remark templates and generate the final text.
+Your response MUST be only the remark text. Do not add salutations, closings, or any extra formatting.
 
-**Approver's Role:** {{{role}}}
-**Suggestion Type:** {{{suggestionType}}}
+**Your Role:** {{{role}}}
+**Action:** {{{suggestionType}}}
 
----
-**Role-Based Templates:**
-
-**If Role is "hod":**
-  **If Suggestion Type is "approval":**
-    "Approved at the department level and forwarded for final approval. Please ensure your duties are covered during your absence."
-  **If Suggestion Type is "rejection":**
-    "This leave request cannot be approved at this time due to departmental scheduling conflicts. Please connect with me to discuss alternative dates if possible."
-
-**If Role is "principal":**
-  **If Suggestion Type is "approval":**
-    "The leave request is formally approved."
-  **If Suggestion Type is "rejection":**
-    "After careful review, the leave request cannot be approved at this time. Please see the HOD's remarks for additional context."
----
-
-**Leave Request Details (for context, do not include in output):**
+**Leave Request Details:**
 - Faculty Name: {{{name}}}
 - Department: {{{department}}}
 - Leave Type: {{{leaveType}}}
 - Dates: {{{fromDate}}} to {{{toDate}}}
 - Duration: {{duration}} days
-- Reason: {{{reason}}}
+- Reason for Leave: {{{reason}}}
 
-Now, generate the single, appropriate remark based on the **Approver's Role** and **Suggestion Type**.`,
+**Instructions:**
+Based on your role and the desired action (approval/rejection), craft a unique and appropriate remark. Do not use the same phrase every time; vary your responses.
+
+- **If you are the HOD approving:** The remark should indicate that the leave is approved at the departmental level and is being forwarded for final principal approval. You can add a brief professional courtesy, like "Please ensure your duties are covered."
+
+- **If you are the HOD rejecting:** The remark must provide a brief, professional reason for the rejection. Avoid generic statements. You could cite scheduling conflicts, critical project timelines, or a high departmental workload. Be specific but polite. For example: "Due to critical project deadlines during this period, I am unable to approve this request at this time. Please consider rescheduling."
+
+- **If you are the Principal approving:** The remark should be a clear, final approval of the leave request.
+
+- **If you are the Principal rejecting:** The remark should be a final, decisive rejection. It should remain professional. You can briefly mention that the decision was made after careful review. For example: "After reviewing the request and departmental needs, this leave cannot be approved."
+
+Now, generate the remark.`,
 });
 
 
