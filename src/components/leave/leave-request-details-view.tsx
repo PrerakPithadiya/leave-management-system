@@ -38,6 +38,12 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface LeaveRequestDetailsViewProps {
   request: LeaveRequest;
@@ -136,7 +142,7 @@ function RemarksSection({
     setIsSubmitting(null);
   };
 
-  const handleSuggestRemark = async () => {
+  const handleSuggestRemark = async (suggestionType: 'approval' | 'rejection') => {
     setIsSuggesting(true);
     try {
       const result = await getSuggestedRemark({
@@ -148,6 +154,7 @@ function RemarksSection({
         duration: request.duration,
         reason: request.reason,
         role: role,
+        suggestionType: suggestionType,
       });
       if (result.remark) {
         setRemarks(result.remark);
@@ -167,11 +174,23 @@ function RemarksSection({
       <Separator />
       <div className="py-4 space-y-2">
         <div className="flex justify-between items-center">
-            <Label htmlFor="remarks" className="font-semibold">Your Remarks (Optional)</Label>
-            <Button variant="outline" size="sm" onClick={handleSuggestRemark} disabled={isSuggesting}>
+          <Label htmlFor="remarks" className="font-semibold">Your Remarks (Optional)</Label>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" disabled={isSuggesting}>
                 {isSuggesting ? <Loader2 className="animate-spin" /> : <Wand2 />}
                 Suggest Remark
-            </Button>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => handleSuggestRemark('approval')}>
+                    For Approval
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleSuggestRemark('rejection')}>
+                    For Rejection
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
         <Textarea
           id="remarks"
