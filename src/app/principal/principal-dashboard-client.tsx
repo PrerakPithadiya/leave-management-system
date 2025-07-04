@@ -21,6 +21,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import { LeaveRequestTable } from '@/components/leave/leave-request-table';
+import { DashboardPage } from '@/components/dashboard-page';
+import { LeaveFilter } from '@/components/leave/leave-filter';
+import { DepartmentSelector } from '../hod/department-selector';
 
 
 function AuthenticatedPrincipalView({
@@ -195,20 +198,34 @@ export function PrincipalDashboardClient({
     setAuthenticatedPrincipal(null);
   };
 
-  if (!department) {
-    return (
-      <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
-        <h3 className="text-xl font-semibold">Select a Department</h3>
-        <p className="text-muted-foreground mt-2">
-          Please select a department to view leave requests.
-        </p>
-      </div>
-    );
-  }
+  return (
+    <DashboardPage
+      title="Principal Dashboard"
+      actions={
+        <div className="flex items-center gap-4">
+          <LeaveFilter selectedYear={year} selectedMonth={month} disabled={!authenticatedPrincipal || !department} />
+          <DepartmentSelector selectedDepartment={department} />
+        </div>
+      }
+    >
+      {(() => {
+        if (!department) {
+          return (
+            <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
+              <h3 className="text-xl font-semibold">Select a Department</h3>
+              <p className="text-muted-foreground mt-2">
+                Please select a department to view leave requests.
+              </p>
+            </div>
+          );
+        }
 
-  if (!authenticatedPrincipal) {
-    return <PrincipalLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
-  }
+        if (!authenticatedPrincipal) {
+          return <PrincipalLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
+        }
 
-  return <AuthenticatedPrincipalView principal={authenticatedPrincipal} department={department} year={year} month={month} tab={tab} onLogout={handleLogout} />;
+        return <AuthenticatedPrincipalView principal={authenticatedPrincipal} department={department} year={year} month={month} tab={tab} onLogout={handleLogout} />;
+      })()}
+    </DashboardPage>
+  );
 }

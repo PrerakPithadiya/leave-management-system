@@ -21,6 +21,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import { LeaveRequestTable } from '@/components/leave/leave-request-table';
+import { DashboardPage } from '@/components/dashboard-page';
+import { LeaveFilter } from '@/components/leave/leave-filter';
+import { DepartmentSelector } from './department-selector';
 
 function AuthenticatedHodView({
   hod,
@@ -191,20 +194,34 @@ export function HodDashboardClient({
     setAuthenticatedHod(null);
   };
 
-  if (!department) {
-    return (
-      <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
-        <h3 className="text-xl font-semibold">Select a Department</h3>
-        <p className="text-muted-foreground mt-2">
-          Please select your department to view leave requests.
-        </p>
-      </div>
-    );
-  }
+  return (
+    <DashboardPage
+      title="HOD Dashboard"
+      actions={
+        <div className="flex items-center gap-4">
+          <LeaveFilter selectedYear={year} selectedMonth={month} disabled={!authenticatedHod || !department} />
+          <DepartmentSelector selectedDepartment={department} />
+        </div>
+      }
+    >
+      {(() => {
+        if (!department) {
+          return (
+            <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
+              <h3 className="text-xl font-semibold">Select a Department</h3>
+              <p className="text-muted-foreground mt-2">
+                Please select your department to view leave requests.
+              </p>
+            </div>
+          );
+        }
 
-  if (!authenticatedHod) {
-    return <HodLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
-  }
+        if (!authenticatedHod) {
+          return <HodLoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
+        }
 
-  return <AuthenticatedHodView hod={authenticatedHod} year={year} month={month} tab={tab} onLogout={handleLogout} />;
+        return <AuthenticatedHodView hod={authenticatedHod} year={year} month={month} tab={tab} onLogout={handleLogout} />;
+      })()}
+    </DashboardPage>
+  );
 }

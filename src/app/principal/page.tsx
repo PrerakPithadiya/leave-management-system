@@ -1,9 +1,6 @@
 
-import { DashboardPage } from '@/components/dashboard-page';
-import { PrincipalDashboardClient } from './principal-dashboard-client';
-import { DepartmentSelector } from '@/app/hod/department-selector';
 import { departmentTypes, type Department } from '@/lib/types';
-import { LeaveFilter } from '@/components/leave/leave-filter';
+import { PrincipalDashboardClient } from './principal-dashboard-client';
 
 export default function PrincipalDashboard({
   searchParams,
@@ -22,16 +19,6 @@ export default function PrincipalDashboard({
   const tab = typeof searchParams?.tab === 'string' ? searchParams.tab : undefined;
 
   return (
-    <DashboardPage
-      title="Principal Dashboard"
-      actions={
-        <div className="flex items-center gap-4">
-          <LeaveFilter selectedYear={year} selectedMonth={month} />
-          <DepartmentSelector selectedDepartment={department} />
-        </div>
-      }
-    >
-      <PrincipalDashboardClient department={department} year={year} month={month} tab={tab} />
-    </DashboardPage>
+    <PrincipalDashboardClient department={department} year={year} month={month} tab={tab} />
   );
 }

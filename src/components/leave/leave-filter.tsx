@@ -30,9 +30,11 @@ const months = [
 export function LeaveFilter({
   selectedYear,
   selectedMonth,
+  disabled,
 }: {
   selectedYear?: string;
   selectedMonth?: string;
+  disabled?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -94,11 +96,12 @@ export function LeaveFilter({
         onKeyDown={handleKeyDown}
         className="w-32"
         aria-label="Filter by year"
+        disabled={disabled}
       />
       <Select
         onValueChange={handleMonthChange}
         value={selectedMonth}
-        disabled={!selectedYear}
+        disabled={disabled || !selectedYear}
       >
         <SelectTrigger className="w-40">
           <SelectValue placeholder="Month" />

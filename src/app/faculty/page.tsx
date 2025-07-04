@@ -1,9 +1,6 @@
 
-import { DashboardPage } from '@/components/dashboard-page';
-import { DepartmentSelector } from '@/app/hod/department-selector';
 import { departmentTypes, type Department } from '@/lib/types';
 import { FacultyDashboardClient } from './faculty-dashboard-client';
-import { LeaveFilter } from '@/components/leave/leave-filter';
 
 export default function FacultyDashboard({
   searchParams,
@@ -21,16 +18,6 @@ export default function FacultyDashboard({
   const month = typeof searchParams?.month === 'string' ? searchParams.month : undefined;
 
   return (
-    <DashboardPage
-      title="Faculty Dashboard"
-      actions={
-        <div className="flex items-center gap-4">
-          <LeaveFilter selectedYear={year} selectedMonth={month} />
-          <DepartmentSelector selectedDepartment={department} />
-        </div>
-      }
-    >
       <FacultyDashboardClient department={department} year={year} month={month} />
-    </DashboardPage>
   );
 }
