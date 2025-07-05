@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache';
 import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flows/leave-request-summarization';
 import { suggestRemark, type SuggestRemarkInput } from '@/ai/flows/suggest-remark-flow';
-import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests } from '@/lib/store';
+import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests, getLeaveRequestById } from '@/lib/store';
 import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLeave } from '@/lib/faculty-store';
 import { getHodByDepartment, updateHod } from '@/lib/hod-store';
 import { getPrincipalByDepartment, updatePrincipal } from '@/lib/principal-store';
@@ -184,14 +184,18 @@ export async function addRequest(data: {
     department: faculty.department,
   });
 
-  await updateFacultyLeave(data.facultyId, duration);
-
   revalidatePath('/faculty');
   revalidatePath('/hod');
   revalidatePath('/principal');
 }
 
 export async function deleteRequest(requestId: string) {
+  const request = await getLeaveRequestById(requestId);
+  
+  if (request && request.status === 'Approved') {
+    await updateFacultyLeave(request.facultyId, -request.duration);
+  }
+
   await deleteLeaveRequest(requestId);
   revalidatePath('/faculty');
   revalidatePath('/hod');
@@ -216,6 +220,12 @@ export async function updateRequest(
   }
 
   if (newStatus) {
+    if (newStatus === 'Approved') {
+        const request = await getLeaveRequestById(requestId);
+        if (request) {
+            await updateFacultyLeave(request.facultyId, request.duration);
+        }
+    }
     await updateLeaveRequestStatus(requestId, newStatus, remarksPayload);
     revalidatePath('/hod');
     revalidatePath('/principal');

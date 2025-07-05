@@ -1,3 +1,4 @@
+
 [
   {
     "id": "CSE001",
@@ -6,7 +7,7 @@
     "password": "CSEPASS001",
     "department": "Computer Science and Engineering (CSE)",
     "totalLeaves": 12,
-    "leavesUsed": 7,
+    "leavesUsed": 3,
     "photoUrl": ""
   },
   {

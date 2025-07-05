@@ -26,18 +26,17 @@ import { FacultyLeaveSummary } from '@/components/leave/faculty-leave-summary';
 
 function AuthenticatedView({
   faculty,
-  year,
-  month,
+  filteredRequests,
+  allYearRequests,
   onLogout,
+  refreshData,
 }: {
   faculty: Omit<Faculty, 'password'>;
-  year?: string;
-  month?: string;
+  filteredRequests: LeaveRequest[];
+  allYearRequests: LeaveRequest[];
   onLogout: () => void;
+  refreshData: () => void;
 }) {
-  const [filteredRequests, setFilteredRequests] = useState<LeaveRequest[] | null>(null);
-  const [allYearRequests, setAllYearRequests] = useState<LeaveRequest[] | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [isNewLeaveDialogOpen, setIsNewLeaveDialogOpen] = useState(false);
   const [defaultMonth, setDefaultMonth] = useState<number | undefined>(undefined);
 
@@ -46,32 +45,10 @@ function AuthenticatedView({
     setIsNewLeaveDialogOpen(true);
   };
 
-  const refreshLeaveRequests = useCallback(() => {
-    setIsLoading(true);
-    const currentYearString = new Date().getFullYear().toString();
-    
-    Promise.all([
-      getFacultyLeaveRequests({ facultyId: faculty.id, year, month }),
-      getFacultyLeaveRequests({ facultyId: faculty.id, year: currentYearString })
-    ]).then(([filteredData, allData]) => {
-      setFilteredRequests(filteredData);
-      setAllYearRequests(allData);
-      setIsLoading(false);
-    });
-  }, [faculty.id, year, month]);
-
-  useEffect(() => {
-    refreshLeaveRequests();
-  }, [refreshLeaveRequests]);
-
   const handleLeaveRequestCreated = () => {
     setIsNewLeaveDialogOpen(false);
-    refreshLeaveRequests();
+    refreshData();
   };
-
-  if (isLoading || !filteredRequests || !allYearRequests) {
-    return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
-  }
 
   return (
     <>
@@ -105,7 +82,7 @@ function AuthenticatedView({
       </div>
       <div className="mt-6">
         <FacultyLeaveSummary faculty={faculty} requests={allYearRequests} onNewRequest={openNewLeaveDialog} />
-        <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshLeaveRequests} />
+        <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshData} />
       </div>
       <NewLeaveRequestDialog 
         isOpen={isNewLeaveDialogOpen} 
@@ -128,7 +105,29 @@ export function FacultyDashboardClient({
   month?: string;
 }) {
   const [authenticatedFaculty, setAuthenticatedFaculty] = useState<Omit<Faculty, 'password'> | null>(null);
+  const [filteredRequests, setFilteredRequests] = useState<LeaveRequest[] | null>(null);
+  const [allYearRequests, setAllYearRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  const refreshData = useCallback(async () => {
+    if (!authenticatedFaculty?.id) return;
+    setIsLoading(true);
+    const currentYearString = new Date().getFullYear().toString();
+    try {
+      const [facultyData, filteredData, allData] = await Promise.all([
+        getFacultyDataAction(authenticatedFaculty.id),
+        getFacultyLeaveRequests({ facultyId: authenticatedFaculty.id, year, month }),
+        getFacultyLeaveRequests({ facultyId: authenticatedFaculty.id, year: currentYearString })
+      ]);
+      setAuthenticatedFaculty(facultyData || null);
+      setFilteredRequests(filteredData);
+      setAllYearRequests(allData);
+    } catch (error) {
+      console.error("Failed to refresh data:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [authenticatedFaculty, year, month]);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -139,14 +138,7 @@ export function FacultyDashboardClient({
 
         if (storedFacultyId && storedDepartment === department) {
           const faculty = await getFacultyDataAction(storedFacultyId);
-          if (faculty) {
-            setAuthenticatedFaculty(faculty);
-          } else {
-            // Clear session if user not found, forcing re-login
-            sessionStorage.removeItem('authenticated_faculty_Id');
-            sessionStorage.removeItem('authenticated_faculty_Department');
-            setAuthenticatedFaculty(null);
-          }
+          setAuthenticatedFaculty(faculty || null);
         } else {
           setAuthenticatedFaculty(null);
         }
@@ -157,6 +149,15 @@ export function FacultyDashboardClient({
     };
     checkAuth();
   }, [department]);
+
+  useEffect(() => {
+    if (authenticatedFaculty) {
+      refreshData();
+    } else {
+      setFilteredRequests(null);
+      setAllYearRequests(null);
+    }
+  }, [authenticatedFaculty, refreshData]);
 
   const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
     sessionStorage.setItem('authenticated_faculty_Id', faculty.id);
@@ -183,7 +184,7 @@ export function FacultyDashboardClient({
       }
     >
     {(() => {
-        if (isLoading) {
+        if (isLoading && !authenticatedFaculty) {
             return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
         }
 
@@ -202,7 +203,17 @@ export function FacultyDashboardClient({
             return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
         }
 
-        return <AuthenticatedView faculty={authenticatedFaculty} year={year} month={month} onLogout={handleLogout} />;
+        if (isLoading || !filteredRequests || !allYearRequests) {
+          return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+        }
+        
+        return <AuthenticatedView 
+          faculty={authenticatedFaculty} 
+          filteredRequests={filteredRequests}
+          allYearRequests={allYearRequests}
+          onLogout={handleLogout} 
+          refreshData={refreshData} 
+        />;
     })()}
     </DashboardPage>
   );
