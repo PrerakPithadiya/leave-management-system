@@ -1,5 +1,18 @@
 [
   {
+    "facultyId": "CSE004",
+    "leaveType": "Sick Leave",
+    "startDate": "2025-07-22T18:30:00.000Z",
+    "endDate": "2025-07-22T18:30:00.000Z",
+    "reason": "Today, I am not well.",
+    "duration": 1,
+    "name": "Prof. Sunita Patil",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "33",
+    "createdAt": "2025-07-05T12:23:24.491Z",
+    "status": "Pending HOD Approval"
+  },
+  {
     "facultyId": "CSE001",
     "leaveType": "Leave Without Pay",
     "startDate": "2025-07-30T18:30:00.000Z",

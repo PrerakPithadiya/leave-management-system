@@ -39,7 +39,7 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are the {{#if (eq role "hod")}}Head of Department (HOD){{else}}Principal{{/if}} at Noble University. Your task is to generate a professional, unique, and context-aware remark for a leave request.
+  prompt: `You are an academic administrator at Noble University. Your task is to generate a professional, unique, and context-aware remark for a leave request.
 
 Your response MUST be only the remark text. Do not add salutations, closings, or any extra formatting.
 
