@@ -111,13 +111,16 @@ export function FacultyDashboardClient({
 
   const refreshData = useCallback(async () => {
     if (!authenticatedFaculty?.id) return;
+
+    const facultyId = authenticatedFaculty.id;
     setIsLoading(true);
     const currentYearString = new Date().getFullYear().toString();
+
     try {
       const [facultyData, filteredData, allData] = await Promise.all([
-        getFacultyDataAction(authenticatedFaculty.id),
-        getFacultyLeaveRequests({ facultyId: authenticatedFaculty.id, year, month }),
-        getFacultyLeaveRequests({ facultyId: authenticatedFaculty.id, year: currentYearString })
+        getFacultyDataAction(facultyId),
+        getFacultyLeaveRequests({ facultyId, year, month }),
+        getFacultyLeaveRequests({ facultyId, year: currentYearString }),
       ]);
       setAuthenticatedFaculty(facultyData || null);
       setFilteredRequests(filteredData);
@@ -130,34 +133,48 @@ export function FacultyDashboardClient({
   }, [authenticatedFaculty, year, month]);
 
   useEffect(() => {
-    const checkAuth = async () => {
-      setIsLoading(true);
-      if (department) {
-        const storedFacultyId = sessionStorage.getItem('authenticated_faculty_Id');
-        const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
+    setIsLoading(true);
+    if (department) {
+      const storedFacultyId = sessionStorage.getItem('authenticated_faculty_Id');
+      const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
 
-        if (storedFacultyId && storedDepartment === department) {
-          const faculty = await getFacultyDataAction(storedFacultyId);
+      if (storedFacultyId && storedDepartment === department) {
+        getFacultyDataAction(storedFacultyId).then(faculty => {
           setAuthenticatedFaculty(faculty || null);
-        } else {
-          setAuthenticatedFaculty(null);
-        }
+          if (!faculty) setIsLoading(false);
+        });
       } else {
         setAuthenticatedFaculty(null);
+        setIsLoading(false);
       }
+    } else {
+      setAuthenticatedFaculty(null);
       setIsLoading(false);
-    };
-    checkAuth();
+    }
   }, [department]);
 
   useEffect(() => {
-    if (authenticatedFaculty) {
-      refreshData();
+    if (authenticatedFaculty?.id) {
+      const facultyId = authenticatedFaculty.id;
+      setIsLoading(true);
+      const currentYearString = new Date().getFullYear().toString();
+      Promise.all([
+        getFacultyLeaveRequests({ facultyId, year, month }),
+        getFacultyLeaveRequests({ facultyId, year: currentYearString }),
+      ]).then(([filteredData, allData]) => {
+        setFilteredRequests(filteredData);
+        setAllYearRequests(allData);
+      }).catch(error => {
+        console.error("Failed to refresh requests:", error);
+      }).finally(() => {
+        setIsLoading(false);
+      });
     } else {
       setFilteredRequests(null);
       setAllYearRequests(null);
     }
-  }, [authenticatedFaculty, refreshData]);
+  }, [authenticatedFaculty, year, month]);
+
 
   const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
     sessionStorage.setItem('authenticated_faculty_Id', faculty.id);
