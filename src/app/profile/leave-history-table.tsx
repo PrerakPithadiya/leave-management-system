@@ -42,7 +42,7 @@ export function LeaveHistoryTable({ facultyId }: { facultyId: string }) {
         </div>
       </CardHeader>
       <CardContent>
-        <ScrollArea className="h-96">
+        <ScrollArea className="max-h-96">
           {isLoading ? (
             <div className="flex justify-center items-center h-full">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />

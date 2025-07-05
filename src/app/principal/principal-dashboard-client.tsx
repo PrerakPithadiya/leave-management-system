@@ -25,14 +25,7 @@ import { DashboardPage } from '@/components/dashboard-page';
 import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from '../hod/department-selector';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-
-const getInitials = (name: string) => {
-  const names = name.split(' ');
-  if (names.length > 1) {
-    return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
-  }
-  return name.substring(0, 2).toUpperCase();
-};
+import { getInitials } from '@/lib/utils';
 
 function AuthenticatedPrincipalView({
   principal,
