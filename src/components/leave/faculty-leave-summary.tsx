@@ -45,11 +45,10 @@ export function FacultyLeaveSummary({
         });
 
     const unusedMonths: { name: string; index: number }[] = [];
-    const currentMonthIndex = getMonth(new Date());
-
-    // Only check past months of the current year for unused leave
+    
+    // Show all months of the current year where no leave has been taken.
     if (getYear(new Date()) === currentYear) {
-      for (let i = 0; i < currentMonthIndex; i++) {
+      for (let i = 0; i < 12; i++) {
           if (leavesTakenByMonth[i] === 0) {
               unusedMonths.push({ name: monthNames[i], index: i });
           }
@@ -87,9 +86,9 @@ export function FacultyLeaveSummary({
             {unusedMonths.length > 0 && (
                 <Card className="mt-6 bg-card/50">
                     <CardHeader>
-                        <CardTitle className="text-lg font-headline">Unused Leave History</CardTitle>
+                        <CardTitle className="text-lg font-headline">Unused Leave Months</CardTitle>
                         <p className="text-sm text-muted-foreground pt-1">
-                            Your leave balance includes unused leave carried over from the following months of this year. Click a month to request leave.
+                            Your leave balance includes unused leave from previous months. Below are the months in the current year where you haven&apos;t taken leave. Click a month to apply leave for that period.
                         </p>
                     </CardHeader>
                     <CardContent>

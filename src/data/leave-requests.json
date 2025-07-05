@@ -1,6 +1,19 @@
 [
   {
     "facultyId": "CSE004",
+    "leaveType": "Maternity Leave",
+    "startDate": "2025-08-05T18:30:00.000Z",
+    "endDate": "2025-08-05T18:30:00.000Z",
+    "reason": "aufiufbbsdfbsdfsadfkj",
+    "duration": 1,
+    "name": "Prof. Sunita Patil",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "34",
+    "createdAt": "2025-07-05T13:16:41.881Z",
+    "status": "Approved"
+  },
+  {
+    "facultyId": "CSE004",
     "leaveType": "Sick Leave",
     "startDate": "2025-07-22T18:30:00.000Z",
     "endDate": "2025-07-22T18:30:00.000Z",
@@ -10,7 +23,7 @@
     "department": "Computer Science and Engineering (CSE)",
     "id": "33",
     "createdAt": "2025-07-05T12:23:24.491Z",
-    "status": "Pending Principal Approval",
+    "status": "Approved",
     "hodRemarks": "Forwarded for Principal's approval. Please ensure your courses and other responsibilities are adequately covered during your absence."
   },
   {
