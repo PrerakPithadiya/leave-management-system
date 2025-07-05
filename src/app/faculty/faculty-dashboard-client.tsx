@@ -22,6 +22,7 @@ import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from '../hod/department-selector';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
+import { FacultyLeaveSummary } from '@/components/leave/faculty-leave-summary';
 
 function AuthenticatedView({
   faculty,
@@ -34,13 +35,20 @@ function AuthenticatedView({
   month?: string;
   onLogout: () => void;
 }) {
-  const [requests, setRequests] = useState<LeaveRequest[] | null>(null);
+  const [filteredRequests, setFilteredRequests] = useState<LeaveRequest[] | null>(null);
+  const [allYearRequests, setAllYearRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshLeaveRequests = useCallback(() => {
     setIsLoading(true);
-    getFacultyLeaveRequests({ facultyId: faculty.id, year, month }).then(data => {
-      setRequests(data);
+    const currentYearString = new Date().getFullYear().toString();
+    
+    Promise.all([
+      getFacultyLeaveRequests({ facultyId: faculty.id, year, month }),
+      getFacultyLeaveRequests({ facultyId: faculty.id, year: currentYearString })
+    ]).then(([filteredData, allData]) => {
+      setFilteredRequests(filteredData);
+      setAllYearRequests(allData);
       setIsLoading(false);
     });
   }, [faculty.id, year, month]);
@@ -49,7 +57,7 @@ function AuthenticatedView({
     refreshLeaveRequests();
   }, [refreshLeaveRequests]);
 
-  if (isLoading) {
+  if (isLoading || !filteredRequests || !allYearRequests) {
     return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
   }
 
@@ -81,7 +89,8 @@ function AuthenticatedView({
         </div>
       </div>
       <div className="mt-6">
-        {requests && <LeaveRequestTable requests={requests} role="faculty" onDelete={refreshLeaveRequests} />}
+        <FacultyLeaveSummary faculty={faculty} requests={allYearRequests} />
+        <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshLeaveRequests} />
       </div>
     </>
   );

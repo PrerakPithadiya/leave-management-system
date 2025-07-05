@@ -13,7 +13,7 @@ import { LeaveRequestForm } from '@/components/leave/leave-request-form';
 import { PlusCircle } from 'lucide-react';
 import type { Faculty } from '@/lib/types';
 
-export function NewLeaveRequestDialog({ faculty, onLeaveRequestCreated }: { faculty: Faculty; onLeaveRequestCreated: () => void; }) {
+export function NewLeaveRequestDialog({ faculty, onLeaveRequestCreated }: { faculty: Omit<Faculty, 'password'>; onLeaveRequestCreated: () => void; }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleFinish = () => {

@@ -49,7 +49,7 @@ const formSchema = z.object({
 
 export type LeaveRequestFormValues = z.infer<typeof formSchema>;
 
-function LeaveBalanceIndicator({ faculty }: { faculty: Faculty }) {
+function LeaveBalanceIndicator({ faculty }: { faculty: Omit<Faculty, 'password'> }) {
     const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
 
     return (
@@ -63,7 +63,7 @@ function LeaveBalanceIndicator({ faculty }: { faculty: Faculty }) {
     )
 }
 
-export function LeaveRequestForm({ faculty, onFinished }: { faculty: Faculty; onFinished: () => void }) {
+export function LeaveRequestForm({ faculty, onFinished }: { faculty: Omit<Faculty, 'password'>; onFinished: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
