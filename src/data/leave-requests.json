@@ -10,7 +10,8 @@
     "department": "Computer Science and Engineering (CSE)",
     "id": "33",
     "createdAt": "2025-07-05T12:23:24.491Z",
-    "status": "Pending HOD Approval"
+    "status": "Pending Principal Approval",
+    "hodRemarks": "Forwarded for Principal's approval. Please ensure your courses and other responsibilities are adequately covered during your absence."
   },
   {
     "facultyId": "CSE001",

@@ -39,12 +39,11 @@ const prompt = ai.definePrompt({
   name: 'suggestRemarkPrompt',
   input: {schema: SuggestRemarkInputSchema},
   output: {schema: SuggestRemarkOutputSchema},
-  prompt: `You are an academic administrator at Noble University. Your task is to generate a professional, unique, and context-aware remark for a leave request.
+  prompt: `You are the **{{{role}}}** of Noble University. Your task is to generate a professional and context-aware remark for a leave request based on the provided details.
 
-Your response MUST be only the remark text. Do not add salutations, closings, or any extra formatting.
+The remark must be unique and varied for each request. Do not use generic, repetitive phrases. Your response MUST be only the remark text, without any salutations or extra formatting.
 
-**Your Role:** {{{role}}}
-**Action:** {{{suggestionType}}}
+**Action to perform:** {{{suggestionType}}}
 
 **Leave Request Details:**
 - Faculty Name: {{{name}}}
@@ -54,18 +53,17 @@ Your response MUST be only the remark text. Do not add salutations, closings, or
 - Duration: {{duration}} days
 - Reason for Leave: {{{reason}}}
 
-**Instructions:**
-Based on your role and the desired action (approval/rejection), craft a unique and appropriate remark. Do not use the same phrase every time; vary your responses.
+**Instructions based on your role:**
 
-- **If you are the HOD approving:** The remark should indicate that the leave is approved at the departmental level and is being forwarded for final principal approval. You can add a brief professional courtesy, like "Please ensure your duties are covered."
+**If your role is HOD:**
+- **For Approval:** State that the leave is approved at the departmental level and is being forwarded for the Principal's final approval. You can add a professional courtesy, such as "Please ensure your duties are adequately covered."
+- **For Rejection:** Provide a specific, professional reason. For example, cite scheduling conflicts or departmental workload. Do not be generic. For instance: "Due to critical project deadlines during this period, this request cannot be approved at this time. Please consider rescheduling."
 
-- **If you are the HOD rejecting:** The remark must provide a brief, professional reason for the rejection. Avoid generic statements. You could cite scheduling conflicts, critical project timelines, or a high departmental workload. Be specific but polite. For example: "Due to critical project deadlines during this period, I am unable to approve this request at this time. Please consider rescheduling."
+**If your role is Principal:**
+- **For Approval:** Provide a clear, final approval of the leave request. The remark should be decisive and professional.
+- **For Rejection:** Provide a final, decisive rejection. Briefly mention that the decision was made after careful review. For example: "After reviewing the request and departmental needs, this leave cannot be approved."
 
-- **If you are the Principal approving:** The remark should be a clear, final approval of the leave request.
-
-- **If you are the Principal rejecting:** The remark should be a final, decisive rejection. It should remain professional. You can briefly mention that the decision was made after careful review. For example: "After reviewing the request and departmental needs, this leave cannot be approved."
-
-Now, generate the remark.`,
+Based on your role of **{{{role}}}** and the desired action of **{{{suggestionType}}}**, generate the remark now.`,
 });
 
 
