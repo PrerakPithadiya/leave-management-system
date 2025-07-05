@@ -57,7 +57,7 @@ function LeaveBalanceIndicator({ faculty }: { faculty: Faculty }) {
             <Info className="h-4 w-4" />
             <AlertTitle>Your Leave Balance</AlertTitle>
             <AlertDescription>
-                <p>You have <strong>{remainingLeaves} / {faculty.totalLeaves}</strong> leaves remaining for the year.</p>
+                <p>You have <strong>{remainingLeaves} / {faculty.totalLeaves}</strong> leaves remaining for the year. Unused leave from previous months is carried over and included in this balance.</p>
             </AlertDescription>
         </Alert>
     )

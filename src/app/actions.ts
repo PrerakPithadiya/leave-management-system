@@ -153,9 +153,6 @@ export async function addRequest(data: {
     throw new Error('Faculty not found.');
   }
 
-  const allRequests = await getLeaveRequests();
-  const facultyRequests = allRequests.filter(r => r.facultyId === data.facultyId);
-
   const startDate = new Date(data.startDate);
   const endDate = new Date(data.endDate);
 
@@ -165,37 +162,12 @@ export async function addRequest(data: {
     throw new Error('End date must be after or the same as the start date.');
   }
   
-  // Rule: A single request cannot span across multiple months.
   if (getMonth(startDate) !== getMonth(endDate)) {
     throw new Error('Leave requests cannot span across multiple months. Please submit separate requests for each month.');
   }
 
-  // Rule: A single request cannot be for more than 2 days.
   if (duration > 2) {
     throw new Error('Leave requests cannot exceed 2 days at a time.');
-  }
-  
-  // Rule: Check total days taken in the same month.
-  const leavesInMonth = facultyRequests.filter(r => {
-    const reqDate = new Date(r.startDate);
-    return getMonth(reqDate) === getMonth(startDate) && getYear(reqDate) === getYear(startDate);
-  });
-  const daysTakenInMonth = leavesInMonth.reduce((total, req) => total + req.duration, 0);
-
-  if (daysTakenInMonth + duration > 2) {
-    throw new Error(`You can only take a maximum of 2 leave days per month. You have already taken ${daysTakenInMonth} day(s) this month.`);
-  }
-
-  // Rule: If faculty took >1 day last month, they are ineligible this month.
-  const prevMonth = subMonths(startDate, 1);
-  const leavesInPrevMonth = facultyRequests.filter(r => {
-      const reqDate = new Date(r.startDate);
-      return getMonth(reqDate) === getMonth(prevMonth) && getYear(reqDate) === getYear(prevMonth);
-  });
-  const daysTakenInPrevMonth = leavesInPrevMonth.reduce((total, req) => total + req.duration, 0);
-
-  if (daysTakenInPrevMonth > 1) {
-    throw new Error('You are not eligible for leave this month as you took more than one day of leave last month.');
   }
   
   const remainingLeaves = faculty.totalLeaves - faculty.leavesUsed;
@@ -212,8 +184,6 @@ export async function addRequest(data: {
     department: faculty.department,
   });
 
-  // Only approved leaves should deduct from the balance, which is now handled at the approval stage.
-  // For now, we update immediately for demo purposes.
   await updateFacultyLeave(data.facultyId, duration);
 
   revalidatePath('/faculty');
@@ -222,8 +192,6 @@ export async function addRequest(data: {
 }
 
 export async function deleteRequest(requestId: string) {
-  // Note: This doesn't currently refund the leave days. 
-  // A more robust implementation would handle that.
   await deleteLeaveRequest(requestId);
   revalidatePath('/faculty');
   revalidatePath('/hod');
@@ -249,8 +217,6 @@ export async function updateRequest(
 
   if (newStatus) {
     await updateLeaveRequestStatus(requestId, newStatus, remarksPayload);
-    // Note: If a request is rejected, the leave days should be refunded to the faculty.
-    // This logic is not implemented yet for simplicity.
     revalidatePath('/hod');
     revalidatePath('/principal');
     revalidatePath('/faculty');
@@ -310,7 +276,7 @@ export async function getLeaveAnalyticsByMonth(department: Department) {
   }));
   
   requests.forEach(request => {
-    const requestDate = new Date(request.createdAt);
+    const requestDate = new Date(request.startDate);
     if (getYear(requestDate) === currentYear) {
         const monthIndex = getMonth(requestDate);
         if (monthCounts[monthIndex]) {
