@@ -20,7 +20,7 @@ import { LeaveRequestTable } from '@/components/leave/leave-request-table';
 import { DashboardPage } from '@/components/dashboard-page';
 import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from '../hod/department-selector';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
 
 function AuthenticatedView({
@@ -61,7 +61,7 @@ function AuthenticatedView({
           <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:bg-transparent">
                 <Avatar className="h-10 w-10">
                   <AvatarFallback>{getInitials(faculty.name)}</AvatarFallback>
                 </Avatar>
