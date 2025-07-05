@@ -119,12 +119,12 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
         <button
           onClick={() => fileInputRef.current?.click()}
           className={cn(
-            "absolute inset-0 flex items-center justify-center bg-black/50 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity",
+            "absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity",
             newPhotoPreview && "opacity-100"
           )}
           aria-label="Change profile photo"
         >
-          <Camera className="h-8 w-8" />
+          <Camera className="h-8 w-8 text-white" />
         </button>
       </div>
 
