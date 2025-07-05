@@ -27,13 +27,11 @@ import { FacultyLeaveSummary } from '@/components/leave/faculty-leave-summary';
 function AuthenticatedView({
   faculty,
   filteredRequests,
-  allYearRequests,
   onLogout,
   refreshData,
 }: {
   faculty: Omit<Faculty, 'password'>;
   filteredRequests: LeaveRequest[];
-  allYearRequests: LeaveRequest[];
   onLogout: () => void;
   refreshData: () => void;
 }) {
@@ -81,7 +79,7 @@ function AuthenticatedView({
         </div>
       </div>
       <div className="mt-6">
-        <FacultyLeaveSummary faculty={faculty} requests={allYearRequests} onNewRequest={openNewLeaveDialog} />
+        <FacultyLeaveSummary faculty={faculty} />
         <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshData} />
       </div>
       <NewLeaveRequestDialog 
@@ -106,7 +104,6 @@ export function FacultyDashboardClient({
 }) {
   const [authenticatedFaculty, setAuthenticatedFaculty] = useState<Omit<Faculty, 'password'> | null>(null);
   const [filteredRequests, setFilteredRequests] = useState<LeaveRequest[] | null>(null);
-  const [allYearRequests, setAllYearRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshData = useCallback(async () => {
@@ -114,17 +111,14 @@ export function FacultyDashboardClient({
 
     const facultyId = authenticatedFaculty.id;
     setIsLoading(true);
-    const currentYearString = new Date().getFullYear().toString();
 
     try {
-      const [facultyData, filteredData, allData] = await Promise.all([
+      const [facultyData, filteredData] = await Promise.all([
         getFacultyDataAction(facultyId),
         getFacultyLeaveRequests({ facultyId, year, month }),
-        getFacultyLeaveRequests({ facultyId, year: currentYearString }),
       ]);
       setAuthenticatedFaculty(facultyData || null);
       setFilteredRequests(filteredData);
-      setAllYearRequests(allData);
     } catch (error) {
       console.error("Failed to refresh data:", error);
     } finally {
@@ -157,13 +151,9 @@ export function FacultyDashboardClient({
     if (authenticatedFaculty?.id) {
       const facultyId = authenticatedFaculty.id;
       setIsLoading(true);
-      const currentYearString = new Date().getFullYear().toString();
-      Promise.all([
-        getFacultyLeaveRequests({ facultyId, year, month }),
-        getFacultyLeaveRequests({ facultyId, year: currentYearString }),
-      ]).then(([filteredData, allData]) => {
+      getFacultyLeaveRequests({ facultyId, year, month })
+      .then((filteredData) => {
         setFilteredRequests(filteredData);
-        setAllYearRequests(allData);
       }).catch(error => {
         console.error("Failed to refresh requests:", error);
       }).finally(() => {
@@ -171,7 +161,6 @@ export function FacultyDashboardClient({
       });
     } else {
       setFilteredRequests(null);
-      setAllYearRequests(null);
     }
   }, [authenticatedFaculty, year, month]);
 
@@ -220,14 +209,13 @@ export function FacultyDashboardClient({
             return <LoginForm department={department} onLoginSuccess={handleLoginSuccess} />;
         }
 
-        if (isLoading || !filteredRequests || !allYearRequests) {
+        if (isLoading || !filteredRequests) {
           return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
         }
         
         return <AuthenticatedView 
           faculty={authenticatedFaculty} 
           filteredRequests={filteredRequests}
-          allYearRequests={allYearRequests}
           onLogout={handleLogout} 
           refreshData={refreshData} 
         />;
