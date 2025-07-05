@@ -11,7 +11,7 @@
     "username": "ECE111",
     "password": "ECEPRL111",
     "department": "Electronics and Communication Engineering (ECE)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   },
   {
     "name": "Mr. Rohit Kumar",
@@ -32,6 +32,6 @@
     "username": "CIVIL111",
     "password": "CIVILPRL111",
     "department": "Civil Engineering (CIVIL)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   }
 ]
