@@ -70,7 +70,6 @@ function AuthenticatedView({
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                 <Avatar className="h-10 w-10">
-                  <AvatarImage src={faculty.photoUrl} alt={faculty.name} data-ai-hint="person" />
                   <AvatarFallback>{getInitials(faculty.name)}</AvatarFallback>
                 </Avatar>
               </Button>
@@ -108,32 +107,37 @@ export function FacultyDashboardClient({
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsLoading(true);
-    if (department) {
-      const storedFacultyId = sessionStorage.getItem('authenticated_faculty_Id');
-      const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
-      if (storedFacultyId && storedDepartment === department) {
-        getFacultyDataAction(storedFacultyId).then(faculty => {
+    const checkAuth = async () => {
+      setIsLoading(true);
+      if (department) {
+        const storedFacultyId = sessionStorage.getItem('authenticated_faculty_Id');
+        const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
+
+        if (storedFacultyId && storedDepartment === department) {
+          const faculty = await getFacultyDataAction(storedFacultyId);
           if (faculty) {
             setAuthenticatedFaculty(faculty);
+          } else {
+            // Clear session if user not found, forcing re-login
+            sessionStorage.removeItem('authenticated_faculty_Id');
+            sessionStorage.removeItem('authenticated_faculty_Department');
+            setAuthenticatedFaculty(null);
           }
-          setIsLoading(false);
-        });
+        } else {
+          setAuthenticatedFaculty(null);
+        }
       } else {
         setAuthenticatedFaculty(null);
-        setIsLoading(false);
       }
-    } else {
-      setAuthenticatedFaculty(null);
       setIsLoading(false);
-    }
+    };
+    checkAuth();
   }, [department]);
 
   const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
     sessionStorage.setItem('authenticated_faculty_Id', faculty.id);
     sessionStorage.setItem('authenticated_faculty_Department', faculty.department);
     sessionStorage.setItem('authenticated_user_role', 'faculty');
-    sessionStorage.setItem('authenticated_user', JSON.stringify(faculty));
     setAuthenticatedFaculty(faculty);
   };
 
@@ -141,7 +145,6 @@ export function FacultyDashboardClient({
     sessionStorage.removeItem('authenticated_faculty_Id');
     sessionStorage.removeItem('authenticated_faculty_Department');
     sessionStorage.removeItem('authenticated_user_role');
-    sessionStorage.removeItem('authenticated_user');
     setAuthenticatedFaculty(null);
   };
 

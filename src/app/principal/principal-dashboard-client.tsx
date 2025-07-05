@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, LeaveStatus, Principal } from '@/lib/types';
-import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
+import { getFacultyLeaveRequests, updateRequest, getPrincipalDataAction } from '@/app/actions';
 import { PrincipalLoginForm } from './principal-login-form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
@@ -116,7 +116,6 @@ function AuthenticatedPrincipalView({
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full">
               <Avatar className="h-10 w-10">
-                  <AvatarImage src={principal.photoUrl} alt={principal.name} data-ai-hint="person" />
                   <AvatarFallback>{getInitials(principal.name)}</AvatarFallback>
               </Avatar>
             </Button>
@@ -169,31 +168,37 @@ export function PrincipalDashboardClient({
   tab?: string;
 }) {
   const [authenticatedPrincipal, setAuthenticatedPrincipal] = useState<Omit<Principal, 'password'> | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (department) {
-      const storedPrincipalJSON = sessionStorage.getItem('authenticated_principal');
-      const storedDepartment = sessionStorage.getItem('authenticated_principal_department');
-      if (storedPrincipalJSON && storedDepartment === department) {
-        try {
-          const storedPrincipal: Principal = JSON.parse(storedPrincipalJSON);
-          setAuthenticatedPrincipal(storedPrincipal);
-        } catch (e) {
-          sessionStorage.removeItem('authenticated_principal');
-          sessionStorage.removeItem('authenticated_principal_department');
-          sessionStorage.removeItem('authenticated_user_role');
+    const checkAuth = async () => {
+      setIsLoading(true);
+      if (department) {
+        const storedPrincipalUsername = sessionStorage.getItem('authenticated_principal_username');
+        const storedDepartment = sessionStorage.getItem('authenticated_principal_department');
+
+        if (storedPrincipalUsername && storedDepartment === department) {
+          const principal = await getPrincipalDataAction(department);
+          if (principal && principal.username === storedPrincipalUsername) {
+            setAuthenticatedPrincipal(principal);
+          } else {
+            sessionStorage.removeItem('authenticated_principal_username');
+            sessionStorage.removeItem('authenticated_principal_department');
+            setAuthenticatedPrincipal(null);
+          }
+        } else {
           setAuthenticatedPrincipal(null);
         }
       } else {
         setAuthenticatedPrincipal(null);
       }
-    } else {
-      setAuthenticatedPrincipal(null);
-    }
+      setIsLoading(false);
+    };
+    checkAuth();
   }, [department]);
 
   const handleLoginSuccess = (principal: Omit<Principal, 'password'>) => {
-    sessionStorage.setItem('authenticated_principal', JSON.stringify(principal));
+    sessionStorage.setItem('authenticated_principal_username', principal.username);
     if (department) {
       sessionStorage.setItem('authenticated_principal_department', department);
     }
@@ -202,7 +207,7 @@ export function PrincipalDashboardClient({
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem('authenticated_principal');
+    sessionStorage.removeItem('authenticated_principal_username');
     sessionStorage.removeItem('authenticated_principal_department');
     sessionStorage.removeItem('authenticated_user_role');
     setAuthenticatedPrincipal(null);
@@ -219,6 +224,10 @@ export function PrincipalDashboardClient({
       }
     >
       {(() => {
+        if (isLoading) {
+            return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+        }
+        
         if (!department) {
           return (
             <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">

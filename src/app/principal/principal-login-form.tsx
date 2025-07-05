@@ -23,7 +23,7 @@ import { GraduationCap, Loader2, Eye, EyeOff } from 'lucide-react';
 
 interface PrincipalLoginFormProps {
   department: Department;
-  onLoginSuccess: (principal: Principal) => void;
+  onLoginSuccess: (principal: Omit<Principal, 'password'>) => void;
 }
 
 const formSchema = z.object({

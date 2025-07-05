@@ -5,34 +5,34 @@
     "username": "CSE000",
     "password": "CSEHOD000",
     "department": "Computer Science and Engineering (CSE)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   },
   {
     "name": "Prof. Deepa Menon",
     "username": "ECE000",
     "password": "ECEHOD000",
     "department": "Electronics and Communication Engineering (ECE)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   },
   {
     "name": "Prof. Geeta Singh",
     "username": "EEE000",
     "password": "EEEHOD000",
     "department": "Electrical and Electronics Engineering (EEE)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   },
   {
     "name": "Dr. Vikram Roy",
     "username": "MECH000",
     "password": "MECHHOD000",
     "department": "Mechanical Engineering (MECH)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   },
   {
     "name": "Dr. Rajesh Khanna",
     "username": "CIVIL000",
     "password": "CIVILHOD000",
     "department": "Civil Engineering (CIVIL)",
-    "photoUrl": "https://placehold.co/100x100.png"
+    "photoUrl": ""
   }
 ]

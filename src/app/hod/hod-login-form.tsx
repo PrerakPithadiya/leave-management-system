@@ -23,7 +23,7 @@ import { UserCog, Loader2, Eye, EyeOff } from 'lucide-react';
 
 interface HodLoginFormProps {
   department: Department;
-  onLoginSuccess: (hod: Hod) => void;
+  onLoginSuccess: (hod: Omit<Hod, 'password'>) => void;
 }
 
 const formSchema = z.object({

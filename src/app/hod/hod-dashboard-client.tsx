@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { Loader2, LogOut } from 'lucide-react';
 import type { Department, LeaveRequest, Hod } from '@/lib/types';
-import { getFacultyLeaveRequests, updateRequest } from '@/app/actions';
+import { getFacultyLeaveRequests, updateRequest, getHodDataAction } from '@/app/actions';
 import { HodLoginForm } from './hod-login-form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
@@ -113,7 +113,6 @@ function AuthenticatedHodView({
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full">
               <Avatar className="h-10 w-10">
-                <AvatarImage src={hod.photoUrl} alt={hod.name} data-ai-hint="person" />
                 <AvatarFallback>{getInitials(hod.name)}</AvatarFallback>
               </Avatar>
             </Button>
@@ -166,41 +165,46 @@ export function HodDashboardClient({
   tab?: string;
 }) {
   const [authenticatedHod, setAuthenticatedHod] = useState<Omit<Hod, 'password'> | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (department) {
-      const storedHodJSON = sessionStorage.getItem('authenticated_hod');
-      if (storedHodJSON) {
-        try {
-          const storedHod: Hod = JSON.parse(storedHodJSON);
-          if (storedHod.department === department) {
-            setAuthenticatedHod(storedHod);
+    const checkAuth = async () => {
+      setIsLoading(true);
+      if (department) {
+        const storedHodUsername = sessionStorage.getItem('authenticated_hod_username');
+        const storedDepartment = sessionStorage.getItem('authenticated_hod_department');
+
+        if (storedHodUsername && storedDepartment === department) {
+          const hod = await getHodDataAction(department);
+          // Simple check if the fetched HOD matches the one in session
+          if (hod && hod.username === storedHodUsername) {
+            setAuthenticatedHod(hod);
           } else {
-            sessionStorage.removeItem('authenticated_hod');
-            sessionStorage.removeItem('authenticated_user_role');
+            sessionStorage.removeItem('authenticated_hod_username');
+            sessionStorage.removeItem('authenticated_hod_department');
             setAuthenticatedHod(null);
           }
-        } catch (e) {
-          sessionStorage.removeItem('authenticated_hod');
-          sessionStorage.removeItem('authenticated_user_role');
+        } else {
           setAuthenticatedHod(null);
         }
       } else {
         setAuthenticatedHod(null);
       }
-    } else {
-      setAuthenticatedHod(null);
-    }
+      setIsLoading(false);
+    };
+    checkAuth();
   }, [department]);
 
   const handleLoginSuccess = (hod: Omit<Hod, 'password'>) => {
-    sessionStorage.setItem('authenticated_hod', JSON.stringify(hod));
+    sessionStorage.setItem('authenticated_hod_username', hod.username);
+    sessionStorage.setItem('authenticated_hod_department', hod.department);
     sessionStorage.setItem('authenticated_user_role', 'hod');
     setAuthenticatedHod(hod);
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem('authenticated_hod');
+    sessionStorage.removeItem('authenticated_hod_username');
+    sessionStorage.removeItem('authenticated_hod_department');
     sessionStorage.removeItem('authenticated_user_role');
     setAuthenticatedHod(null);
   };
@@ -216,6 +220,10 @@ export function HodDashboardClient({
       }
     >
       {(() => {
+        if (isLoading) {
+            return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
+        }
+
         if (!department) {
           return (
             <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
