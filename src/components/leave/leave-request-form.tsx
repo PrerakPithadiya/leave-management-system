@@ -63,7 +63,7 @@ function LeaveBalanceIndicator({ faculty }: { faculty: Omit<Faculty, 'password'>
     )
 }
 
-export function LeaveRequestForm({ faculty, onFinished }: { faculty: Omit<Faculty, 'password'>; onFinished: () => void }) {
+export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { faculty: Omit<Faculty, 'password'>; onFinished: () => void; defaultMonth?: number; }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -164,6 +164,7 @@ export function LeaveRequestForm({ faculty, onFinished }: { faculty: Omit<Facult
                     onSelect={field.onChange}
                     numberOfMonths={2}
                     disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                    defaultMonth={defaultMonth !== undefined ? new Date(new Date().getFullYear(), defaultMonth) : undefined}
                   />
                 </PopoverContent>
               </Popover>

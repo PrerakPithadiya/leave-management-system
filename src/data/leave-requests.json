@@ -1,6 +1,19 @@
 [
   {
     "facultyId": "CSE001",
+    "leaveType": "Compensatory Off",
+    "startDate": "2025-07-21T18:30:00.000Z",
+    "endDate": "2025-07-22T18:30:00.000Z",
+    "reason": "asasaaaaaaaaaaaaaaalll",
+    "duration": 2,
+    "name": "Dr. Rajesh Kumar",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "31",
+    "createdAt": "2025-07-05T07:51:51.950Z",
+    "status": "Pending HOD Approval"
+  },
+  {
+    "facultyId": "CSE001",
     "leaveType": "Duty Leave",
     "startDate": "2025-07-04T18:30:00.000Z",
     "endDate": "2025-07-05T18:30:00.000Z",

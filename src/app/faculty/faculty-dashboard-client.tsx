@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, LogOut } from 'lucide-react';
+import { Loader2, LogOut, PlusCircle } from 'lucide-react';
 import type { Department, LeaveRequest, Faculty } from '@/lib/types';
 import { getFacultyLeaveRequests, getFacultyDataAction } from '@/app/actions';
 import { LoginForm } from './login-form';
@@ -38,6 +38,13 @@ function AuthenticatedView({
   const [filteredRequests, setFilteredRequests] = useState<LeaveRequest[] | null>(null);
   const [allYearRequests, setAllYearRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isNewLeaveDialogOpen, setIsNewLeaveDialogOpen] = useState(false);
+  const [defaultMonth, setDefaultMonth] = useState<number | undefined>(undefined);
+
+  const openNewLeaveDialog = (monthIndex?: number) => {
+    setDefaultMonth(monthIndex);
+    setIsNewLeaveDialogOpen(true);
+  };
 
   const refreshLeaveRequests = useCallback(() => {
     setIsLoading(true);
@@ -57,6 +64,11 @@ function AuthenticatedView({
     refreshLeaveRequests();
   }, [refreshLeaveRequests]);
 
+  const handleLeaveRequestCreated = () => {
+    setIsNewLeaveDialogOpen(false);
+    refreshLeaveRequests();
+  };
+
   if (isLoading || !filteredRequests || !allYearRequests) {
     return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
   }
@@ -66,7 +78,10 @@ function AuthenticatedView({
       <div className="flex items-center justify-between">
         <h3 className="text-xl font-semibold">Welcome, {faculty.name}</h3>
         <div className="flex items-center gap-2">
-          <NewLeaveRequestDialog faculty={faculty} onLeaveRequestCreated={refreshLeaveRequests} />
+          <Button onClick={() => openNewLeaveDialog(undefined)}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            New Leave Request
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:bg-transparent">
@@ -89,9 +104,16 @@ function AuthenticatedView({
         </div>
       </div>
       <div className="mt-6">
-        <FacultyLeaveSummary faculty={faculty} requests={allYearRequests} />
+        <FacultyLeaveSummary faculty={faculty} requests={allYearRequests} onNewRequest={openNewLeaveDialog} />
         <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshLeaveRequests} />
       </div>
+      <NewLeaveRequestDialog 
+        isOpen={isNewLeaveDialogOpen} 
+        onOpenChange={setIsNewLeaveDialogOpen} 
+        faculty={faculty} 
+        onLeaveRequestCreated={handleLeaveRequestCreated}
+        defaultMonth={defaultMonth}
+      />
     </>
   );
 }

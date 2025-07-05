@@ -1,41 +1,39 @@
 
 'use client';
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { LeaveRequestForm } from '@/components/leave/leave-request-form';
-import { PlusCircle } from 'lucide-react';
 import type { Faculty } from '@/lib/types';
 
-export function NewLeaveRequestDialog({ faculty, onLeaveRequestCreated }: { faculty: Omit<Faculty, 'password'>; onLeaveRequestCreated: () => void; }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleFinish = () => {
-    setIsOpen(false);
-    onLeaveRequestCreated();
-  };
+export function NewLeaveRequestDialog({ 
+  faculty, 
+  onLeaveRequestCreated,
+  isOpen,
+  onOpenChange,
+  defaultMonth,
+}: { 
+  faculty: Omit<Faculty, 'password'>; 
+  onLeaveRequestCreated: () => void;
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  defaultMonth?: number;
+}) {
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          New Leave Request
-        </Button>
-      </DialogTrigger>
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="font-headline">New Leave Request</DialogTitle>
         </DialogHeader>
         <LeaveRequestForm
             faculty={faculty}
-            onFinished={handleFinish}
+            onFinished={onLeaveRequestCreated}
+            defaultMonth={defaultMonth}
         />
       </DialogContent>
     </Dialog>
