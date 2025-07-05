@@ -349,3 +349,4 @@ function DetailItem({
     </div>
   );
 }
+
