@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -33,6 +32,7 @@ import { leaveTypes, type Faculty } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import type { DateRange } from 'react-day-picker';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
@@ -153,20 +153,20 @@ export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { facult
                         }
                     }}
                     defaultValue={field.value}
-                    className="flex flex-row items-center space-x-4 h-10"
+                    className="flex items-center space-x-4 pt-2"
                     >
-                    <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl><RadioGroupItem value="fullDay" /></FormControl>
-                        <FormLabel className="font-normal">Full Day(s)</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl><RadioGroupItem value="firstHalf" /></FormControl>
-                        <FormLabel className="font-normal">First Half</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl><RadioGroupItem value="secondHalf" /></FormControl>
-                        <FormLabel className="font-normal">Second Half</FormLabel>
-                    </FormItem>
+                    <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="fullDay" id="fullDay" />
+                        <Label htmlFor="fullDay" className="font-normal cursor-pointer">Full Day(s)</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="firstHalf" id="firstHalf" />
+                        <Label htmlFor="firstHalf" className="font-normal cursor-pointer">First Half</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="secondHalf" id="secondHalf" />
+                        <Label htmlFor="secondHalf" className="font-normal cursor-pointer">Second Half</Label>
+                    </div>
                     </RadioGroup>
                 </FormControl>
                 <FormMessage />
