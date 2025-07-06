@@ -81,6 +81,7 @@ export async function addLeaveRequest(request: Omit<LeaveRequest, 'id' | 'create
     id: (requests.length > 0 ? Math.max(...requests.map(r => parseInt(r.id))) + 1 : 1).toString(),
     createdAt: new Date(),
     status: 'Pending HOD Approval',
+    leaveSession: request.leaveSession || 'fullDay',
   };
   const updatedRequests = [newRequest, ...requests];
   await writeData(updatedRequests);

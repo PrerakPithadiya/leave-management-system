@@ -52,6 +52,15 @@ function LeaveRequestTableRow({
         setIsDialogOpen(false);
     }
   }
+  
+  const durationText = (() => {
+    if (request.duration === 0.5) {
+      if (request.leaveSession === 'firstHalf') return 'Half Day (AM)';
+      if (request.leaveSession === 'secondHalf') return 'Half Day (PM)';
+      return 'Half Day';
+    }
+    return `${request.duration} day${request.duration > 1 ? 's' : ''}`;
+  })();
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -61,7 +70,7 @@ function LeaveRequestTableRow({
         <TableCell>
           {format(request.startDate, 'MMM d')} - {format(request.endDate, 'MMM d, yyyy')}
         </TableCell>
-        <TableCell className="text-center">{`${request.duration} day${request.duration > 1 ? 's' : ''}`}</TableCell>
+        <TableCell className="text-center">{durationText}</TableCell>
         <TableCell>
           <LeaveStatusBadge status={request.status} />
         </TableCell>

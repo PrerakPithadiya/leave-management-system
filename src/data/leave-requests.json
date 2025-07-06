@@ -27,45 +27,6 @@
     "hodRemarks": "Forwarded for Principal's approval. Please ensure your courses and other responsibilities are adequately covered during your absence."
   },
   {
-    "facultyId": "CSE001",
-    "leaveType": "Leave Without Pay",
-    "startDate": "2025-07-30T18:30:00.000Z",
-    "endDate": "2025-07-30T18:30:00.000Z",
-    "reason": "qqqqqqqqqqqqqqqqqqw",
-    "duration": 1,
-    "name": "Dr. Rajesh Kumar",
-    "department": "Computer Science and Engineering (CSE)",
-    "id": "32",
-    "createdAt": "2025-07-05T08:30:57.667Z",
-    "status": "Pending HOD Approval"
-  },
-  {
-    "facultyId": "CSE001",
-    "leaveType": "Compensatory Off",
-    "startDate": "2025-07-21T18:30:00.000Z",
-    "endDate": "2025-07-22T18:30:00.000Z",
-    "reason": "asasaaaaaaaaaaaaaaalll",
-    "duration": 2,
-    "name": "Dr. Rajesh Kumar",
-    "department": "Computer Science and Engineering (CSE)",
-    "id": "31",
-    "createdAt": "2025-07-05T07:51:51.950Z",
-    "status": "Pending HOD Approval"
-  },
-  {
-    "facultyId": "CSE001",
-    "leaveType": "Duty Leave",
-    "startDate": "2025-07-04T18:30:00.000Z",
-    "endDate": "2025-07-05T18:30:00.000Z",
-    "reason": "QQQQQQQQQQQQQQQQ",
-    "duration": 2,
-    "name": "Dr. Rajesh Kumar",
-    "department": "Computer Science and Engineering (CSE)",
-    "id": "30",
-    "createdAt": "2025-07-04T06:31:35.339Z",
-    "status": "Rejected by HOD"
-  },
-  {
     "id": "1",
     "facultyId": "CSE001",
     "name": "Dr. Rajesh Kumar",
