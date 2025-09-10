@@ -147,7 +147,6 @@ export async function addRequest(data: {
   startDate: string;
   endDate: string;
   reason: string;
-  leaveSession: 'fullDay' | 'firstHalf' | 'secondHalf';
 }) {
   const faculty = await getFacultyById(data.facultyId);
   if (!faculty) {
@@ -157,22 +156,17 @@ export async function addRequest(data: {
   const startDate = new Date(data.startDate);
   const endDate = new Date(data.endDate);
 
-  let duration: number;
-  if (data.leaveSession !== 'fullDay') {
-    duration = 0.5;
-  } else {
-    duration = differenceInCalendarDays(endDate, startDate) + 1;
-  }
+  let duration = differenceInCalendarDays(endDate, startDate) + 1;
 
   if (duration <= 0) {
     throw new Error('End date must be after or the same as the start date.');
   }
   
-  if (data.leaveSession === 'fullDay' && getMonth(startDate) !== getMonth(endDate)) {
+  if (getMonth(startDate) !== getMonth(endDate)) {
     throw new Error('Leave requests cannot span across multiple months. Please submit separate requests for each month.');
   }
 
-  if (data.leaveSession === 'fullDay' && duration > 2) {
+  if (duration > 2) {
     throw new Error('Leave requests cannot exceed 2 days at a time.');
   }
   

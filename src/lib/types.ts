@@ -45,7 +45,6 @@ export interface LeaveRequest {
   hodRemarks?: string;
   principalRemarks?: string;
   createdAt: Date;
-  leaveSession?: 'fullDay' | 'firstHalf' | 'secondHalf';
 }
 
 export interface Faculty {

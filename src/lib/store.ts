@@ -71,7 +71,6 @@ export async function addLeaveRequest(request: Omit<LeaveRequest, 'id' | '_id' |
         ...request,
         createdAt: new Date(),
         status: 'Pending HOD Approval',
-        leaveSession: request.leaveSession || 'fullDay',
     };
     const result = await collection.insertOne(newRequest as any);
     return { ...newRequest, id: result.insertedId.toString() };

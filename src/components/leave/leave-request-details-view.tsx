@@ -251,14 +251,7 @@ export function LeaveRequestDetailsView({ request, role, onAction, onDelete, onC
     }
   };
 
-  const durationText = (() => {
-    if (request.duration === 0.5) {
-      if (request.leaveSession === 'firstHalf') return 'Half Day (AM)';
-      if (request.leaveSession === 'secondHalf') return 'Half Day (PM)';
-      return 'Half Day';
-    }
-    return `${request.duration} day${request.duration > 1 ? 's' : ''}`;
-  })();
+  const durationText = `${request.duration} day${request.duration > 1 ? 's' : ''}`;
 
   return (
     <div className="space-y-6 max-h-[80vh] overflow-y-auto p-1 pr-4">

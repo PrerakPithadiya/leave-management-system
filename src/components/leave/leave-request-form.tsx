@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -30,15 +31,12 @@ import { addRequest } from '@/app/actions';
 import { useState } from 'react';
 import { leaveTypes, type Faculty } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import type { DateRange } from 'react-day-picker';
-import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
   leaveType: z.enum(leaveTypes as [string, ...string[]], {
     required_error: 'You need to select a leave type.',
   }),
-  leaveSession: z.enum(['fullDay', 'firstHalf', 'secondHalf']),
   dateRange: z.object({
     from: z.date({ required_error: 'A start date is required.' }),
     to: z.date({ required_error: 'An end date is required.' }),
@@ -73,11 +71,8 @@ export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { facult
     resolver: zodResolver(formSchema),
     defaultValues: {
       reason: '',
-      leaveSession: 'fullDay',
     },
   });
-
-  const leaveSession = form.watch('leaveSession');
 
   async function onSubmit(values: LeaveRequestFormValues) {
     setIsSubmitting(true);
@@ -91,7 +86,7 @@ export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { facult
         startDate: values.dateRange.from.toISOString(),
         endDate: values.dateRange.to.toISOString(),
         reason: values.reason,
-        leaveSession: values.leaveSession as 'fullDay' | 'firstHalf' | 'secondHalf',
+        leaveSession: 'fullDay',
       });
       toast({
         title: 'Request Submitted',
@@ -114,8 +109,7 @@ export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { facult
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <LeaveBalanceIndicator faculty={faculty} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FormField
+        <FormField
             control={form.control}
             name="leaveType"
             render={({ field }) => (
@@ -134,46 +128,7 @@ export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { facult
                 <FormMessage />
                 </FormItem>
             )}
-            />
-            <FormField
-            control={form.control}
-            name="leaveSession"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Leave Session</FormLabel>
-                <FormControl>
-                    <RadioGroup
-                    onValueChange={(value) => {
-                        field.onChange(value);
-                        const currentRange = form.getValues('dateRange');
-                        if (value !== 'fullDay' && currentRange?.from) {
-                            if (currentRange.to?.getTime() !== currentRange.from.getTime()) {
-                                form.setValue('dateRange', { from: currentRange.from, to: currentRange.from });
-                            }
-                        }
-                    }}
-                    defaultValue={field.value}
-                    className="flex items-center space-x-4 pt-2"
-                    >
-                    <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="fullDay" id="fullDay" />
-                        <Label htmlFor="fullDay" className="font-normal cursor-pointer">Full Day(s)</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="firstHalf" id="firstHalf" />
-                        <Label htmlFor="firstHalf" className="font-normal cursor-pointer">First Half</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="secondHalf" id="secondHalf" />
-                        <Label htmlFor="secondHalf" className="font-normal cursor-pointer">Second Half</Label>
-                    </div>
-                    </RadioGroup>
-                </FormControl>
-                <FormMessage />
-                </FormItem>
-            )}
-            />
-        </div>
+        />
         
         <FormField
           control={form.control}
@@ -209,15 +164,9 @@ export function LeaveRequestForm({ faculty, onFinished, defaultMonth }: { facult
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
-                    mode={leaveSession === 'fullDay' ? 'range' : 'single'}
-                    selected={leaveSession === 'fullDay' ? field.value : field.value?.from}
-                    onSelect={(date: DateRange | Date | undefined) => {
-                        if (leaveSession === 'fullDay') {
-                            field.onChange(date as DateRange | undefined);
-                        } else {
-                            field.onChange({ from: date as Date, to: date as Date });
-                        }
-                    }}
+                    mode="range"
+                    selected={field.value}
+                    onSelect={field.onChange as (range: DateRange | undefined) => void}
                     numberOfMonths={2}
                     disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
                     defaultMonth={defaultMonth !== undefined ? new Date(new Date().getFullYear(), defaultMonth) : undefined}
