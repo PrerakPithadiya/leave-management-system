@@ -124,7 +124,7 @@ export function FacultyDashboardClient({
     } finally {
       setIsLoading(false);
     }
-  }, [authenticatedFaculty, year, month]);
+  }, [authenticatedFaculty?.id, year, month]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -149,20 +149,11 @@ export function FacultyDashboardClient({
 
   useEffect(() => {
     if (authenticatedFaculty?.id) {
-      const facultyId = authenticatedFaculty.id;
-      setIsLoading(true);
-      getFacultyLeaveRequests({ facultyId, year, month })
-      .then((filteredData) => {
-        setFilteredRequests(filteredData);
-      }).catch(error => {
-        console.error("Failed to refresh requests:", error);
-      }).finally(() => {
-        setIsLoading(false);
-      });
+      refreshData();
     } else {
       setFilteredRequests(null);
     }
-  }, [authenticatedFaculty, year, month]);
+  }, [authenticatedFaculty?.id, year, month, refreshData]);
 
 
   const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
