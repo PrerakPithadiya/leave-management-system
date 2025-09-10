@@ -1,7 +1,4 @@
 
-import { config } from 'dotenv';
-config();
-
 import { getDb } from './mongodb';
 import { Faculty, Hod, Principal, LeaveRequest } from './types';
 import facultyData from '@/data/faculty-data.json';
