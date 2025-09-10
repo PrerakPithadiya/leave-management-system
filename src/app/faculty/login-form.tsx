@@ -23,7 +23,7 @@ import { KeyRound, Loader2, Eye, EyeOff } from 'lucide-react';
 
 interface LoginFormProps {
   department: Department;
-  onLoginSuccess: (faculty: Faculty) => void;
+  onLoginSuccess: (faculty: Omit<Faculty, 'password'>) => void;
 }
 
 const formSchema = z.object({
