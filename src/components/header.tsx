@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -5,6 +6,7 @@ import { Menu, University } from "lucide-react";
 
 export function Header({ title }: { title: string }) {
   const navItems = [
+    { name: "Student", href: "/student" },
     { name: "Faculty", href: "/faculty" },
     { name: "HOD", href: "/hod" },
     { name: "Principal", href: "/principal" },

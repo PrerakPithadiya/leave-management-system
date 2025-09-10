@@ -1,6 +1,7 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, BookUser, GraduationCap, UserCog } from "lucide-react";
+import { ArrowRight, BookUser, GraduationCap, School, UserCog } from "lucide-react";
 import Link from "next/link";
 
 export default function RoleSelectionPage() {
@@ -12,7 +13,13 @@ export default function RoleSelectionPage() {
           Select Your Role to Continue
         </p>
       </header>
-      <main className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl w-full px-4">
+      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl w-full px-4">
+        <RoleCard
+          role="Student"
+          description="Access student services and resources."
+          href="/student"
+          icon={<School className="w-8 h-8 text-primary" />}
+        />
         <RoleCard
           role="Faculty"
           description="Submit and track your leave requests."
