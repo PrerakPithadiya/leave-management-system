@@ -25,7 +25,7 @@ import { getInitials } from '@/lib/utils';
 
 
 interface ProfilePhotoEditorProps {
-  role: 'faculty' | 'hod' | 'principal';
+  role: 'faculty' | 'hod' | 'principal' | 'student';
   username: string;
   department?: Department;
   currentPhotoUrl?: string;

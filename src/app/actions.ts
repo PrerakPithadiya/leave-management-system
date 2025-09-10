@@ -137,7 +137,7 @@ export async function changePasswordAction(
 }
 
 export async function updateUserProfilePhoto(
-    role: 'faculty' | 'hod' | 'principal',
+    role: 'faculty' | 'hod' | 'principal' | 'student',
     username: string,
     department: Department | undefined,
     photoUrl: string,
