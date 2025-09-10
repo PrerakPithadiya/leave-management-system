@@ -13,11 +13,11 @@ import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials } from '@/lib/auth';
 
-export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Faculty | null> {
+export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Omit<Faculty, 'password'> | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
     if (!faculty) return null;
     const { password, ...facultyData } = faculty;
-    return JSON.parse(JSON.stringify(facultyData));
+    return facultyData;
 }
 
 export async function authenticateHod(department: Department, credentials: { username: string; password: string }): Promise<Hod | null> {
@@ -333,7 +333,7 @@ export async function getFacultyLeaveBalances(department: Department) {
         name: f.name,
         leavesUsed: f.leavesUsed,
         totalLeaves: f.totalLeaves,
-        remainingLeaves: f.totalLeaves - f.leavesUsed,
+        remainingLeaves: f.totalLeaves - f.remainingLeaves,
     }));
     // Sort by remaining leaves, ascending
     return balances.sort((a, b) => a.remainingLeaves - b.remainingLeaves);
