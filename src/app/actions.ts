@@ -16,7 +16,17 @@ import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Omit<Faculty, 'password'> | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
     if (!faculty) return null;
-    const { password, ...facultyData } = faculty;
+    
+    // Manually construct a plain object to ensure it's serializable
+    const facultyData = {
+        id: faculty.id.toString(),
+        name: faculty.name,
+        username: faculty.username,
+        department: faculty.department,
+        totalLeaves: faculty.totalLeaves,
+        leavesUsed: faculty.leavesUsed,
+        photoUrl: faculty.photoUrl
+    };
     return facultyData;
 }
 
