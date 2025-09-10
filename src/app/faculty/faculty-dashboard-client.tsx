@@ -153,7 +153,7 @@ export function FacultyDashboardClient({
     } else {
       setFilteredRequests(null);
     }
-  }, [authenticatedFaculty?.id, year, month, refreshData]);
+  }, [authenticatedFaculty?.id, refreshData]);
 
 
   const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
