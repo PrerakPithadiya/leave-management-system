@@ -8,10 +8,11 @@ import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeave
 import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLeave } from '@/lib/faculty-store';
 import { getHodByDepartment, updateHod } from '@/lib/hod-store';
 import { getPrincipalByDepartment, updatePrincipal } from '@/lib/principal-store';
-import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal } from '@/lib/types';
+import { getStudentById } from '@/lib/student-store';
+import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Student } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
-import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials } from '@/lib/auth';
+import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials, checkStudentCredentials } from '@/lib/auth';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Omit<Faculty, 'password'> | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
@@ -44,6 +45,20 @@ export async function authenticatePrincipal(department: Department, credentials:
     return JSON.parse(JSON.stringify(principalData));
 }
 
+export async function authenticateStudent(credentials: { username: string; password: string }): Promise<Omit<Student, 'password'> | null> {
+    const student = await checkStudentCredentials(credentials.username, credentials.password);
+    if (!student) return null;
+    
+    const studentData = {
+        id: student.id.toString(),
+        name: student.name,
+        username: student.username,
+        department: student.department,
+        photoUrl: student.photoUrl
+    };
+    return studentData;
+}
+
 export async function getFacultyLeaveRequests(filters: { department?: Department, facultyId?: string, year?: string, month?: string }) {
   noStore();
   const requests = await getLeaveRequests(filters);
@@ -61,6 +76,14 @@ export async function getFacultyDataAction(facultyId: string): Promise<Omit<Facu
     const { password, ...facultyData } = faculty;
     return JSON.parse(JSON.stringify(facultyData));
 }
+
+export async function getStudentDataAction(studentId: string): Promise<Omit<Student, 'password'> | undefined> {
+    const student = await getStudentById(studentId);
+    if (!student) return undefined;
+    const { password, ...studentData } = student;
+    return JSON.parse(JSON.stringify(studentData));
+}
+
 
 export async function getHodDataAction(department: Department): Promise<Omit<Hod, 'password'> | undefined> {
     const hod = await getHodByDepartment(department);

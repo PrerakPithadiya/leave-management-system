@@ -76,3 +76,13 @@ export interface Principal {
   password: string;
   photoUrl?: string;
 }
+
+export interface Student {
+  _id?: ObjectId;
+  id: string; // Registration number
+  name: string;
+  username: string;
+  password: string;
+  department: Department;
+  photoUrl?: string;
+}

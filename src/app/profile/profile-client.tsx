@@ -2,17 +2,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { Faculty, Hod, Principal, Department } from '@/lib/types';
+import type { Faculty, Hod, Principal, Department, Student } from '@/lib/types';
 import { Loader2, UserCircle, Building, Briefcase } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChangePasswordForm } from './change-password-form';
 import { LeaveHistoryTable } from './leave-history-table';
-import { getFacultyDataAction, getHodDataAction, getPrincipalDataAction } from '../actions';
+import { getFacultyDataAction, getHodDataAction, getPrincipalDataAction, getStudentDataAction } from '../actions';
 import { ProfilePhotoEditor } from './profile-photo-editor';
 import { Separator } from '@/components/ui/separator';
 
-type UserData = Omit<Faculty, 'password'> | Omit<Hod, 'password'> | Omit<Principal, 'password'>;
-type UserRole = 'faculty' | 'hod' | 'principal';
+type UserData = Omit<Faculty, 'password'> | Omit<Hod, 'password'> | Omit<Principal, 'password'> | Omit<Student, 'password'>;
+type UserRole = 'faculty' | 'hod' | 'principal' | 'student';
 
 export function ProfileClient() {
   const [role, setRole] = useState<UserRole | null>(null);
@@ -40,6 +40,9 @@ export function ProfileClient() {
           if (department) {
             data = (await getPrincipalDataAction(department)) || null;
           }
+        } else if (userRole === 'student') {
+            const studentId = sessionStorage.getItem('authenticated_student_Id');
+            if (studentId) data = (await getStudentDataAction(studentId)) || null;
         }
       } catch (error) {
         console.error("Failed to fetch user data:", error);
@@ -80,7 +83,7 @@ export function ProfileClient() {
                         role={role}
                         username={userData.username}
                         department={departmentForAction}
-                        currentPhotoUrl={userData.photoUrl}
+                        currentPhotoUrl={(userData as any).photoUrl}
                         name={userData.name}
                     />
                     <Separator />
@@ -122,7 +125,7 @@ export function ProfileClient() {
             </Card>
         </div>
         <div className="md:col-span-2 space-y-8">
-            <ChangePasswordForm role={role} username={userData.username} department={departmentForAction} />
+            {role !== 'student' && <ChangePasswordForm role={role} username={userData.username} department={departmentForAction} />}
             {role === 'faculty' && <LeaveHistoryTable facultyId={(userData as Faculty).id} />}
         </div>
     </div>

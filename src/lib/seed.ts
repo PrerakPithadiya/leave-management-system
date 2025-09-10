@@ -1,10 +1,11 @@
 
 import { getDb } from './mongodb';
-import { Faculty, Hod, Principal, LeaveRequest } from './types';
+import { Faculty, Hod, Principal, LeaveRequest, Student } from './types';
 import facultyData from '@/data/faculty-data.json';
 import hodData from '@/data/hod-data.json';
 import principalData from '@/data/principal-data.json';
 import leaveRequestsData from '@/data/leave-requests.json';
+import studentData from '@/data/student-data.json';
 import { ObjectId } from 'mongodb';
 
 async function seedDatabase() {
@@ -20,6 +21,7 @@ async function seedDatabase() {
       db.collection('hods').deleteMany({}),
       db.collection('principals').deleteMany({}),
       db.collection('leaveRequests').deleteMany({}),
+      db.collection('students').deleteMany({}),
     ]);
     console.log('Collections cleared.');
 
@@ -40,6 +42,12 @@ async function seedDatabase() {
     const principalCollection = db.collection<Omit<Principal, 'id'>>('principals');
     const principalResult = await principalCollection.insertMany(principalData as Omit<Principal, 'id'>[]);
     console.log(`Seeded ${principalResult.insertedCount} principals.`);
+    
+    // Seed Students
+    console.log('Seeding student data...');
+    const studentCollection = db.collection<Omit<Student, 'id'>>('students');
+    const studentResult = await studentCollection.insertMany(studentData as Omit<Student, 'id'>[]);
+    console.log(`Seeded ${studentResult.insertedCount} students.`);
 
     // Seed Leave Requests
     console.log('Seeding leave request data...');

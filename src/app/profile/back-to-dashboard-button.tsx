@@ -24,6 +24,9 @@ export function BackToDashboardButton() {
     } else if (role === 'principal') {
       department = sessionStorage.getItem('authenticated_principal_department');
       url = department ? `/principal?department=${encodeURIComponent(department)}` : '/principal';
+    } else if (role === 'student') {
+        department = sessionStorage.getItem('authenticated_student_Department');
+        url = department ? `/student?department=${encodeURIComponent(department)}` : '/student';
     } else {
         // Fallback for no role or unknown role
         url = '/';
