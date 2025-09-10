@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
-import type { Department, Hod } from '@/lib/types';
+import type { Department } from '@/lib/types';
 
 export function BackToDashboardButton() {
   const [dashboardUrl, setDashboardUrl] = useState<string | null>(null);
@@ -19,19 +19,8 @@ export function BackToDashboardButton() {
       department = sessionStorage.getItem('authenticated_faculty_Department');
       url = department ? `/faculty?department=${encodeURIComponent(department)}` : '/faculty';
     } else if (role === 'hod') {
-      const hodString = sessionStorage.getItem('authenticated_hod');
-      if (hodString) {
-        try {
-          const hod: Hod = JSON.parse(hodString);
-          department = hod.department;
-          url = `/hod?department=${encodeURIComponent(department)}`;
-        } catch (e) {
-            console.error('Error parsing HOD data from sessionStorage', e);
-            url = '/hod';
-        }
-      } else {
-        url = '/hod';
-      }
+      department = sessionStorage.getItem('authenticated_hod_department');
+      url = department ? `/hod?department=${encodeURIComponent(department)}` : '/hod';
     } else if (role === 'principal') {
       department = sessionStorage.getItem('authenticated_principal_department');
       url = department ? `/principal?department=${encodeURIComponent(department)}` : '/principal';

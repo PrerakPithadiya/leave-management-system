@@ -31,10 +31,9 @@ export function ProfileClient() {
           const facultyId = sessionStorage.getItem('authenticated_faculty_Id');
           if (facultyId) data = (await getFacultyDataAction(facultyId)) || null;
         } else if (userRole === 'hod') {
-          const hodString = sessionStorage.getItem('authenticated_hod');
-          if (hodString) {
-            const hod: Hod = JSON.parse(hodString);
-            data = (await getHodDataAction(hod.department)) || null;
+          const department = sessionStorage.getItem('authenticated_hod_department') as Department;
+          if (department) {
+            data = (await getHodDataAction(department)) || null;
           }
         } else if (userRole === 'principal') {
           const department = sessionStorage.getItem('authenticated_principal_department') as Department;
