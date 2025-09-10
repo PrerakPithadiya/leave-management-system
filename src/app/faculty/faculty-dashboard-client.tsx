@@ -106,12 +106,8 @@ export function FacultyDashboardClient({
   const [filteredRequests, setFilteredRequests] = useState<LeaveRequest[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refreshData = useCallback(async () => {
-    if (!authenticatedFaculty?.id) return;
-
-    const facultyId = authenticatedFaculty.id;
+  const refreshData = useCallback(async (facultyId: string) => {
     setIsLoading(true);
-
     try {
       const [facultyData, filteredData] = await Promise.all([
         getFacultyDataAction(facultyId),
@@ -124,7 +120,7 @@ export function FacultyDashboardClient({
     } finally {
       setIsLoading(false);
     }
-  }, [authenticatedFaculty?.id, year, month]);
+  }, [year, month]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -133,34 +129,25 @@ export function FacultyDashboardClient({
       const storedDepartment = sessionStorage.getItem('authenticated_faculty_Department');
 
       if (storedFacultyId && storedDepartment === department) {
-        getFacultyDataAction(storedFacultyId).then(faculty => {
-          setAuthenticatedFaculty(faculty || null);
-          if (!faculty) setIsLoading(false);
-        });
+        refreshData(storedFacultyId);
       } else {
         setAuthenticatedFaculty(null);
+        setFilteredRequests(null);
         setIsLoading(false);
       }
     } else {
       setAuthenticatedFaculty(null);
+      setFilteredRequests(null);
       setIsLoading(false);
     }
-  }, [department]);
-
-  useEffect(() => {
-    if (authenticatedFaculty?.id) {
-      refreshData();
-    } else {
-      setFilteredRequests(null);
-    }
-  }, [authenticatedFaculty?.id, refreshData]);
-
+  }, [department, refreshData]);
 
   const handleLoginSuccess = (faculty: Omit<Faculty, 'password'>) => {
     sessionStorage.setItem('authenticated_faculty_Id', faculty.id);
     sessionStorage.setItem('authenticated_faculty_Department', faculty.department);
     sessionStorage.setItem('authenticated_user_role', 'faculty');
     setAuthenticatedFaculty(faculty);
+    refreshData(faculty.id);
   };
 
   const handleLogout = () => {
@@ -168,6 +155,7 @@ export function FacultyDashboardClient({
     sessionStorage.removeItem('authenticated_faculty_Department');
     sessionStorage.removeItem('authenticated_user_role');
     setAuthenticatedFaculty(null);
+    setFilteredRequests(null);
   };
 
   return (
@@ -208,7 +196,7 @@ export function FacultyDashboardClient({
           faculty={authenticatedFaculty} 
           filteredRequests={filteredRequests}
           onLogout={handleLogout} 
-          refreshData={refreshData} 
+          refreshData={() => refreshData(authenticatedFaculty.id)}
         />;
     })()}
     </DashboardPage>
