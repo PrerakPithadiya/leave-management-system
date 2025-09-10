@@ -1,4 +1,6 @@
 
+import type { ObjectId } from 'mongodb';
+
 export type LeaveStatus =
   | 'Pending HOD Approval'
   | 'Pending Principal Approval'
@@ -29,7 +31,8 @@ export const departmentTypes = [
 export type Department = typeof departmentTypes[number];
 
 export interface LeaveRequest {
-  id: string;
+  _id?: ObjectId; // MongoDB ID
+  id: string; // String version of _id
   facultyId: string;
   name: string;
   department: Department;
@@ -46,7 +49,8 @@ export interface LeaveRequest {
 }
 
 export interface Faculty {
-  id: string;
+  _id?: ObjectId;
+  id: string; // For username/login purposes
   name: string;
   username: string;
   password: string;
@@ -57,6 +61,7 @@ export interface Faculty {
 }
 
 export interface Hod {
+  _id?: ObjectId;
   name: string;
   department: Department;
   username: string;
@@ -65,6 +70,7 @@ export interface Hod {
 }
 
 export interface Principal {
+  _id?: ObjectId;
   name: string;
   department: Department;
   username: string;

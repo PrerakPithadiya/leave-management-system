@@ -1,5 +1,20 @@
 [
   {
+    "facultyId": "CSE001",
+    "leaveType": "Casual Leave",
+    "startDate": "2025-07-07T18:30:00.000Z",
+    "endDate": "2025-07-08T18:30:00.000Z",
+    "reason": "hujijijijjk",
+    "leaveSession": "fullDay",
+    "duration": 2,
+    "name": "Dr. Rajesh Kumar",
+    "department": "Computer Science and Engineering (CSE)",
+    "id": "35",
+    "createdAt": "2025-07-07T06:33:14.409Z",
+    "status": "Pending Principal Approval",
+    "hodRemarks": "Approved at the departmental level and forwarded for Principal's final approval. Please ensure your duties are adequately covered."
+  },
+  {
     "facultyId": "CSE004",
     "leaveType": "Maternity Leave",
     "startDate": "2025-08-05T18:30:00.000Z",

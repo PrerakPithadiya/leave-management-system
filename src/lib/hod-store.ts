@@ -1,46 +1,35 @@
 
 import type { Hod, Department } from '@/lib/types';
-import { promises as fs } from 'fs';
-import path from 'path';
 import { unstable_noStore as noStore } from 'next/cache';
+import { getDb } from './mongodb';
+import { Collection } from 'mongodb';
 
-const dataPath = path.join(process.cwd(), 'src', 'data', 'hod-data.json');
-
-async function readData(): Promise<Hod[]> {
-    try {
-        const fileContent = await fs.readFile(dataPath, 'utf-8');
-        return JSON.parse(fileContent);
-    } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-            return [];
-        }
-        throw error;
-    }
-}
-
-async function writeData(data: Hod[]): Promise<void> {
-    await fs.writeFile(dataPath, JSON.stringify(data, null, 2), 'utf-8');
+async function getHodCollection(): Promise<Collection<Hod>> {
+    const db = await getDb();
+    return db.collection<Hod>('hods');
 }
 
 export async function getHods(): Promise<Hod[]> {
     noStore();
-    return await readData();
+    const collection = await getHodCollection();
+    return await collection.find({}).toArray();
 }
 
 export async function getHodByDepartment(department: Department): Promise<Hod | undefined> {
     noStore();
-    const hods = await readData();
-    return hods.find(h => h.department === department);
+    const collection = await getHodCollection();
+    const hod = await collection.findOne({ department });
+    if (!hod) return undefined;
+    return hod;
 }
 
 export async function updateHod(username: string, data: Partial<Hod>): Promise<Hod | undefined> {
     noStore();
-    const hods = await readData();
-    const hodIndex = hods.findIndex(h => h.username === username);
-    if (hodIndex !== -1) {
-        hods[hodIndex] = { ...hods[hodIndex], ...data };
-        await writeData(hods);
-        return hods[hodIndex];
-    }
-    return undefined;
+    const collection = await getHodCollection();
+    const result = await collection.findOneAndUpdate(
+        { username: username },
+        { $set: data },
+        { returnDocument: 'after' }
+    );
+    return result || undefined;
 }

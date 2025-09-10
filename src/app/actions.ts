@@ -49,21 +49,21 @@ export async function getFacultyDataAction(facultyId: string): Promise<Omit<Facu
     const faculty = await getFacultyById(facultyId);
     if (!faculty) return undefined;
     const { password, ...facultyData } = faculty;
-    return facultyData;
+    return JSON.parse(JSON.stringify(facultyData));
 }
 
 export async function getHodDataAction(department: Department): Promise<Omit<Hod, 'password'> | undefined> {
     const hod = await getHodByDepartment(department);
     if (!hod) return undefined;
     const { password, ...hodData } = hod;
-    return hodData;
+    return JSON.parse(JSON.stringify(hodData));
 }
 
 export async function getPrincipalDataAction(department: Department): Promise<Omit<Principal, 'password'> | undefined> {
     const principal = await getPrincipalByDepartment(department);
     if (!principal) return undefined;
     const { password, ...principalData } = principal;
-    return principalData;
+    return JSON.parse(JSON.stringify(principalData));
 }
 
 export async function changePasswordAction(

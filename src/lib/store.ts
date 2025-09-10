@@ -1,118 +1,111 @@
 
 import type { LeaveRequest, LeaveStatus, Department } from '@/lib/types';
-import { promises as fs } from 'fs';
-import path from 'path';
 import { unstable_noStore as noStore } from 'next/cache';
 import { getMonth, getYear } from 'date-fns';
+import { getDb } from './mongodb';
+import { Collection, ObjectId } from 'mongodb';
 
-// Path to the data file
-const dataPath = path.join(process.cwd(), 'src', 'data', 'leave-requests.json');
-
-async function writeData(data: LeaveRequest[]): Promise<void> {
-  const dir = path.dirname(dataPath);
-  await fs.mkdir(dir, { recursive: true });
-  // Dates are automatically converted to ISO strings with JSON.stringify
-  await fs.writeFile(dataPath, JSON.stringify(data, null, 2), 'utf-8');
-}
-
-async function readData(): Promise<LeaveRequest[]> {
-  try {
-    const fileContent = await fs.readFile(dataPath, 'utf-8');
-    const requests = JSON.parse(fileContent);
-    // Convert date strings back to Date objects
-    return requests.map((req: any) => ({
-      ...req,
-      startDate: new Date(req.startDate),
-      endDate: new Date(req.endDate),
-      createdAt: new Date(req.createdAt),
-    }));
-  } catch (error) {
-    // If file doesn't exist, return empty array
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-        const initialData: LeaveRequest[] = [];
-        await writeData(initialData);
-        return initialData;
-    }
-    throw error;
-  }
+async function getLeaveRequestCollection(): Promise<Collection<LeaveRequest>> {
+  const db = await getDb();
+  return db.collection<LeaveRequest>('leaveRequests');
 }
 
 export async function getLeaveRequests(
   filters?: Partial<{ status: LeaveStatus; facultyId: string; department: Department; year: string; month: string }>
 ): Promise<LeaveRequest[]> {
   noStore();
-  const requests = await readData();
-  let filteredRequests = requests;
+  const collection = await getLeaveRequestCollection();
+  
+  const query: any = {};
+
   if (filters) {
     if (filters.status) {
-      filteredRequests = filteredRequests.filter(req => req.status === filters.status);
+      query.status = filters.status;
     }
     if (filters.facultyId) {
-      filteredRequests = filteredRequests.filter(req => req.facultyId === filters.facultyId);
+      query.facultyId = filters.facultyId;
     }
     if (filters.department) {
-      filteredRequests = filteredRequests.filter(req => req.department === filters.department);
+      query.department = filters.department;
     }
     if (filters.year && filters.year !== 'all') {
-      const year = parseInt(filters.year, 10);
-      filteredRequests = filteredRequests.filter(req => getYear(req.startDate) === year);
+        const year = parseInt(filters.year, 10);
+        const startDate = new Date(year, 0, 1);
+        const endDate = new Date(year + 1, 0, 1);
 
-      if (filters.month && filters.month !== 'all') {
-        const month = parseInt(filters.month, 10);
-        // getMonth is 0-indexed, so subtract 1
-        filteredRequests = filteredRequests.filter(req => getMonth(req.startDate) === month - 1);
-      }
+        if (filters.month && filters.month !== 'all') {
+            const month = parseInt(filters.month, 10) - 1; // month is 0-indexed
+            const monthStartDate = new Date(year, month, 1);
+            const monthEndDate = new Date(year, month + 1, 1);
+            query.startDate = { $gte: monthStartDate, $lt: monthEndDate };
+        } else {
+            query.startDate = { $gte: startDate, $lt: endDate };
+        }
     }
   }
-  return [...filteredRequests].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+  const requests = await collection.find(query).sort({ createdAt: -1 }).toArray();
+  
+  return requests.map(req => ({
+      ...req,
+      id: req._id.toString(),
+  }));
 }
 
 export async function getLeaveRequestById(id: string): Promise<LeaveRequest | undefined> {
   noStore();
-  const requests = await readData();
-  return requests.find(req => req.id === id);
+  const collection = await getLeaveRequestCollection();
+  try {
+    const request = await collection.findOne({ _id: new ObjectId(id) as any });
+    if (!request) return undefined;
+    return { ...request, id: request._id.toString() };
+  } catch (error) {
+    return undefined; // Invalid ObjectId format
+  }
 }
 
-export async function addLeaveRequest(request: Omit<LeaveRequest, 'id' | 'createdAt' | 'status'>): Promise<LeaveRequest> {
-  noStore();
-  const requests = await readData();
-  const newRequest: LeaveRequest = {
-    ...request,
-    id: (requests.length > 0 ? Math.max(...requests.map(r => parseInt(r.id))) + 1 : 1).toString(),
-    createdAt: new Date(),
-    status: 'Pending HOD Approval',
-    leaveSession: request.leaveSession || 'fullDay',
-  };
-  const updatedRequests = [newRequest, ...requests];
-  await writeData(updatedRequests);
-  return newRequest;
+export async function addLeaveRequest(request: Omit<LeaveRequest, 'id' | '_id' | 'createdAt' | 'status'>): Promise<LeaveRequest> {
+    noStore();
+    const collection = await getLeaveRequestCollection();
+    const newRequest: Omit<LeaveRequest, 'id' | '_id'> = {
+        ...request,
+        createdAt: new Date(),
+        status: 'Pending HOD Approval',
+        leaveSession: request.leaveSession || 'fullDay',
+    };
+    const result = await collection.insertOne(newRequest as any);
+    return { ...newRequest, id: result.insertedId.toString() };
 }
 
 export async function deleteLeaveRequest(id: string): Promise<void> {
   noStore();
-  const requests = await readData();
-  const updatedRequests = requests.filter((req) => req.id !== id);
-  await writeData(updatedRequests);
+  const collection = await getLeaveRequestCollection();
+  await collection.deleteOne({ _id: new ObjectId(id) as any });
 }
 
 export async function updateLeaveRequestStatus(
-  id: string,
+  id:string,
   status: LeaveStatus,
   remarks: { hodRemarks?: string; principalRemarks?: string }
 ): Promise<LeaveRequest | undefined> {
   noStore();
-  const requests = await readData();
-  const requestIndex = requests.findIndex(req => req.id === id);
-  if (requestIndex !== -1) {
-    if (remarks.hodRemarks) {
-      requests[requestIndex].hodRemarks = remarks.hodRemarks;
-    }
-    if (remarks.principalRemarks) {
-      requests[requestIndex].principalRemarks = remarks.principalRemarks;
-    }
-    requests[requestIndex].status = status;
-    await writeData(requests);
-    return requests[requestIndex];
+  const collection = await getLeaveRequestCollection();
+  const update: any = { $set: { status } };
+  if (remarks.hodRemarks) {
+      update.$set.hodRemarks = remarks.hodRemarks;
   }
-  return undefined;
+  if (remarks.principalRemarks) {
+      update.$set.principalRemarks = remarks.principalRemarks;
+  }
+  
+  const result = await collection.findOneAndUpdate(
+      { _id: new ObjectId(id) as any },
+      update,
+      { returnDocument: 'after' }
+  );
+
+  const updatedDoc = result;
+  if (!updatedDoc) return undefined;
+  
+  return { ...updatedDoc, id: updatedDoc._id.toString() };
 }
