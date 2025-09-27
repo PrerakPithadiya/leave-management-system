@@ -35,6 +35,7 @@ function AuthenticatedView({
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:bg-transparent">
               <Avatar className="h-10 w-10">
+                <AvatarImage src={student.photoUrl} alt={student.name} />
                 <AvatarFallback>{getInitials(student.name)}</AvatarFallback>
               </Avatar>
             </Button>
@@ -105,7 +106,6 @@ export function StudentDashboardClient({
     sessionStorage.setItem('authenticated_student_Department', student.department);
     sessionStorage.setItem('authenticated_user_role', 'student');
     setAuthenticatedStudent(student);
-    refreshData(student.id);
   };
 
   const handleLogout = () => {
@@ -125,7 +125,7 @@ export function StudentDashboardClient({
       }
     >
     {(() => {
-        if (isLoading && !authenticatedStudent) {
+        if (isLoading) {
             return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
         }
 
