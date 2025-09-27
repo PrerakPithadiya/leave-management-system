@@ -17,7 +17,7 @@ import {
 import Link from 'next/link';
 import { DashboardPage } from '@/components/dashboard-page';
 import { DepartmentSelector } from '../hod/department-selector';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
 
 function AuthenticatedView({
