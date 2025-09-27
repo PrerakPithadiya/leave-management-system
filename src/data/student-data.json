@@ -1,13 +1,13 @@
 
 [
-  { "id": "CSE101", "name": "Aarav Mehta", "username": "CSE101", "password": "CSESTD101", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE102", "name": "Priya Deshmukh", "username": "CSE102", "password": "CSESTD102", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE103", "name": "Rohan Patel", "username": "CSE103", "password": "CSESTD103", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE104", "name": "Sneha Kulkarni", "username": "CSE104", "password": "CSESTD104", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE105", "name": "Arjun Reddy", "username": "CSE105", "password": "CSESTD105", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE106", "name": "Kavya Nair", "username": "CSE106", "password": "CSESTD106", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE107", "name": "Siddharth Sharma", "username": "CSE107", "password": "CSESTD107", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE108", "name": "Ananya Ghosh", "username": "CSE108", "password": "CSESTD108", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE109", "name": "Yash Rajput", "username": "CSE109", "password": "CSESTD109", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" },
-  { "id": "CSE110", "name": "Ishita Verma", "username": "CSE110", "password": "CSESTD110", "department": "Computer Science and Engineering (CSE)", "photoUrl": "" }
+  { "id": "EEE101", "name": "Aditya Khanna", "username": "EEE101", "password": "EEESTD101", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE102", "name": "Neha Bansal", "username": "EEE102", "password": "EEESTD102", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE103", "name": "Kunal Sethi", "username": "EEE103", "password": "EEESTD103", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE104", "name": "Riya Choudhary", "username": "EEE104", "password": "EEESTD104", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE105", "name": "Varun Iyer", "username": "EEE105", "password": "EEESTD105", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE106", "name": "Tanvi Joshi", "username": "EEE106", "password": "EEESTD106", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE107", "name": "Harsh Malhotra", "username": "EEE107", "password": "EEESTD107", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE108", "name": "Sakshi Agarwal", "username": "EEE108", "password": "EEESTD108", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE109", "name": "Nikhil Rana", "username": "EEE109", "password": "EEESTD109", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" },
+  { "id": "EEE110", "name": "Pooja Saxena", "username": "EEE110", "password": "EEESTD110", "department": "Electrical and Electronics Engineering (EEE)", "photoUrl": "" }
 ]
