@@ -1,13 +1,13 @@
 
 [
-  { "id": "CIVIL101", "name": "Manish Jha", "username": "CIVIL101", "password": "CIVILSTD101", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL102", "name": "Simran Kaur", "username": "CIVIL102", "password": "CIVILSTD102", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL103", "name": "Shreya Kothari", "username": "CIVIL103", "password": "CIVILSTD103", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL104", "name": "Vikas Tripathi", "username": "CIVIL104", "password": "CIVILSTD104", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL105", "name": "Omkar Chavan", "username": "CIVIL105", "password": "CIVILSTD105", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL106", "name": "Meera D'Souza", "username": "CIVIL106", "password": "CIVILSTD106", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL107", "name": "Deepika Sahu", "username": "CIVIL107", "password": "CIVILSTD107", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL108", "name": "Chirag Solanki", "username": "CIVIL108", "password": "CIVILSTD108", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL109", "name": "Abhishek Pandey", "username": "CIVIL109", "password": "CIVILSTD109", "department": "Civil Engineering (CIVIL)", "photoUrl": "" },
-  { "id": "CIVIL110", "name": "Aditi Menon", "username": "CIVIL110", "password": "CIVILSTD110", "department": "Civil Engineering (CIVIL)", "photoUrl": "" }
+  { "id": "ECE101", "name": "Akash Chauhan", "username": "ECE101", "password": "ECESTD101", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE102", "name": "Sonali Patil", "username": "ECE102", "password": "ECESTD102", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE103", "name": "Prateek Gupta", "username": "ECE103", "password": "ECESTD103", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE104", "name": "Komal Singh", "username": "ECE104", "password": "ECESTD104", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE105", "name": "Rajesh Yadav", "username": "ECE105", "password": "ECESTD105", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE106", "name": "Radhika Shetty", "username": "ECE106", "password": "ECESTD106", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE107", "name": "Mohit Sinha", "username": "ECE107", "password": "ECESTD107", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE108", "name": "Nandini Pillai", "username": "ECE108", "password": "ECESTD108", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE109", "name": "Parth Gokhale", "username": "ECE109", "password": "ECESTD109", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
+  { "id": "ECE110", "name": "Shruti Mishra", "username": "ECE110", "password": "ECESTD110", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" }
 ]
