@@ -14,16 +14,19 @@ async function seedDatabase() {
     const db = await getDb();
     console.log('Database connection successful.');
 
-    // Clear existing collections to avoid duplicates
-    console.log('Clearing existing collections...');
-    await Promise.all([
-      db.collection('faculty').deleteMany({}),
-      db.collection('hods').deleteMany({}),
-      db.collection('principals').deleteMany({}),
-      db.collection('leaveRequests').deleteMany({}),
-      db.collection('students').deleteMany({}),
-    ]);
-    console.log('Collections cleared.');
+    // Use a sequence to ensure collections are handled correctly.
+    console.log('Clearing existing faculty collection...');
+    await db.collection('faculty').deleteMany({});
+    console.log('Clearing existing hods collection...');
+    await db.collection('hods').deleteMany({});
+    console.log('Clearing existing principals collection...');
+    await db.collection('principals').deleteMany({});
+    console.log('Clearing existing leaveRequests collection...');
+    await db.collection('leaveRequests').deleteMany({});
+    console.log('Clearing existing students collection...');
+    // This will create the collection if it doesn't exist
+    await db.collection('students').deleteMany({});
+    console.log('All specified collections cleared.');
 
     // Seed Faculty
     console.log('Seeding faculty data...');
@@ -52,14 +55,11 @@ async function seedDatabase() {
     // Seed Leave Requests
     console.log('Seeding leave request data...');
     const leaveRequestCollection = db.collection<Omit<LeaveRequest, 'id'>>('leaveRequests');
-    // Need to handle date strings and potential ObjectId strings
     const formattedLeaveRequests = leaveRequestsData.map(req => ({
       ...req,
-      // Ensure dates are actual Date objects
       startDate: new Date(req.startDate),
       endDate: new Date(req.endDate),
       createdAt: new Date(req.createdAt),
-      // If an `id` field exists and is a valid ObjectId string, convert it to _id
       ...(ObjectId.isValid(req.id) ? { _id: new ObjectId(req.id) } : {}),
     }));
 
@@ -70,14 +70,10 @@ async function seedDatabase() {
         console.log('No leave requests to seed.');
     }
 
-
     console.log('\nDatabase seeding completed successfully!');
   } catch (error) {
     console.error('An error occurred during database seeding:', error);
   } finally {
-    // The MongoDB connection is managed globally, so we don't close it here
-    // to allow the application to reuse the connection.
-    // If this were a standalone script, you would close it.
     process.exit(0);
   }
 }
