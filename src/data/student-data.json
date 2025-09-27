@@ -1,13 +1,13 @@
 
 [
-  { "id": "ECE101", "name": "Akash Chauhan", "username": "ECE101", "password": "ECESTD101", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE102", "name": "Sonali Patil", "username": "ECE102", "password": "ECESTD102", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE103", "name": "Prateek Gupta", "username": "ECE103", "password": "ECESTD103", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE104", "name": "Komal Singh", "username": "ECE104", "password": "ECESTD104", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE105", "name": "Rajesh Yadav", "username": "ECE105", "password": "ECESTD105", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE106", "name": "Radhika Shetty", "username": "ECE106", "password": "ECESTD106", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE107", "name": "Mohit Sinha", "username": "ECE107", "password": "ECESTD107", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE108", "name": "Nandini Pillai", "username": "ECE108", "password": "ECESTD108", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE109", "name": "Parth Gokhale", "username": "ECE109", "password": "ECESTD109", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" },
-  { "id": "ECE110", "name": "Shruti Mishra", "username": "ECE110", "password": "ECESTD110", "department": "Electronics and Communication Engineering (ECE)", "photoUrl": "" }
+  { "id": "MECH101", "name": "Vivek Srivastava", "username": "MECH101", "password": "MECHSTD101", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH102", "name": "Payal Venkatesh", "username": "MECH102", "password": "MECHSTD102", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH103", "name": "Harshit Tiwari", "username": "MECH103", "password": "MECHSTD103", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH104", "name": "Swati Jain", "username": "MECH104", "password": "MECHSTD104", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH105", "name": "Karthik Subramanian", "username": "MECH105", "password": "MECHSTD105", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH106", "name": "Bhavna Rathod", "username": "MECH106", "password": "MECHSTD106", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH107", "name": "Anurag Bhatia", "username": "MECH107", "password": "MECHSTD107", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH108", "name": "Charu Dubey", "username": "MECH108", "password": "MECHSTD108", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH109", "name": "Sandeep Goyal", "username": "MECH109", "password": "MECHSTD109", "department": "Mechanical Engineering (MECH)", "photoUrl": "" },
+  { "id": "MECH110", "name": "Kriti Mallick", "username": "MECH110", "password": "MECHSTD110", "department": "Mechanical Engineering (MECH)", "photoUrl": "" }
 ]
