@@ -3,13 +3,14 @@
 
 import { useEffect, useState } from 'react';
 import type { Faculty, Hod, Principal, Department, Student } from '@/lib/types';
-import { Loader2, UserCircle, Building, Briefcase } from 'lucide-react';
+import { Loader2, UserCircle, Building, Briefcase, BookOpen } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChangePasswordForm } from './change-password-form';
 import { LeaveHistoryTable } from './leave-history-table';
 import { getFacultyDataAction, getHodDataAction, getPrincipalDataAction, getStudentDataAction } from '../actions';
 import { ProfilePhotoEditor } from './profile-photo-editor';
 import { Separator } from '@/components/ui/separator';
+import { GradesView } from './grades-view';
 
 type UserData = Omit<Faculty, 'password'> | Omit<Hod, 'password'> | Omit<Principal, 'password'> | Omit<Student, 'password'>;
 type UserRole = 'faculty' | 'hod' | 'principal' | 'student';
@@ -69,6 +70,7 @@ export function ProfileClient() {
 
   const departmentForAction = (userData as any).department as Department | undefined;
   const facultyUser = role === 'faculty' ? (userData as Omit<Faculty, 'password'>) : null;
+  const studentUser = role === 'student' ? (userData as Omit<Student, 'password'>) : null;
   
   return (
     <div className="grid md:grid-cols-3 gap-8 items-start">
@@ -111,12 +113,12 @@ export function ProfileClient() {
                             </div>
                         </div>
                         )}
-                        {facultyUser && (
+                        {(facultyUser || studentUser) && (
                         <div className="flex items-center gap-3">
-                            <Briefcase className="w-5 h-5 text-muted-foreground"/>
+                            <BookOpen className="w-5 h-5 text-muted-foreground"/>
                             <div>
-                                <p className="text-muted-foreground text-xs">Faculty ID</p>
-                                <p className="font-medium">{facultyUser.id}</p>
+                                <p className="text-muted-foreground text-xs">{role === 'faculty' ? 'Faculty ID' : 'Student ID'}</p>
+                                <p className="font-medium">{studentUser?.id || facultyUser?.id}</p>
                             </div>
                         </div>
                         )}
@@ -127,6 +129,7 @@ export function ProfileClient() {
         <div className="md:col-span-2 space-y-8">
             {role !== 'student' && <ChangePasswordForm role={role} username={userData.username} department={departmentForAction} />}
             {role === 'faculty' && <LeaveHistoryTable facultyId={(userData as Faculty).id} />}
+            {role === 'student' && <GradesView />}
         </div>
     </div>
   );
