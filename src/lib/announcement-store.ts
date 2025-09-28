@@ -2,11 +2,19 @@
 import type { Announcement, Department } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { getDb } from './mongodb';
-import { Collection } from 'mongodb';
+import { Collection, WithId } from 'mongodb';
 
 async function getAnnouncementCollection(): Promise<Collection<Announcement>> {
     const db = await getDb();
     return db.collection<Announcement>('announcements');
+}
+
+function toPlainObject(doc: WithId<Announcement>): Announcement {
+    const { _id, ...rest } = doc;
+    return {
+        id: _id.toString(),
+        ...rest
+    };
 }
 
 export async function getAnnouncementsByDepartment(department: Department): Promise<Announcement[]> {
@@ -19,5 +27,5 @@ export async function getAnnouncementsByDepartment(department: Department): Prom
         ]
     }).sort({ date: -1 }).toArray();
 
-    return announcements.map(a => ({ ...a, id: a._id.toString() }));
+    return announcements.map(toPlainObject);
 }
