@@ -17,8 +17,9 @@ import {
 import Link from 'next/link';
 import { DashboardPage } from '@/components/dashboard-page';
 import { DepartmentSelector } from '../hod/department-selector';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
+import { GradesView } from '../profile/grades-view';
 
 function AuthenticatedView({
   student,
@@ -52,11 +53,8 @@ function AuthenticatedView({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="mt-6 text-center py-16 border-2 border-dashed rounded-lg bg-card">
-          <h3 className="text-2xl font-bold text-primary">Stay Tuned!</h3>
-          <p className="text-muted-foreground mt-2 max-w-md mx-auto">
-              Exciting features for course registration, grade viewing, and campus event updates are coming soon to your dashboard!
-          </p>
+      <div className="mt-8">
+        <GradesView />
       </div>
     </>
   );
