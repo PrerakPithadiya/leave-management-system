@@ -66,32 +66,16 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
     );
   }
 
-  if (!currentSemesterData) {
-     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Attendance</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">Attendance data not available for the selected semester.</p>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  const percentage = currentSemesterData.held > 0 ? (currentSemesterData.attended / currentSemesterData.held) * 100 : 0;
-  const colorClass = percentage >= 75 ? 'text-green-600' : percentage >= 50 ? 'text-yellow-600' : 'text-red-600';
-
   return (
     <Card>
       <CardHeader>
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-start">
             <div>
                 <CardTitle className="flex items-center gap-2">
                     <Percent className="w-6 h-6 text-primary" />
                     Attendance
                 </CardTitle>
-                <CardDescription>Your attendance record across all semesters.</CardDescription>
+                <CardDescription className="pt-1.5">Your attendance record across all semesters.</CardDescription>
             </div>
             <Select onValueChange={(value) => setSelectedSemester(Number(value))} defaultValue={String(selectedSemester)}>
                 <SelectTrigger className="w-[180px]">
@@ -108,19 +92,25 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex justify-between items-baseline">
-            <p className="text-sm text-muted-foreground">Overall Percentage</p>
-            <p className={cn("text-3xl font-bold", colorClass)}>{percentage.toFixed(1)}%</p>
-        </div>
-        <Progress value={percentage} />
-        <div className="flex justify-between text-sm text-muted-foreground">
-            <span>Attended: {currentSemesterData.attended}</span>
-            <span>Total Classes: {currentSemesterData.held}</span>
-        </div>
-        {percentage < 75 && (
-            <p className="text-xs text-red-600 text-center">
-                Your attendance is below the required 75%. Please attend classes regularly.
-            </p>
+        {!currentSemesterData ? (
+             <p className="text-muted-foreground">Attendance data not available for the selected semester.</p>
+        ) : (
+            <>
+                <div className="flex justify-between items-baseline">
+                    <p className="text-sm text-muted-foreground">Overall Percentage</p>
+                    <p className={cn("text-3xl font-bold", (currentSemesterData.held > 0 ? (currentSemesterData.attended / currentSemesterData.held) * 100 : 0) >= 75 ? 'text-green-600' : (currentSemesterData.held > 0 ? (currentSemesterData.attended / currentSemesterData.held) * 100 : 0) >= 50 ? 'text-yellow-600' : 'text-red-600')}>{((currentSemesterData.attended / currentSemesterData.held) * 100).toFixed(1)}%</p>
+                </div>
+                <Progress value={(currentSemesterData.attended / currentSemesterData.held) * 100} />
+                <div className="flex justify-between text-sm text-muted-foreground">
+                    <span>Attended: {currentSemesterData.attended}</span>
+                    <span>Total Classes: {currentSemesterData.held}</span>
+                </div>
+                {(currentSemesterData.held > 0 ? (currentSemesterData.attended / currentSemesterData.held) * 100 : 0) < 75 && (
+                    <p className="text-xs text-red-600 text-center">
+                        Your attendance is below the required 75%. Please attend classes regularly.
+                    </p>
+                )}
+            </>
         )}
       </CardContent>
     </Card>

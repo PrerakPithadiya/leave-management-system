@@ -21,13 +21,11 @@ export function GradesView() {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center gap-3">
+        <CardTitle className="flex items-center gap-3">
             <BookCheck className="w-6 h-6 text-primary" />
-            <div>
-                <CardTitle>My Grades</CardTitle>
-                <CardDescription>A summary of your grades for the current semester.</CardDescription>
-            </div>
-        </div>
+            My Grades
+        </CardTitle>
+        <CardDescription>A summary of your grades for the current semester.</CardDescription>
       </CardHeader>
       <CardContent>
         <ScrollArea className="max-h-96">
