@@ -19,6 +19,7 @@ import { DepartmentSelector } from '../hod/department-selector';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
 import { StudentDashboardContent } from './student-dashboard-content';
+import { StudentLoginForm } from './student-login-form';
 
 function AuthenticatedView({
   student,
