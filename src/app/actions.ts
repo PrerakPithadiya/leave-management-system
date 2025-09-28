@@ -4,6 +4,7 @@
 import { revalidatePath } from 'next/cache';
 import { summarizeLeaveRequest, type SummarizeLeaveRequestInput } from '@/ai/flows/leave-request-summarization';
 import { suggestRemark, type SuggestRemarkInput } from '@/ai/flows/suggest-remark-flow';
+import { suggestCourses as suggestCoursesFlow, type SuggestCoursesInput } from '@/ai/flows/suggest-courses-flow';
 import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeaveRequests, getLeaveRequestById } from '@/lib/store';
 import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLeave } from '@/lib/faculty-store';
 import { getHodByDepartment, updateHod } from '@/lib/hod-store';
@@ -13,6 +14,8 @@ import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Stude
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials, checkStudentCredentials } from '@/lib/auth';
+import { getAttendanceByStudentId } from '@/lib/attendance-store';
+import { getAnnouncementsByDepartment } from '@/lib/announcement-store';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Omit<Faculty, 'password'> | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
@@ -370,4 +373,19 @@ export async function getFacultyLeaveBalances(department: Department) {
     }));
     // Sort by remaining leaves, ascending
     return balances.sort((a, b) => a.remainingLeaves - b.remainingLeaves);
+}
+
+// Student-specific actions
+export async function getStudentAttendance(studentId: string) {
+    noStore();
+    return await getAttendanceByStudentId(studentId);
+}
+
+export async function getAnnouncements(department: Department) {
+    noStore();
+    return await getAnnouncementsByDepartment(department);
+}
+
+export async function suggestCourses(input: SuggestCoursesInput) {
+    return await suggestCoursesFlow(input);
 }

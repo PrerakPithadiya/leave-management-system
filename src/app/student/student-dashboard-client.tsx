@@ -5,7 +5,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { Loader2, LogOut } from 'lucide-react';
 import type { Department, Student } from '@/lib/types';
 import { getStudentDataAction } from '@/app/actions';
-import { StudentLoginForm } from './student-login-form';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -19,7 +18,7 @@ import { DashboardPage } from '@/components/dashboard-page';
 import { DepartmentSelector } from '../hod/department-selector';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
-import { GradesView } from '../profile/grades-view';
+import { StudentDashboardContent } from './student-dashboard-content';
 
 function AuthenticatedView({
   student,
@@ -54,7 +53,7 @@ function AuthenticatedView({
         </DropdownMenu>
       </div>
       <div className="mt-8">
-        <GradesView />
+        <StudentDashboardContent student={student} />
       </div>
     </>
   );

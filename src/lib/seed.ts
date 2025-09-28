@@ -1,11 +1,13 @@
 
 import { getDb } from './mongodb';
-import { Faculty, Hod, Principal, LeaveRequest, Student } from './types';
+import { Faculty, Hod, Principal, LeaveRequest, Student, Attendance, Announcement } from './types';
 import facultyData from '@/data/faculty-data.json';
 import hodData from '@/data/hod-data.json';
 import principalData from '@/data/principal-data.json';
 import leaveRequestsData from '@/data/leave-requests.json';
 import studentData from '@/data/student-data.json';
+import attendanceData from '@/data/attendance-data.json';
+import announcementData from '@/data/announcement-data.json';
 import { ObjectId } from 'mongodb';
 
 async function seedDatabase() {
@@ -24,8 +26,11 @@ async function seedDatabase() {
     console.log('Clearing existing leaveRequests collection...');
     await db.collection('leaveRequests').deleteMany({});
     console.log('Clearing existing students collection...');
-    // This will create the collection if it doesn't exist
     await db.collection('students').deleteMany({});
+    console.log('Clearing existing attendance collection...');
+    await db.collection('attendance').deleteMany({});
+    console.log('Clearing existing announcements collection...');
+    await db.collection('announcements').deleteMany({});
     console.log('All specified collections cleared.');
 
     // Seed Faculty
@@ -51,6 +56,18 @@ async function seedDatabase() {
     const studentCollection = db.collection<Omit<Student, 'id'>>('students');
     const studentResult = await studentCollection.insertMany(studentData as Omit<Student, 'id'>[]);
     console.log(`Seeded ${studentResult.insertedCount} students.`);
+
+    // Seed Attendance
+    console.log('Seeding attendance data...');
+    const attendanceCollection = db.collection<Omit<Attendance, 'id'>>('attendance');
+    const attendanceResult = await attendanceCollection.insertMany(attendanceData as any[]);
+    console.log(`Seeded ${attendanceResult.insertedCount} attendance records.`);
+
+    // Seed Announcements
+    console.log('Seeding announcement data...');
+    const announcementCollection = db.collection<Omit<Announcement, 'id'>>('announcements');
+    const announcementResult = await announcementCollection.insertMany(announcementData as any[]);
+    console.log(`Seeded ${announcementResult.insertedCount} announcements.`);
 
     // Seed Leave Requests
     console.log('Seeding leave request data...');

@@ -86,3 +86,19 @@ export interface Student {
   department: Department;
   photoUrl?: string;
 }
+
+export interface Attendance {
+    _id?: ObjectId;
+    studentId: string;
+    held: number;
+    attended: number;
+}
+
+export interface Announcement {
+    _id?: ObjectId;
+    id: string;
+    title: string;
+    content: string;
+    date: string;
+    department: Department | 'All';
+}

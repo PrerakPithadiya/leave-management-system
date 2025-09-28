@@ -1,0 +1,45 @@
+
+[
+  {
+    "id": "1",
+    "title": "Mid-Term Examinations Schedule",
+    "content": "The schedule for the upcoming mid-term examinations has been released. Please check the notice board.",
+    "date": "2025-09-01",
+    "department": "All"
+  },
+  {
+    "id": "2",
+    "title": "Annual Tech Fest 'Innovate 2025'",
+    "content": "Get ready for Innovate 2025! Event registrations are now open. Don't miss out on exciting workshops and competitions.",
+    "date": "2025-09-05",
+    "department": "All"
+  },
+  {
+    "id": "3",
+    "title": "CSE Dept: Guest Lecture on AI",
+    "content": "A guest lecture on 'The Future of Artificial Intelligence' by Dr. Vikram Singh will be held on Sept 15th.",
+    "date": "2025-09-08",
+    "department": "Computer Science and Engineering (CSE)"
+  },
+  {
+    "id": "4",
+    "title": "ECE Dept: Workshop on Embedded Systems",
+    "content": "A hands-on workshop on embedded systems is scheduled for Sept 20th. Limited seats available.",
+    "date": "2025-09-10",
+    "department": "Electronics and Communication Engineering (ECE)"
+  },
+  {
+    "id": "5",
+    "title": "MECH Dept: Industrial Visit",
+    "content": "An industrial visit to ABC Motors is planned for the final year students. Register by Sept 18th.",
+    "date": "2025-09-12",
+    "department": "Mechanical Engineering (MECH)"
+  },
+  {
+    "id": "6",
+    "title": "Library Books Due",
+    "content": "All library books must be returned by Sept 30th to avoid fines.",
+    "date": "2025-09-15",
+    "department": "All"
+  }
+]
