@@ -11,13 +11,13 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const SuggestCoursesInputSchema = z.object({
+const SuggestCoursesInputSchema = z.object({
   studentName: z.string().describe('The name of the student.'),
   department: z.string().describe('The academic department of the student.'),
 });
 export type SuggestCoursesInput = z.infer<typeof SuggestCoursesInputSchema>;
 
-export const SuggestCoursesOutputSchema = z.object({
+const SuggestCoursesOutputSchema = z.object({
   suggestions: z.array(
     z.object({
       courseName: z.string().describe('The name of the suggested elective course.'),
