@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 export function AttendanceTracker({ studentId }: { studentId: string }) {
   const [allSemestersAttendance, setAllSemestersAttendance] = useState<SemesterAttendance[] | null>(null);
-  const [selectedSemester, setSelectedSemester] = useState<number>(8);
+  const [selectedSemester, setSelectedSemester] = useState<number | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -20,8 +20,10 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
       setIsLoading(true);
       try {
         const data = await getStudentAttendance(studentId);
-        if (data && data.semesters) {
-          setAllSemestersAttendance(data.semesters);
+        if (data && data.semesters && data.semesters.length > 0) {
+          const sortedSemesters = [...data.semesters].sort((a, b) => b.semester - a.semester);
+          setAllSemestersAttendance(sortedSemesters);
+          setSelectedSemester(sortedSemesters[0].semester); // Default to the latest semester
         } else {
           setAllSemestersAttendance([]);
         }
@@ -51,8 +53,21 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
   
   const currentSemesterData = allSemestersAttendance?.find(s => s.semester === selectedSemester);
 
-  if (!allSemestersAttendance || !currentSemesterData) {
+  if (!allSemestersAttendance || allSemestersAttendance.length === 0) {
     return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Attendance</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-muted-foreground">Attendance data is not available.</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!currentSemesterData) {
+     return (
       <Card>
         <CardHeader>
           <CardTitle>Attendance</CardTitle>
@@ -111,4 +126,3 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
     </Card>
   );
 }
-
