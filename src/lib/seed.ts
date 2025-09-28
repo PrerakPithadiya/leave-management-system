@@ -54,7 +54,8 @@ async function seedDatabase() {
     // Seed Students
     console.log('Seeding student data...');
     const studentCollection = db.collection<Omit<Student, 'id'>>('students');
-    const studentResult = await studentCollection.insertMany(studentData as Omit<Student, 'id'>[]);
+    // Ensure the `id` from the JSON is preserved.
+    const studentResult = await studentCollection.insertMany(studentData as any[]);
     console.log(`Seeded ${studentResult.insertedCount} students.`);
 
     // Seed Attendance
