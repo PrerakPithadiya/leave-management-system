@@ -10,10 +10,12 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import { searchSerper } from '../tools/serper-search';
 
 const SuggestCoursesInputSchema = z.object({
   studentName: z.string().describe('The name of the student.'),
   department: z.string().describe('The academic department of the student.'),
+  interests: z.string().describe('A comma-separated list of the student\'s interests or topics they want to learn about.'),
 });
 export type SuggestCoursesInput = z.infer<typeof SuggestCoursesInputSchema>;
 
@@ -35,14 +37,18 @@ const prompt = ai.definePrompt({
   name: 'suggestCoursesPrompt',
   input: { schema: SuggestCoursesInputSchema },
   output: { schema: SuggestCoursesOutputSchema },
+  tools: [searchSerper],
   prompt: `You are an expert academic advisor at Noble University. Your task is to suggest 2-3 interesting and relevant elective courses for a student.
 
 Student Name: {{{studentName}}}
 Department: {{{department}}}
+Interests: {{{interests}}}
 
-Based on their department, suggest a diverse set of elective courses from OTHER departments that would complement their main field of study, broaden their horizons, or teach a valuable skill.
+First, use the search tool to find cutting-edge topics, valuable skills, or interdisciplinary connections related to the student's department and stated interests.
 
-For each suggestion, provide a brief, one-sentence reason why it's a great choice for a student in their specific department. For example, for a Computer Science student, you might suggest "Introduction to Graphic Design" with the reason "To develop a sense of aesthetics and UI/UX principles which is valuable for software development."
+Then, based on your search results and your own expertise, suggest a diverse set of elective courses from OTHER departments that would complement their main field of study, broaden their horizons, or teach a valuable skill.
+
+For each suggestion, provide a brief, one-sentence reason why it's a great choice for a student in their specific department, referencing what you learned from your search if applicable.
 
 Do not suggest courses from within the student's own department. The suggestions should be creative and cross-disciplinary.
 
