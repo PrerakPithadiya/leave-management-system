@@ -7,9 +7,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress';
 import { Loader2, Percent } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { SemesterAttendance } from '@/lib/types';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export function AttendanceTracker({ studentId }: { studentId: string }) {
-  const [attendance, setAttendance] = useState<{ held: number; attended: number } | null>(null);
+  const [allSemestersAttendance, setAllSemestersAttendance] = useState<SemesterAttendance[] | null>(null);
+  const [selectedSemester, setSelectedSemester] = useState<number>(8);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -17,10 +20,14 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
       setIsLoading(true);
       try {
         const data = await getStudentAttendance(studentId);
-        setAttendance(data);
+        if (data && data.semesters) {
+          setAllSemestersAttendance(data.semesters);
+        } else {
+          setAllSemestersAttendance([]);
+        }
       } catch (error) {
         console.error('Failed to fetch attendance:', error);
-        setAttendance(null);
+        setAllSemestersAttendance(null);
       } finally {
         setIsLoading(false);
       }
@@ -33,7 +40,7 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
       <Card>
         <CardHeader>
           <CardTitle>Attendance</CardTitle>
-          <CardDescription>Your attendance for this semester.</CardDescription>
+          <CardDescription>Loading attendance records...</CardDescription>
         </CardHeader>
         <CardContent className="flex justify-center items-center h-24">
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -41,31 +48,49 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
       </Card>
     );
   }
+  
+  const currentSemesterData = allSemestersAttendance?.find(s => s.semester === selectedSemester);
 
-  if (!attendance) {
+  if (!allSemestersAttendance || !currentSemesterData) {
     return (
       <Card>
         <CardHeader>
           <CardTitle>Attendance</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">Attendance data not available.</p>
+          <p className="text-muted-foreground">Attendance data not available for the selected semester.</p>
         </CardContent>
       </Card>
     );
   }
 
-  const percentage = attendance.held > 0 ? (attendance.attended / attendance.held) * 100 : 0;
+  const percentage = currentSemesterData.held > 0 ? (currentSemesterData.attended / currentSemesterData.held) * 100 : 0;
   const colorClass = percentage >= 75 ? 'text-green-600' : percentage >= 50 ? 'text-yellow-600' : 'text-red-600';
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-            <Percent className="w-6 h-6 text-primary" />
-            Attendance
-        </CardTitle>
-        <CardDescription>Your attendance for this semester.</CardDescription>
+        <div className="flex justify-between items-center">
+            <div>
+                <CardTitle className="flex items-center gap-2">
+                    <Percent className="w-6 h-6 text-primary" />
+                    Attendance
+                </CardTitle>
+                <CardDescription>Your attendance record across all semesters.</CardDescription>
+            </div>
+            <Select onValueChange={(value) => setSelectedSemester(Number(value))} defaultValue={String(selectedSemester)}>
+                <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Select Semester" />
+                </SelectTrigger>
+                <SelectContent>
+                    {allSemestersAttendance.map(s => (
+                        <SelectItem key={s.semester} value={String(s.semester)}>
+                            Semester {s.semester}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex justify-between items-baseline">
@@ -74,8 +99,8 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
         </div>
         <Progress value={percentage} />
         <div className="flex justify-between text-sm text-muted-foreground">
-            <span>Attended: {attendance.attended}</span>
-            <span>Total Classes: {attendance.held}</span>
+            <span>Attended: {currentSemesterData.attended}</span>
+            <span>Total Classes: {currentSemesterData.held}</span>
         </div>
         {percentage < 75 && (
             <p className="text-xs text-red-600 text-center">
@@ -86,3 +111,4 @@ export function AttendanceTracker({ studentId }: { studentId: string }) {
     </Card>
   );
 }
+

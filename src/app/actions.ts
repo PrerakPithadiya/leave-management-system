@@ -10,7 +10,7 @@ import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLea
 import { getHodByDepartment, updateHod } from '@/lib/hod-store';
 import { getPrincipalByDepartment, updatePrincipal } from '@/lib/principal-store';
 import { getStudentById } from '@/lib/student-store';
-import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Student } from '@/lib/types';
+import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Student, Attendance } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials, checkStudentCredentials } from '@/lib/auth';
@@ -376,7 +376,7 @@ export async function getFacultyLeaveBalances(department: Department) {
 }
 
 // Student-specific actions
-export async function getStudentAttendance(studentId: string) {
+export async function getStudentAttendance(studentId: string): Promise<Attendance | null> {
     noStore();
     return await getAttendanceByStudentId(studentId);
 }

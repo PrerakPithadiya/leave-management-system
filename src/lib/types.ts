@@ -87,11 +87,16 @@ export interface Student {
   photoUrl?: string;
 }
 
+export interface SemesterAttendance {
+    semester: number;
+    held: number;
+    attended: number;
+}
+
 export interface Attendance {
     _id?: ObjectId;
     studentId: string;
-    held: number;
-    attended: number;
+    semesters: SemesterAttendance[];
 }
 
 export interface Announcement {

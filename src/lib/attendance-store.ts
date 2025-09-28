@@ -9,13 +9,13 @@ async function getAttendanceCollection(): Promise<Collection<Attendance>> {
     return db.collection<Attendance>('attendance');
 }
 
-export async function getAttendanceByStudentId(studentId: string): Promise<{ held: number; attended: number } | null> {
+export async function getAttendanceByStudentId(studentId: string): Promise<Attendance | null> {
     noStore();
     const collection = await getAttendanceCollection();
     const attendance = await collection.findOne({ studentId });
     if (!attendance) {
-        // Return a default or indicate not found
-        return { held: 0, attended: 0 };
+        return null;
     }
-    return { held: attendance.held, attended: attendance.attended };
+    return attendance;
 }
+
