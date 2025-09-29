@@ -369,7 +369,7 @@ export async function getFacultyLeaveBalances(department: Department) {
         name: f.name,
         leavesUsed: f.leavesUsed,
         totalLeaves: f.totalLeaves,
-        remainingLeaves: f.totalLeaves - f.remainingLeaves,
+        remainingLeaves: f.totalLeaves - f.leavesUsed,
     }));
     // Sort by remaining leaves, ascending
     return balances.sort((a, b) => a.remainingLeaves - b.remainingLeaves);
