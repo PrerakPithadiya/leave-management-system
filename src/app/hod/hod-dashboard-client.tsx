@@ -125,7 +125,7 @@ function AuthenticatedHodView({
         </DropdownMenu>
       </div>
       <Tabs defaultValue={defaultTab} onValueChange={handleTabChange}>
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="flex-wrap h-auto">
           <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
           <TabsTrigger value="history">Department History</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
