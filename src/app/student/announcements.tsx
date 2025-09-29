@@ -48,7 +48,7 @@ export function Announcements({ department }: { department: Department }) {
         <CardDescription>Latest news and updates from your department.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ScrollArea className="h-72">
+        <ScrollArea className="h-96">
           {isLoading ? (
             <div className="flex justify-center items-center h-full">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
