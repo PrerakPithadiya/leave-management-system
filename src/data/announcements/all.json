@@ -1,0 +1,30 @@
+
+[
+  {
+    "id": "1",
+    "title": "Mid-Term Examinations Schedule",
+    "content": "The schedule for the upcoming mid-term examinations has been released. Please check the notice board.",
+    "date": "2025-09-01",
+    "department": "All",
+    "creatorName": "Dr. Neha Patel",
+    "creatorRole": "Principal"
+  },
+  {
+    "id": "2",
+    "title": "Annual Tech Fest 'Innovate 2025'",
+    "content": "Get ready for Innovate 2025! Event registrations are now open. Don't miss out on exciting workshops and competitions.",
+    "date": "2025-09-05",
+    "department": "All",
+    "creatorName": "Dr. Neha Patel",
+    "creatorRole": "Principal"
+  },
+  {
+    "id": "6",
+    "title": "Library Books Due Reminder",
+    "content": "All library books must be returned by Sept 30th to avoid fines.",
+    "date": "2025-09-15",
+    "department": "All",
+    "creatorName": "Dr. Neha Patel",
+    "creatorRole": "Principal"
+  }
+]

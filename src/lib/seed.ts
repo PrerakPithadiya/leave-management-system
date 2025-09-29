@@ -7,8 +7,9 @@ import principalData from '@/data/principal-data.json';
 import leaveRequestsData from '@/data/leave-requests.json';
 import studentData from '@/data/student-data.json';
 import attendanceData from '@/data/attendance-data.json';
-import announcementData from '@/data/announcement-data.json';
 import { ObjectId } from 'mongodb';
+import fs from 'fs/promises';
+import path from 'path';
 
 async function seedDatabase() {
   try {
@@ -64,11 +65,28 @@ async function seedDatabase() {
     const attendanceResult = await attendanceCollection.insertMany(attendanceData as any[]);
     console.log(`Seeded ${attendanceResult.insertedCount} attendance records.`);
 
-    // Seed Announcements
+    // Seed Announcements from multiple files
     console.log('Seeding announcement data...');
     const announcementCollection = db.collection<Omit<Announcement, 'id'>>('announcements');
-    const announcementResult = await announcementCollection.insertMany(announcementData as any[]);
-    console.log(`Seeded ${announcementResult.insertedCount} announcements.`);
+    const announcementsDir = path.join(process.cwd(), 'src', 'data', 'announcements');
+    const announcementFiles = await fs.readdir(announcementsDir);
+    let allAnnouncements: Omit<Announcement, 'id'>[] = [];
+
+    for (const file of announcementFiles) {
+      if (file.endsWith('.json')) {
+        const filePath = path.join(announcementsDir, file);
+        const fileContent = await fs.readFile(filePath, 'utf-8');
+        const announcements = JSON.parse(fileContent);
+        allAnnouncements = allAnnouncements.concat(announcements);
+      }
+    }
+
+    if (allAnnouncements.length > 0) {
+      const announcementResult = await announcementCollection.insertMany(allAnnouncements as any[]);
+      console.log(`Seeded ${announcementResult.insertedCount} announcements.`);
+    } else {
+      console.log('No announcements found to seed.');
+    }
 
     // Seed Leave Requests
     console.log('Seeding leave request data...');
