@@ -26,6 +26,7 @@ import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from '../hod/department-selector';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
+import { CreateAnnouncement } from '@/components/announcements/create-announcement';
 
 function AuthenticatedPrincipalView({
   principal,
@@ -98,7 +99,7 @@ function AuthenticatedPrincipalView({
   const pendingRequests = requests.filter(r => r.status === 'Pending Principal Approval');
   const otherRequests = requests.filter(r => r.status !== 'Pending Principal Approval');
 
-  const validTabs = ['pending', 'history', 'analytics', 'calendar'];
+  const validTabs = ['pending', 'history', 'analytics', 'calendar', 'announcements'];
   const defaultTab = tab && validTabs.includes(tab) ? tab : 'pending';
 
   return (
@@ -126,11 +127,12 @@ function AuthenticatedPrincipalView({
         </DropdownMenu>
       </div>
       <Tabs defaultValue={defaultTab} onValueChange={handleTabChange}>
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
           <TabsTrigger value="history">All Leave History</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
           <TabsTrigger value="calendar">Calendar View</TabsTrigger>
+          <TabsTrigger value="announcements">Announcements</TabsTrigger>
         </TabsList>
         <TabsContent value="pending" className="mt-6">
           <LeaveRequestTable requests={pendingRequests} role="principal" onAction={handleAction} />
@@ -143,6 +145,15 @@ function AuthenticatedPrincipalView({
         </TabsContent>
         <TabsContent value="calendar" className="mt-6">
           <LeaveCalendarView department={department} />
+        </TabsContent>
+        <TabsContent value="announcements" className="mt-6">
+            <div className="max-w-2xl mx-auto">
+                <CreateAnnouncement 
+                    department={department}
+                    creatorName={principal.name}
+                    creatorRole="Principal"
+                />
+            </div>
         </TabsContent>
       </Tabs>
     </>

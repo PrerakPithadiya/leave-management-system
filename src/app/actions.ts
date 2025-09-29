@@ -10,12 +10,12 @@ import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLea
 import { getHodByDepartment, updateHod } from '@/lib/hod-store';
 import { getPrincipalByDepartment, updatePrincipal } from '@/lib/principal-store';
 import { getStudentById } from '@/lib/student-store';
-import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Student, Attendance } from '@/lib/types';
+import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Student, Attendance, Announcement } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
 import { checkFacultyCredentials, checkHodCredentials, checkPrincipalCredentials, checkStudentCredentials } from '@/lib/auth';
 import { getAttendanceByStudentId } from '@/lib/attendance-store';
-import { getAnnouncementsByDepartment } from '@/lib/announcement-store';
+import { getAnnouncementsByDepartment, addAnnouncement } from '@/lib/announcement-store';
 
 export async function authenticateFaculty(credentials: { username: string; password: string }): Promise<Omit<Faculty, 'password'> | null> {
     const faculty = await checkFacultyCredentials(credentials.username, credentials.password);
@@ -388,4 +388,19 @@ export async function getAnnouncements(department: Department) {
 
 export async function suggestCourses(input: SuggestCoursesInput) {
     return await suggestCoursesFlow(input);
+}
+
+export async function createAnnouncementAction(data: {
+    title: string;
+    content: string;
+    department: Department;
+    creatorName: string;
+    creatorRole: 'Faculty' | 'HOD' | 'Principal';
+}) {
+    await addAnnouncement({
+        ...data,
+        date: new Date().toISOString(),
+    });
+    // Revalidate the path for the student dashboard of the specific department
+    revalidatePath(`/student?department=${encodeURIComponent(data.department)}`, 'page');
 }

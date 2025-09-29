@@ -5,41 +5,53 @@
     "title": "Mid-Term Examinations Schedule",
     "content": "The schedule for the upcoming mid-term examinations has been released. Please check the notice board.",
     "date": "2025-09-01",
-    "department": "All"
+    "department": "All",
+    "creatorName": "Dr. Neha Patel",
+    "creatorRole": "Principal"
   },
   {
     "id": "2",
     "title": "Annual Tech Fest 'Innovate 2025'",
     "content": "Get ready for Innovate 2025! Event registrations are now open. Don't miss out on exciting workshops and competitions.",
     "date": "2025-09-05",
-    "department": "All"
+    "department": "All",
+    "creatorName": "Dr. Neha Patel",
+    "creatorRole": "Principal"
   },
   {
     "id": "3",
-    "title": "CSE Dept: Guest Lecture on AI",
+    "title": "Guest Lecture on AI",
     "content": "A guest lecture on 'The Future of Artificial Intelligence' by Dr. Vikram Singh will be held on Sept 15th.",
     "date": "2025-09-08",
-    "department": "Computer Science and Engineering (CSE)"
+    "department": "Computer Science and Engineering (CSE)",
+    "creatorName": "Dr. Alok Sharma",
+    "creatorRole": "HOD"
   },
   {
     "id": "4",
-    "title": "ECE Dept: Workshop on Embedded Systems",
+    "title": "Workshop on Embedded Systems",
     "content": "A hands-on workshop on embedded systems is scheduled for Sept 20th. Limited seats available.",
     "date": "2025-09-10",
-    "department": "Electronics and Communication Engineering (ECE)"
+    "department": "Electronics and Communication Engineering (ECE)",
+    "creatorName": "Prof. Deepa Menon",
+    "creatorRole": "HOD"
   },
   {
     "id": "5",
-    "title": "MECH Dept: Industrial Visit",
+    "title": "Industrial Visit Planned",
     "content": "An industrial visit to ABC Motors is planned for the final year students. Register by Sept 18th.",
     "date": "2025-09-12",
-    "department": "Mechanical Engineering (MECH)"
+    "department": "Mechanical Engineering (MECH)",
+    "creatorName": "Dr. Vikram Roy",
+    "creatorRole": "HOD"
   },
   {
     "id": "6",
-    "title": "Library Books Due",
+    "title": "Library Books Due Reminder",
     "content": "All library books must be returned by Sept 30th to avoid fines.",
     "date": "2025-09-15",
-    "department": "All"
+    "department": "All",
+    "creatorName": "Library Admin",
+    "creatorRole": "Principal"
   }
 ]

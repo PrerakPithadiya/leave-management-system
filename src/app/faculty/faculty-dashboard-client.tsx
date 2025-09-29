@@ -23,6 +23,7 @@ import { DepartmentSelector } from '../hod/department-selector';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
 import { FacultyLeaveSummary } from '@/components/leave/faculty-leave-summary';
+import { CreateAnnouncement } from '@/components/announcements/create-announcement';
 
 function AuthenticatedView({
   faculty,
@@ -78,9 +79,18 @@ function AuthenticatedView({
           </DropdownMenu>
         </div>
       </div>
-      <div className="mt-6">
-        <FacultyLeaveSummary faculty={faculty} />
-        <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshData} />
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div className="lg:col-span-2 space-y-6">
+            <FacultyLeaveSummary faculty={faculty} />
+            <LeaveRequestTable requests={filteredRequests} role="faculty" onDelete={refreshData} />
+        </div>
+        <div className="space-y-6">
+            <CreateAnnouncement 
+                department={faculty.department}
+                creatorName={faculty.name}
+                creatorRole="Faculty"
+            />
+        </div>
       </div>
       <NewLeaveRequestDialog 
         isOpen={isNewLeaveDialogOpen} 

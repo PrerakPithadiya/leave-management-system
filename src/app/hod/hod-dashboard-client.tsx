@@ -26,6 +26,8 @@ import { LeaveFilter } from '@/components/leave/leave-filter';
 import { DepartmentSelector } from './department-selector';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { getInitials } from '@/lib/utils';
+import { CreateAnnouncement } from '@/components/announcements/create-announcement';
+
 
 function AuthenticatedHodView({
   hod,
@@ -95,8 +97,8 @@ function AuthenticatedHodView({
   const pendingRequests = requests.filter(r => r.status === 'Pending HOD Approval');
   const otherRequests = requests.filter(r => r.status !== 'Pending HOD Approval');
   
-  const validTabs = ['pending', 'history', 'analytics', 'calendar'];
-  const defaultTab = tab && validTabs.includes(tab) ? tab : 'pending';
+  const validTabs = ['pending', 'history', 'analytics', 'calendar', 'announcements'];
+  let defaultTab = tab && validTabs.includes(tab) ? tab : 'pending';
 
   return (
     <>
@@ -123,11 +125,12 @@ function AuthenticatedHodView({
         </DropdownMenu>
       </div>
       <Tabs defaultValue={defaultTab} onValueChange={handleTabChange}>
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="pending">Pending Your Approval</TabsTrigger>
           <TabsTrigger value="history">Department History</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
           <TabsTrigger value="calendar">Calendar View</TabsTrigger>
+          <TabsTrigger value="announcements">Announcements</TabsTrigger>
         </TabsList>
         <TabsContent value="pending" className="mt-6">
           <LeaveRequestTable requests={pendingRequests} role="hod" onAction={handleAction} />
@@ -140,6 +143,15 @@ function AuthenticatedHodView({
         </TabsContent>
         <TabsContent value="calendar" className="mt-6">
           <LeaveCalendarView department={hod.department} />
+        </TabsContent>
+        <TabsContent value="announcements" className="mt-6">
+            <div className="max-w-2xl mx-auto">
+                <CreateAnnouncement 
+                    department={hod.department}
+                    creatorName={hod.name}
+                    creatorRole="HOD"
+                />
+            </div>
         </TabsContent>
       </Tabs>
     </>

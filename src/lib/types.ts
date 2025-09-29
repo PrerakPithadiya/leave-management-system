@@ -106,4 +106,6 @@ export interface Announcement {
     content: string;
     date: string;
     department: Department | 'All';
+    creatorName: string;
+    creatorRole: 'Faculty' | 'HOD' | 'Principal';
 }
