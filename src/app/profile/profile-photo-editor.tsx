@@ -2,12 +2,10 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { useRouter } from 'next/navigation';
 import { Camera, Loader2, Trash2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { updateUserProfilePhoto } from '../actions';
 import type { Department } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import {
@@ -26,6 +24,7 @@ import { Slider } from '@/components/ui/slider';
 import { getInitials } from '@/lib/utils';
 import ReactCrop, { type Crop, centerCrop, makeAspectCrop } from 'react-image-crop';
 import 'react-image-crop/dist/ReactCrop.css';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 
 interface ProfilePhotoEditorProps {
@@ -63,19 +62,16 @@ function getCroppedImg(
         const cropWidth = crop.width * scaleX;
         const cropHeight = crop.height * scaleY;
 
-        // Set canvas to the actual crop size.
         canvas.width = cropWidth;
         canvas.height = cropHeight;
 
         ctx.save();
         
-        // Translate and rotate the context to draw the rotated image.
         ctx.translate(cropWidth / 2, cropHeight / 2);
         ctx.rotate((rotate * Math.PI) / 180);
         ctx.scale(scale, scale);
         ctx.translate(-cropWidth / 2, -cropHeight / 2);
         
-        // Draw the image with the crop parameters.
         ctx.drawImage(
             image,
             cropX,
@@ -90,14 +86,12 @@ function getCroppedImg(
 
         ctx.restore();
         
-        // Resolve the promise with the data URL
         resolve(canvas.toDataURL('image/png'));
     });
 }
 
 
 export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl, name, onPhotoUpdated, onPhotoRemoved }: ProfilePhotoEditorProps) {
-  const router = useRouter();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -157,6 +151,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       try {
         const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
         setCroppedImg(croppedDataUrl);
+        onPhotoUpdated(croppedDataUrl);
         setIsCropModalOpen(false);
         setSourceImg(null);
       } catch (error) {
@@ -169,26 +164,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       }
     }
   };
-
-  const handleSave = async () => {
-    if (!croppedImg) return;
-    setIsSaving(true);
-    try {
-      const result = await updateUserProfilePhoto(role, username, department, croppedImg);
-      if (result.success) {
-        toast({ title: 'Success', description: 'Profile photo updated successfully.' });
-        onPhotoUpdated(croppedImg);
-        setCroppedImg(null);
-      } else {
-        toast({ variant: 'destructive', title: 'Error', description: result.message });
-      }
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Error', description: 'An unexpected error occurred.' });
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
+  
   const handleRemove = async () => {
     setIsRemoving(true);
     const success = await onPhotoRemoved();
@@ -200,9 +176,11 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
   
   const handleCancel = () => {
       setCroppedImg(null);
+      // Revert to original photo if cancel is clicked
+      onPhotoUpdated(currentPhotoUrl || '');
   };
 
-  const photoToDisplay = croppedImg || (currentPhotoUrl ? currentPhotoUrl : undefined);
+  const photoToDisplay = croppedImg || currentPhotoUrl || undefined;
 
   return (
     <>
@@ -222,8 +200,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
           <button
             onClick={() => fileInputRef.current?.click()}
             className={cn(
-              "absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity",
-              croppedImg && "opacity-100"
+              "absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
             )}
             aria-label="Change profile photo"
           >
@@ -232,19 +209,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
         </div>
 
         <div className="flex flex-wrap justify-center gap-2">
-          {croppedImg && (
-              <>
-                  <Button onClick={handleSave} disabled={isSaving}>
-                      {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      Save Photo
-                  </Button>
-                  <Button variant="outline" onClick={handleCancel} disabled={isSaving}>
-                      Cancel
-                  </Button>
-              </>
-          )}
-
-          {currentPhotoUrl && !croppedImg && (
+          {currentPhotoUrl && (
             <AlertDialog>
               <AlertDialogTrigger asChild>
                   <Button variant="destructive" size="sm" disabled={isRemoving}>
@@ -274,57 +239,59 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
 
       <Dialog open={isCropModalOpen} onOpenChange={setIsCropModalOpen}>
         <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>Crop Your Photo</DialogTitle>
-          </DialogHeader>
-          <div className="mt-4">
-            {sourceImg && (
-              <div className="flex flex-col items-center">
-                <ReactCrop
-                  crop={crop}
-                  onChange={(_, percentCrop) => setCrop(percentCrop)}
-                  circularCrop
-                  aspect={1}
-                >
-                  <img
-                    ref={imgRef}
-                    src={sourceImg}
-                    alt="Source"
-                    style={{ transform: `scale(${scale}) rotate(${rotate}deg)` }}
-                    onLoad={onImageLoad}
-                  />
-                </ReactCrop>
-                <div className="w-full space-y-4 mt-4">
-                    <div className="flex items-center gap-2">
-                        <ZoomOut />
-                        <Slider
-                            value={[scale]}
-                            min={0.5}
-                            max={2}
-                            step={0.01}
-                            onValueChange={(val) => setScale(val[0])}
+            <DialogHeader>
+                <DialogTitle>Crop Your Photo</DialogTitle>
+            </DialogHeader>
+            <ScrollArea className="max-h-[70vh] p-4">
+                <div className="mt-4">
+                    {sourceImg && (
+                    <div className="flex flex-col items-center">
+                        <ReactCrop
+                        crop={crop}
+                        onChange={(_, percentCrop) => setCrop(percentCrop)}
+                        circularCrop
+                        aspect={1}
+                        >
+                        <img
+                            ref={imgRef}
+                            src={sourceImg}
+                            alt="Source"
+                            style={{ transform: `scale(${scale}) rotate(${rotate}deg)` }}
+                            onLoad={onImageLoad}
                         />
-                        <ZoomIn />
+                        </ReactCrop>
+                        <div className="w-full space-y-4 mt-4">
+                            <div className="flex items-center gap-2">
+                                <ZoomOut />
+                                <Slider
+                                    value={[scale]}
+                                    min={0.5}
+                                    max={2}
+                                    step={0.01}
+                                    onValueChange={(val) => setScale(val[0])}
+                                />
+                                <ZoomIn />
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <RotateCcw className="opacity-50"/>
+                                <Slider
+                                    value={[rotate]}
+                                    min={-180}
+                                    max={180}
+                                    step={1}
+                                    onValueChange={(val) => setRotate(val[0])}
+                                />
+                                <RotateCcw />
+                            </div>
+                        </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <RotateCcw className="opacity-50"/>
-                        <Slider
-                            value={[rotate]}
-                            min={-180}
-                            max={180}
-                            step={1}
-                            onValueChange={(val) => setRotate(val[0])}
-                        />
-                        <RotateCcw />
-                    </div>
+                    )}
                 </div>
-              </div>
-            )}
-          </div>
-          <DialogFooter className="mt-6">
-            <Button variant="outline" onClick={() => setIsCropModalOpen(false)}>Cancel</Button>
-            <Button onClick={handleCropConfirm}>Crop and Confirm</Button>
-          </DialogFooter>
+            </ScrollArea>
+            <DialogFooter className="mt-6">
+                <Button variant="outline" onClick={() => setIsCropModalOpen(false)}>Cancel</Button>
+                <Button onClick={handleCropConfirm}>Crop and Confirm</Button>
+            </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
