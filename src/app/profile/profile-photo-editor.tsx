@@ -34,6 +34,8 @@ interface ProfilePhotoEditorProps {
   department?: Department;
   currentPhotoUrl?: string;
   name: string;
+  onPhotoUpdated: (newUrl: string) => void;
+  onPhotoRemoved: () => Promise<boolean>;
 }
 
 // Utility to get cropped image data
@@ -86,7 +88,7 @@ function getCroppedImg(
 }
 
 
-export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl, name }: ProfilePhotoEditorProps) {
+export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl, name, onPhotoUpdated, onPhotoRemoved }: ProfilePhotoEditorProps) {
   const router = useRouter();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -158,8 +160,8 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       const result = await updateUserProfilePhoto(role, username, department, croppedImg);
       if (result.success) {
         toast({ title: 'Success', description: 'Profile photo updated successfully.' });
+        onPhotoUpdated(croppedImg);
         setCroppedImg(null);
-        router.refresh(); 
       } else {
         toast({ variant: 'destructive', title: 'Error', description: result.message });
       }
@@ -172,20 +174,11 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
 
   const handleRemove = async () => {
     setIsRemoving(true);
-    try {
-        const result = await updateUserProfilePhoto(role, username, department, '');
-        if (result.success) {
-            toast({ title: 'Success', description: 'Profile photo removed.' });
-            setCroppedImg(null);
-            router.refresh();
-        } else {
-            toast({ variant: 'destructive', title: 'Error', description: result.message });
-        }
-    } catch (error) {
-        toast({ variant: 'destructive', title: 'Error', description: 'An unexpected error occurred.' });
-    } finally {
-        setIsRemoving(false);
+    const success = await onPhotoRemoved();
+    if (success) {
+        setCroppedImg(null);
     }
+    setIsRemoving(false);
   }
   
   const handleCancel = () => {

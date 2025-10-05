@@ -7,10 +7,12 @@ import { Loader2, UserCircle, Building, Briefcase, BookOpen } from 'lucide-react
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChangePasswordForm } from './change-password-form';
 import { LeaveHistoryTable } from './leave-history-table';
-import { getFacultyDataAction, getHodDataAction, getPrincipalDataAction, getStudentDataAction } from '../actions';
+import { getFacultyDataAction, getHodDataAction, getPrincipalDataAction, getStudentDataAction, updateUserProfilePhoto } from '../actions';
 import { ProfilePhotoEditor } from './profile-photo-editor';
 import { Separator } from '@/components/ui/separator';
 import { GradesView } from './grades-view';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 type UserData = Omit<Faculty, 'password'> | Omit<Hod, 'password'> | Omit<Principal, 'password'> | Omit<Student, 'password'>;
 type UserRole = 'faculty' | 'hod' | 'principal' | 'student';
@@ -19,6 +21,9 @@ export function ProfileClient() {
   const [role, setRole] = useState<UserRole | null>(null);
   const [userData, setUserData] = useState<UserData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
+  const router = useRouter();
+
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -55,6 +60,35 @@ export function ProfileClient() {
 
     fetchUserData();
   }, []);
+  
+  const handlePhotoUpdate = (newPhotoUrl: string) => {
+    if (userData) {
+      setUserData({ ...userData, photoUrl: newPhotoUrl });
+      router.refresh();
+    }
+  };
+
+  const handlePhotoRemove = async () => {
+    if (!userData || !role) return false;
+    const departmentForAction = (userData as any).department as Department | undefined;
+
+    try {
+      const result = await updateUserProfilePhoto(role, userData.username, departmentForAction, '');
+      if (result.success) {
+        toast({ title: 'Success', description: 'Profile photo removed.' });
+        setUserData({ ...userData, photoUrl: '' });
+        router.refresh();
+        return true;
+      } else {
+        toast({ variant: 'destructive', title: 'Error', description: result.message });
+        return false;
+      }
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Error', description: 'An unexpected error occurred.' });
+      return false;
+    }
+  };
+
 
   if (isLoading) {
     return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary"/></div>;
@@ -87,6 +121,8 @@ export function ProfileClient() {
                         department={departmentForAction}
                         currentPhotoUrl={(userData as any).photoUrl}
                         name={userData.name}
+                        onPhotoUpdated={handlePhotoUpdate}
+                        onPhotoRemoved={handlePhotoRemove}
                     />
                     <Separator />
                      <div className="space-y-4 text-sm">
