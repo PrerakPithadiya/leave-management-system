@@ -76,7 +76,7 @@ export function ProfileClient() {
       const result = await updateUserProfilePhoto(role, userData.username, departmentForAction, '');
       if (result.success) {
         toast({ title: 'Success', description: 'Profile photo removed.' });
-        setUserData({ ...userData, photoUrl: '' });
+        setUserData({ ...userData, photoUrl: '' }); // Update local state immediately
         router.refresh();
         return true;
       } else {

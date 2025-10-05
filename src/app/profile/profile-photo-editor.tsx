@@ -40,49 +40,57 @@ interface ProfilePhotoEditorProps {
 
 // Utility to get cropped image data
 function getCroppedImg(
-  image: HTMLImageElement,
-  crop: Crop,
-  scale = 1,
-  rotate = 0
+    image: HTMLImageElement,
+    crop: Crop,
+    scale = 1,
+    rotate = 0
 ): Promise<string> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
 
         if (!ctx) {
-            throw new Error('No 2d context');
+            reject(new Error('No 2d context'));
+            return;
         }
 
         const scaleX = image.naturalWidth / image.width;
         const scaleY = image.naturalHeight / image.height;
         
-        canvas.width = crop.width * scaleX * scale;
-        canvas.height = crop.height * scaleY * scale;
+        const cropX = crop.x * scaleX;
+        const cropY = crop.y * scaleY;
+        
+        const cropWidth = crop.width * scaleX;
+        const cropHeight = crop.height * scaleY;
+
+        // Set canvas to the actual crop size.
+        canvas.width = cropWidth;
+        canvas.height = cropHeight;
 
         ctx.save();
         
-        const cropX = crop.x * scaleX;
-        const cropY = crop.y * scaleY;
-
-        ctx.translate(canvas.width / 2, canvas.height / 2);
+        // Translate and rotate the context to draw the rotated image.
+        ctx.translate(cropWidth / 2, cropHeight / 2);
         ctx.rotate((rotate * Math.PI) / 180);
         ctx.scale(scale, scale);
-        ctx.translate(-canvas.width / 2, -canvas.height / 2);
+        ctx.translate(-cropWidth / 2, -cropHeight / 2);
         
+        // Draw the image with the crop parameters.
         ctx.drawImage(
             image,
             cropX,
             cropY,
-            crop.width * scaleX,
-            crop.height * scaleY,
+            cropWidth,
+            cropHeight,
             0,
             0,
-            crop.width * scaleX,
-            crop.height * scaleY
+            cropWidth,
+            cropHeight
         );
 
         ctx.restore();
         
+        // Resolve the promise with the data URL
         resolve(canvas.toDataURL('image/png'));
     });
 }
@@ -146,10 +154,19 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
 
   const handleCropConfirm = async () => {
     if (imgRef.current && crop) {
-      const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
-      setCroppedImg(croppedDataUrl);
-      setIsCropModalOpen(false);
-      setSourceImg(null);
+      try {
+        const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
+        setCroppedImg(croppedDataUrl);
+        setIsCropModalOpen(false);
+        setSourceImg(null);
+      } catch (error) {
+        console.error("Cropping failed:", error);
+        toast({
+          variant: "destructive",
+          title: "Cropping Failed",
+          description: "Could not process the image. Please try another one."
+        });
+      }
     }
   };
 
@@ -185,7 +202,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       setCroppedImg(null);
   };
 
-  const photoToDisplay = croppedImg || currentPhotoUrl || undefined;
+  const photoToDisplay = croppedImg || (currentPhotoUrl ? currentPhotoUrl : undefined);
 
   return (
     <>
