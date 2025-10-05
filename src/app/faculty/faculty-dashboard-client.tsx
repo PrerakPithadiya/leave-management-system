@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -172,10 +171,12 @@ export function FacultyDashboardClient({
     <DashboardPage
       title="Faculty Dashboard"
       actions={
-        <div className="flex items-center gap-4">
-          <LeaveFilter selectedYear={year} selectedMonth={month} disabled={!authenticatedFaculty || !department} />
-          <DepartmentSelector selectedDepartment={department} />
-        </div>
+        department && authenticatedFaculty ? (
+            <div className="flex items-center gap-4">
+            <LeaveFilter selectedYear={year} selectedMonth={month} disabled={!authenticatedFaculty || !department} />
+            <DepartmentSelector selectedDepartment={department} />
+            </div>
+        ) : null
       }
     >
     {(() => {
@@ -185,11 +186,12 @@ export function FacultyDashboardClient({
 
         if (!department) {
             return (
-            <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
+            <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card flex flex-col items-center gap-4">
                 <h3 className="text-xl font-semibold">Select your Department</h3>
                 <p className="text-muted-foreground mt-2">
                 Please select your department to log in.
                 </p>
+                <DepartmentSelector selectedDepartment={department} />
             </div>
             );
         }
