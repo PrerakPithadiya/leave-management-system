@@ -56,10 +56,10 @@ export function Announcements({ department }: { department: Department }) {
           ) : announcements.length === 0 ? (
             <p className="text-muted-foreground text-center py-10">No announcements right now.</p>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-6 pr-6">
               {announcements.map((item) => (
                 <div key={item.id} className="relative">
-                  <p className="font-semibold pr-16">{item.title}</p>
+                  <p className="font-semibold">{item.title}</p>
                   <p className="text-sm text-muted-foreground mt-1">{item.content}</p>
                   <div className="flex items-center justify-between mt-3">
                      <div className="flex items-center gap-2">
