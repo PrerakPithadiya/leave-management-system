@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { Camera, Loader2, Trash2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import { Camera, Loader2, Trash2, RotateCcw, ZoomIn, ZoomOut, Pencil } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -44,50 +44,52 @@ function getCroppedImg(
     scale = 1,
     rotate = 0
 ): Promise<string> {
-    return new Promise((resolve, reject) => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
 
-        if (!ctx) {
-            reject(new Error('No 2d context'));
-            return;
-        }
+    if (!ctx) {
+        throw new Error('No 2d context');
+    }
 
-        const scaleX = image.naturalWidth / image.width;
-        const scaleY = image.naturalHeight / image.height;
-        
-        const cropX = crop.x * scaleX;
-        const cropY = crop.y * scaleY;
-        
-        const cropWidth = crop.width * scaleX;
-        const cropHeight = crop.height * scaleY;
+    const scaleX = image.naturalWidth / image.width;
+    const scaleY = image.naturalHeight / image.height;
+    
+    const pixelRatio = window.devicePixelRatio || 1;
 
-        canvas.width = cropWidth;
-        canvas.height = cropHeight;
+    const cropX = crop.x * scaleX;
+    const cropY = crop.y * scaleY;
+    
+    const cropWidth = crop.width * scaleX;
+    const cropHeight = crop.height * scaleY;
 
-        ctx.save();
-        
-        ctx.translate(cropWidth / 2, cropHeight / 2);
-        ctx.rotate((rotate * Math.PI) / 180);
-        ctx.scale(scale, scale);
-        ctx.translate(-cropWidth / 2, -cropHeight / 2);
-        
-        ctx.drawImage(
-            image,
-            cropX,
-            cropY,
-            cropWidth,
-            cropHeight,
-            0,
-            0,
-            cropWidth,
-            cropHeight
-        );
+    canvas.width = cropWidth * pixelRatio;
+    canvas.height = cropHeight * pixelRatio;
+    
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    ctx.imageSmoothingQuality = 'high';
+    
+    ctx.save();
+    
+    ctx.translate(cropWidth / 2, cropHeight / 2);
+    ctx.rotate((rotate * Math.PI) / 180);
+    ctx.scale(scale, scale);
+    ctx.translate(-cropWidth / 2, -cropHeight / 2);
+    
+    ctx.drawImage(
+        image,
+        cropX,
+        cropY,
+        cropWidth,
+        cropHeight,
+        0,
+        0,
+        cropWidth,
+        cropHeight
+    );
 
-        ctx.restore();
-        
-        resolve(canvas.toDataURL('image/png'));
-    });
+    ctx.restore();
+    
+    return Promise.resolve(canvas.toDataURL('image/png'));
 }
 
 
@@ -126,6 +128,10 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       };
       reader.readAsDataURL(file);
     }
+     // Reset file input to allow re-selection of the same file
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   function onImageLoad(e: React.SyntheticEvent<HTMLImageElement>) {
@@ -149,8 +155,8 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
   const handleCropConfirm = async () => {
     if (imgRef.current && crop) {
       try {
+        setIsSaving(true);
         const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
-        setCroppedImg(croppedDataUrl);
         onPhotoUpdated(croppedDataUrl);
         setIsCropModalOpen(false);
         setSourceImg(null);
@@ -161,11 +167,14 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
           title: "Cropping Failed",
           description: "Could not process the image. Please try another one."
         });
+      } finally {
+        setIsSaving(false);
       }
     }
   };
   
-  const handleRemove = async () => {
+  const handleRemove = async (e: React.MouseEvent) => {
+    e.stopPropagation();
     setIsRemoving(true);
     const success = await onPhotoRemoved();
     if (success) {
@@ -174,12 +183,6 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
     setIsRemoving(false);
   }
   
-  const handleCancel = () => {
-      setCroppedImg(null);
-      // Revert to original photo if cancel is clicked
-      onPhotoUpdated(currentPhotoUrl || '');
-  };
-
   const photoToDisplay = croppedImg || currentPhotoUrl || undefined;
 
   return (
@@ -200,7 +203,8 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
           <button
             onClick={() => fileInputRef.current?.click()}
             className={cn(
-              "absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+              "absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity",
+              !photoToDisplay && "opacity-100 bg-transparent" // Always show camera if no photo
             )}
             aria-label="Change profile photo"
           >
@@ -209,40 +213,51 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
         </div>
 
         <div className="flex flex-wrap justify-center gap-2">
-          {currentPhotoUrl && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                  <Button variant="destructive" size="sm" disabled={isRemoving}>
-                      <Trash2 className="mr-2 h-4 w-4"/>
-                      Remove Photo
-                  </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                  <AlertDialogHeader>
-                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                      This will remove your profile photo. You can upload a new one later.
-                  </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
-                      {isRemoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      Confirm
-                  </AlertDialogAction>
-                  </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          )}
+           {photoToDisplay ? (
+            <>
+                <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
+                    <Pencil className="mr-2 h-4 w-4"/>
+                    Change Photo
+                </Button>
+                <AlertDialog>
+                <AlertDialogTrigger asChild>
+                    <Button variant="destructive" size="sm" disabled={isRemoving} onClick={(e) => e.stopPropagation()}>
+                        <Trash2 className="mr-2 h-4 w-4"/>
+                        Remove Photo
+                    </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        This will remove your profile photo. This action cannot be undone.
+                    </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
+                        {isRemoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        Confirm
+                    </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+                </AlertDialog>
+            </>
+           ) : (
+             <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
+                <Camera className="mr-2 h-4 w-4"/>
+                Upload Photo
+            </Button>
+           )}
         </div>
       </div>
 
       <Dialog open={isCropModalOpen} onOpenChange={setIsCropModalOpen}>
         <DialogContent className="max-w-md">
             <DialogHeader>
-                <DialogTitle>Crop Your Photo</DialogTitle>
+                <DialogTitle>Crop & Adjust Photo</DialogTitle>
             </DialogHeader>
-            <ScrollArea className="max-h-[70vh] p-4">
+            <ScrollArea className="max-h-[70vh] p-4 border rounded-md">
                 <div className="mt-4">
                     {sourceImg && (
                     <div className="flex flex-col items-center">
@@ -258,39 +273,49 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
                             alt="Source"
                             style={{ transform: `scale(${scale}) rotate(${rotate}deg)` }}
                             onLoad={onImageLoad}
+                            className="max-w-full"
                         />
                         </ReactCrop>
-                        <div className="w-full space-y-4 mt-4">
-                            <div className="flex items-center gap-2">
-                                <ZoomOut />
-                                <Slider
-                                    value={[scale]}
-                                    min={0.5}
-                                    max={2}
-                                    step={0.01}
-                                    onValueChange={(val) => setScale(val[0])}
-                                />
-                                <ZoomIn />
+                        <div className="w-full space-y-4 mt-6">
+                            <div className="space-y-2">
+                                <label className="text-sm font-medium">Zoom</label>
+                                <div className="flex items-center gap-2">
+                                    <ZoomOut />
+                                    <Slider
+                                        value={[scale]}
+                                        min={0.5}
+                                        max={2}
+                                        step={0.01}
+                                        onValueChange={(val) => setScale(val[0])}
+                                    />
+                                    <ZoomIn />
+                                </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <RotateCcw className="opacity-50"/>
-                                <Slider
-                                    value={[rotate]}
-                                    min={-180}
-                                    max={180}
-                                    step={1}
-                                    onValueChange={(val) => setRotate(val[0])}
-                                />
-                                <RotateCcw />
-                            </div>
+                           <div className="space-y-2">
+                                <label className="text-sm font-medium">Rotate</label>
+                                <div className="flex items-center gap-2">
+                                    <RotateCcw className="opacity-50"/>
+                                    <Slider
+                                        value={[rotate]}
+                                        min={-180}
+                                        max={180}
+                                        step={1}
+                                        onValueChange={(val) => setRotate(val[0])}
+                                    />
+                                    <RotateCcw />
+                                </div>
+                           </div>
                         </div>
                     </div>
                     )}
                 </div>
             </ScrollArea>
             <DialogFooter className="mt-6">
-                <Button variant="outline" onClick={() => setIsCropModalOpen(false)}>Cancel</Button>
-                <Button onClick={handleCropConfirm}>Crop and Confirm</Button>
+                <Button variant="outline" onClick={() => setIsCropModalOpen(false)} disabled={isSaving}>Cancel</Button>
+                <Button onClick={handleCropConfirm} disabled={isSaving}>
+                    {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Crop and Save
+                </Button>
             </DialogFooter>
         </DialogContent>
       </Dialog>
