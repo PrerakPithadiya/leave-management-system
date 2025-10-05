@@ -192,7 +192,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       setCroppedImg(null);
   };
 
-  const photoToDisplay = croppedImg || currentPhotoUrl;
+  const photoToDisplay = croppedImg || currentPhotoUrl || undefined;
 
   return (
     <>
