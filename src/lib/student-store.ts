@@ -47,3 +47,15 @@ export async function getStudentById(id: string): Promise<Student | undefined> {
     return toPlainObject(student);
 }
 
+export async function updateStudent(username: string, data: Partial<Student>): Promise<Student | undefined> {
+    noStore();
+    const collection = await getStudentCollection();
+    const result = await collection.findOneAndUpdate(
+        { username: username },
+        { $set: data },
+        { returnDocument: 'after' }
+    );
+    const updatedDoc = result;
+    if (!updatedDoc) return undefined;
+    return toPlainObject(updatedDoc);
+}

@@ -9,7 +9,7 @@ import { addLeaveRequest, updateLeaveRequestStatus, deleteLeaveRequest, getLeave
 import { getFacultyByDepartment, getFacultyById, updateFaculty, updateFacultyLeave } from '@/lib/faculty-store';
 import { getHodByDepartment, updateHod } from '@/lib/hod-store';
 import { getPrincipalByDepartment, updatePrincipal } from '@/lib/principal-store';
-import { getStudentById } from '@/lib/student-store';
+import { getStudentById, updateStudent } from '@/lib/student-store';
 import type { LeaveType, LeaveStatus, Department, Faculty, Hod, Principal, Student, Attendance, Announcement } from '@/lib/types';
 import { unstable_noStore as noStore } from 'next/cache';
 import { differenceInCalendarDays, subMonths, format, getMonth, getYear } from 'date-fns';
@@ -152,6 +152,8 @@ export async function updateUserProfilePhoto(
             await updateHod(username, { photoUrl });
         } else if (role === 'principal' && department) {
             await updatePrincipal(username, { photoUrl });
+        } else if (role === 'student') {
+            await updateStudent(username, { photoUrl });
         } else {
             return { success: false, message: 'Invalid role or missing information.' };
         }
@@ -159,6 +161,7 @@ export async function updateUserProfilePhoto(
         revalidatePath('/faculty', 'layout');
         revalidatePath('/hod', 'layout');
         revalidatePath('/principal', 'layout');
+        revalidatePath('/student', 'layout');
         return { success: true, message: 'Profile photo updated successfully.' };
     } catch (error) {
         console.error('Error updating profile photo:', error);
