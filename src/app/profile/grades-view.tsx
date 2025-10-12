@@ -71,8 +71,6 @@ export function GradesView({ studentId, department }: { studentId: string, depar
     );
   }
   
-  const defaultAccordionValue = `semester-${grades.semesters.length}`;
-
   return (
     <Card>
       <CardHeader>
@@ -83,7 +81,7 @@ export function GradesView({ studentId, department }: { studentId: string, depar
         <CardDescription>A semester-wise summary of your grades.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Accordion type="single" collapsible defaultValue={defaultAccordionValue}>
+        <Accordion type="single" collapsible>
             {grades.semesters.map((semester) => (
                 <AccordionItem value={`semester-${semester.semester}`} key={semester.semester}>
                     <AccordionTrigger className="text-lg font-semibold">Semester {semester.semester}</AccordionTrigger>
