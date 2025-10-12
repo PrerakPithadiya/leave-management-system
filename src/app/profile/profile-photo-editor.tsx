@@ -56,39 +56,47 @@ function getCroppedImg(
     
     const pixelRatio = window.devicePixelRatio || 1;
 
+    canvas.width = Math.floor(crop.width * scaleX * pixelRatio);
+    canvas.height = Math.floor(crop.height * scaleY * pixelRatio);
+    
+    ctx.scale(pixelRatio, pixelRatio);
+    ctx.imageSmoothingQuality = 'high';
+    
     const cropX = crop.x * scaleX;
     const cropY = crop.y * scaleY;
     
-    const cropWidth = crop.width * scaleX;
-    const cropHeight = crop.height * scaleY;
-
-    canvas.width = cropWidth * pixelRatio;
-    canvas.height = cropHeight * pixelRatio;
-    
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    ctx.imageSmoothingQuality = 'high';
+    const centerX = image.naturalWidth / 2;
+    const centerY = image.naturalHeight / 2;
     
     ctx.save();
     
-    ctx.translate(cropWidth / 2, cropHeight / 2);
+    ctx.translate(-cropX, -cropY);
+    ctx.translate(centerX, centerY);
     ctx.rotate((rotate * Math.PI) / 180);
     ctx.scale(scale, scale);
-    ctx.translate(-cropWidth / 2, -cropHeight / 2);
+    ctx.translate(-centerX, -centerY);
     
     ctx.drawImage(
         image,
-        cropX,
-        cropY,
-        cropWidth,
-        cropHeight,
         0,
         0,
-        cropWidth,
-        cropHeight
+        image.naturalWidth,
+        image.naturalHeight,
+        0,
+        0,
+        image.naturalWidth,
+        image.naturalHeight
     );
 
     ctx.restore();
     
+    const data = ctx.getImageData(cropX, cropY, crop.width * scaleX, crop.height * scaleY);
+    
+    canvas.width = crop.width * scaleX;
+    canvas.height = crop.height * scaleY;
+    
+    ctx.putImageData(data, 0, 0);
+
     return Promise.resolve(canvas.toDataURL('image/png'));
 }
 
@@ -99,7 +107,6 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
   const imgRef = useRef<HTMLImageElement>(null);
   
   const [sourceImg, setSourceImg] = useState<string | null>(null);
-  const [croppedImg, setCroppedImg] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isRemoving, setIsRemoving] = useState(false);
   const [crop, setCrop] = useState<Crop>();
@@ -176,14 +183,11 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
   const handleRemove = async (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsRemoving(true);
-    const success = await onPhotoRemoved();
-    if (success) {
-        setCroppedImg(null);
-    }
+    await onPhotoRemoved();
     setIsRemoving(false);
   }
   
-  const photoToDisplay = croppedImg || currentPhotoUrl || undefined;
+  const photoToDisplay = currentPhotoUrl || undefined;
 
   return (
     <>
@@ -198,7 +202,9 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
         <div className="relative group">
           <Avatar className="h-32 w-32 border-4 border-background shadow-md">
             <AvatarImage src={photoToDisplay} alt={name} />
-            <AvatarFallback className="text-3xl font-semibold">{getInitials(name)}</AvatarFallback>
+            <AvatarFallback className="text-3xl font-semibold">
+                {photoToDisplay ? getInitials(name) : null}
+            </AvatarFallback>
           </Avatar>
           <button
             onClick={() => fileInputRef.current?.click()}
