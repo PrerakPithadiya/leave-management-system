@@ -27,5 +27,3 @@ export async function getGradesByStudentId(studentId: string): Promise<StudentGr
     // Return a plain object to avoid serialization issues
     return JSON.parse(JSON.stringify(toPlainObject(grades)));
 }
-
-    
