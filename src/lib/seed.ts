@@ -1,13 +1,13 @@
 
 import { getDb } from './mongodb';
 import { Faculty, Hod, Principal, LeaveRequest, Student, Attendance, Announcement, StudentGrades } from './types';
-import facultyData from '@/data/faculty-data.json';
-import hodData from '@/data/hod-data.json';
-import principalData from '@/data/principal-data.json';
-import leaveRequestsData from '@/data/leave-requests.json';
-import studentData from '@/data/student-data.json';
-import attendanceData from '@/data/attendance-data.json';
-import gradesData from '@/data/grades-data.json';
+import facultyData from '@/data/users/faculty.json';
+import hodData from '@/data/users/hods.json';
+import principalData from '@/data/users/principals.json';
+import leaveRequestsData from '@/data/operations/leave-requests.json';
+import studentData from '@/data/users/students.json';
+import attendanceData from '@/data/academics/attendance-data.json';
+import gradesData from '@/data/academics/grades-data.json';
 import { ObjectId } from 'mongodb';
 import fs from 'fs/promises';
 import path from 'path';
@@ -77,7 +77,7 @@ async function seedDatabase() {
     // Seed Announcements from multiple files
     console.log('Seeding announcement data...');
     const announcementCollection = db.collection<Omit<Announcement, 'id'>>('announcements');
-    const announcementsDir = path.join(process.cwd(), 'src', 'data', 'announcements');
+    const announcementsDir = path.join(process.cwd(), 'src', 'data', 'academics', 'announcements');
     const announcementFiles = await fs.readdir(announcementsDir);
     let allAnnouncements: Omit<Announcement, 'id'>[] = [];
 
@@ -125,4 +125,3 @@ async function seedDatabase() {
 
 seedDatabase();
 
-    

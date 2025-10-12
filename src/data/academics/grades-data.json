@@ -1,0 +1,311 @@
+
+[
+  {
+    "studentId": "CSE101",
+    "semesters": [
+      {
+        "semester": 1,
+        "subjects": [
+          { "name": "CE1101 - Engineering Mathematics – I", "grade": "B+" },
+          { "name": "CE1102 - Engineering Physics", "grade": "B" },
+          { "name": "CE1103 - Engineering Chemistry", "grade": "C+" },
+          { "name": "CE1104 - Basic Electrical Engineering", "grade": "A-" },
+          { "name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "A" },
+          { "name": "CE1106 - Computer Programming (C Language)", "grade": "B+" },
+          { "name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 2,
+        "subjects": [
+          { "name": "CE1201 - Engineering Mathematics – II", "grade": "A-" },
+          { "name": "CE1202 - Data Structures and Algorithms", "grade": "B+" },
+          { "name": "CE1203 - Digital Logic and Computer Organization", "grade": "B" },
+          { "name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "A" },
+          { "name": "CE1205 - Environmental Studies", "grade": "B-" },
+          { "name": "CE1206 - Communication Skills / Professional Communication", "grade": "A-" },
+          { "name": "CE1207 - Data Structures Lab", "grade": "B+" },
+          { "name": "CE1208 - OOP Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 3,
+        "subjects": [
+          { "name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "B" },
+          { "name": "CE2302 - Database Management Systems (DBMS)", "grade": "A-" },
+          { "name": "CE2303 - Operating Systems", "grade": "B+" },
+          { "name": "CE2304 - Computer Networks – I", "grade": "B" },
+          { "name": "CE2305 - Design and Analysis of Algorithms", "grade": "A" },
+          { "name": "CE2306 - DBMS Lab", "grade": "A-" },
+          { "name": "CE2307 - Operating Systems Lab", "grade": "B+" }
+        ]
+      },
+      {
+        "semester": 4,
+        "subjects": [
+          { "name": "CE2401 - Software Engineering", "grade": "A" },
+          { "name": "CE2402 - Microprocessors and Microcontrollers", "grade": "B+" },
+          { "name": "CE2403 - Computer Networks – II", "grade": "A-" },
+          { "name": "CE2404 - Theory of Computation", "grade": "B" },
+          { "name": "CE2405 - Java Programming / Advanced OOP", "grade": "A" },
+          { "name": "CE2406 - Microprocessor Lab", "grade": "B+" },
+          { "name": "CE2407 - Software Engineering Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 5,
+        "subjects": [
+          { "name": "CE3501 - Web Technologies", "grade": "A-" },
+          { "name": "CE3502 - Artificial Intelligence", "grade": "A" },
+          { "name": "CE3503 - Compiler Design", "grade": "B+" },
+          { "name": "CE3504 - Computer Graphics", "grade": "B" },
+          { "name": "CE3505 - Mobile Application Development", "grade": "A-" },
+          { "name": "CE3506 - Web Development Lab", "grade": "A" },
+          { "name": "CE3507 - Mini Project – I", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 6,
+        "subjects": [
+          { "name": "CE3601 - Machine Learning", "grade": "A" },
+          { "name": "CE3602 - Cloud Computing", "grade": "A-" },
+          { "name": "CE3603 - Information Security / Cyber Security", "grade": "B+" },
+          { "name": "CE3604 - Internet of Things (IoT)", "grade": "A" },
+          { "name": "CE3605 - Data Mining and Data Warehousing", "grade": "B+" },
+          { "name": "CE3606 - Machine Learning Lab", "grade": "A" },
+          { "name": "CE3607 - Cloud Computing Lab", "grade": "A-" },
+          { "name": "CE3608 - Mini Project – II", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 7,
+        "subjects": [
+          { "name": "CE4701 - Big Data Analytics", "grade": "A-" },
+          { "name": "CE4702 - Software Project Management", "grade": "B+" },
+          { "name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "A" },
+          { "name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "A" },
+          { "name": "CE4705 - Industrial Training / Internship", "grade": "A-" },
+          { "name": "CE4706 - Major Project – I (Phase-1)", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 8,
+        "subjects": [
+          { "name": "CE4801 - Distributed Systems", "grade": "B+" },
+          { "name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "A-" },
+          { "name": "CE4803 - Elective – IV (Open Elective)", "grade": "A" },
+          { "name": "CE4804 - Major Project – II (Final Year Project)", "grade": "A" },
+          { "name": "CE4805 - Seminar / Viva-Voce", "grade": "A" }
+        ]
+      }
+    ]
+  },
+  {
+    "studentId": "CSE102",
+    "semesters": [
+      {
+        "semester": 1,
+        "subjects": [
+          { "name": "CE1101 - Engineering Mathematics – I", "grade": "A" },
+          { "name": "CE1102 - Engineering Physics", "grade": "A-" },
+          { "name": "CE1103 - Engineering Chemistry", "grade": "B+" },
+          { "name": "CE1104 - Basic Electrical Engineering", "grade": "B" },
+          { "name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "B-" },
+          { "name": "CE1106 - Computer Programming (C Language)", "grade": "A" },
+          { "name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "B+" }
+        ]
+      },
+      {
+        "semester": 2,
+        "subjects": [
+            { "name": "CE1201 - Engineering Mathematics – II", "grade": "A" },
+            { "name": "CE1202 - Data Structures and Algorithms", "grade": "A-" },
+            { "name": "CE1203 - Digital Logic and Computer Organization", "grade": "B+" },
+            { "name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "A" },
+            { "name": "CE1205 - Environmental Studies", "grade": "B" },
+            { "name": "CE1206 - Communication Skills / Professional Communication", "grade": "A-" },
+            { "name": "CE1207 - Data Structures Lab", "grade": "A" },
+            { "name": "CE1208 - OOP Lab", "grade": "A-" }
+        ]
+      },
+      {
+        "semester": 3,
+        "subjects": [
+            { "name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "A-" },
+            { "name": "CE2302 - Database Management Systems (DBMS)", "grade": "A" },
+            { "name": "CE2303 - Operating Systems", "grade": "A-" },
+            { "name": "CE2304 - Computer Networks – I", "grade": "B+" },
+            { "name": "CE2305 - Design and Analysis of Algorithms", "grade": "A" },
+            { "name": "CE2306 - DBMS Lab", "grade": "A" },
+            { "name": "CE2307 - Operating Systems Lab", "grade": "A-" }
+        ]
+      },
+      {
+        "semester": 4,
+        "subjects": [
+            { "name": "CE2401 - Software Engineering", "grade": "A" },
+            { "name": "CE2402 - Microprocessors and Microcontrollers", "grade": "A-" },
+            { "name": "CE2403 - Computer Networks – II", "grade": "A" },
+            { "name": "CE2404 - Theory of Computation", "grade": "B+" },
+            { "name": "CE2405 - Java Programming / Advanced OOP", "grade": "A" },
+            { "name": "CE2406 - Microprocessor Lab", "grade": "A-" },
+            { "name": "CE2407 - Software Engineering Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 5,
+        "subjects": [
+            { "name": "CE3501 - Web Technologies", "grade": "A" },
+            { "name": "CE3502 - Artificial Intelligence", "grade": "A" },
+            { "name": "CE3503 - Compiler Design", "grade": "A-" },
+            { "name": "CE3504 - Computer Graphics", "grade": "B+" },
+            { "name": "CE3505 - Mobile Application Development", "grade": "A" },
+            { "name": "CE3506 - Web Development Lab", "grade": "A" },
+            { "name": "CE3507 - Mini Project – I", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 6,
+        "subjects": [
+            { "name": "CE3601 - Machine Learning", "grade": "A" },
+            { "name": "CE3602 - Cloud Computing", "grade": "A" },
+            { "name": "CE3603 - Information Security / Cyber Security", "grade": "A-" },
+            { "name": "CE3604 - Internet of Things (IoT)", "grade": "A" },
+            { "name": "CE3605 - Data Mining and Data Warehousing", "grade": "A-" },
+            { "name": "CE3606 - Machine Learning Lab", "grade": "A" },
+            { "name": "CE3607 - Cloud Computing Lab", "grade": "A" },
+            { "name": "CE3608 - Mini Project – II", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 7,
+        "subjects": [
+            { "name": "CE4701 - Big Data Analytics", "grade": "A" },
+            { "name": "CE4702 - Software Project Management", "grade": "A-" },
+            { "name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "A" },
+            { "name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "A" },
+            { "name": "CE4705 - Industrial Training / Internship", "grade": "A" },
+            { "name": "CE4706 - Major Project – I (Phase-1)", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 8,
+        "subjects": [
+            { "name": "CE4801 - Distributed Systems", "grade": "A-" },
+            { "name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "A" },
+            { "name": "CE4803 - Elective – IV (Open Elective)", "grade": "A" },
+            { "name": "CE4804 - Major Project – II (Final Year Project)", "grade": "A" },
+            { "name": "CE4805 - Seminar / Viva-Voce", "grade": "A" }
+        ]
+      }
+    ]
+  },
+  {
+    "studentId": "CSE103",
+    "semesters": [
+        { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "C+"}, {"name": "CE1102 - Engineering Physics", "grade": "B-"}, {"name": "CE1103 - Engineering Chemistry", "grade": "C"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "B"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "A-"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "B"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "B+"}] },
+        { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "B"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "C+"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "B-"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "B+"}, {"name": "CE1205 - Environmental Studies", "grade": "A"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "B"}, {"name": "CE1207 - Data Structures Lab", "grade": "B"}, {"name": "CE1208 - OOP Lab", "grade": "A-"}] },
+        { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "B-"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "B"}, {"name": "CE2303 - Operating Systems", "grade": "C+"}, {"name": "CE2304 - Computer Networks – I", "grade": "B-"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "C"}, {"name": "CE2306 - DBMS Lab", "grade": "B+"}, {"name": "CE2307 - Operating Systems Lab", "grade": "B-"}] },
+        { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "A-"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "B"}, {"name": "CE2403 - Computer Networks – II", "grade": "B-"}, {"name": "CE2404 - Theory of Computation", "grade": "C+"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "B"}, {"name": "CE2406 - Microprocessor Lab", "grade": "B+"}, {"name": "CE2407 - Software Engineering Lab", "grade": "A-"}] },
+        { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "B+"}, {"name": "CE3502 - Artificial Intelligence", "grade": "B"}, {"name": "CE3503 - Compiler Design", "grade": "C+"}, {"name": "CE3504 - Computer Graphics", "grade": "B"}, {"name": "CE3505 - Mobile Application Development", "grade": "B-"}, {"name": "CE3506 - Web Development Lab", "grade": "B+"}, {"name": "CE3507 - Mini Project – I", "grade": "A-"}] },
+        { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "B"}, {"name": "CE3602 - Cloud Computing", "grade": "B+"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "B-"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "C+"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "B"}, {"name": "CE3606 - Machine Learning Lab", "grade": "B"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "A-"}, {"name": "CE3608 - Mini Project – II", "grade": "B+"}] },
+        { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "C+"}, {"name": "CE4702 - Software Project Management", "grade": "B"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "B-"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "A-"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "B+"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "B"}] },
+        { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "B"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "C+"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "B"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "A-"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "B+"}] }
+    ]
+  },
+  {
+    "studentId": "CSE104",
+    "semesters": [
+        { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "A-"}, {"name": "CE1102 - Engineering Physics", "grade": "B+"}, {"name": "CE1103 - Engineering Chemistry", "grade": "B"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "A"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "B-"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "A"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "A-"}] },
+        { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "B+"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "A-"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "A"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "B+"}, {"name": "CE1205 - Environmental Studies", "grade": "C+"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "A"}, {"name": "CE1207 - Data Structures Lab", "grade": "A-"}, {"name": "CE1208 - OOP Lab", "grade": "B"}] },
+        { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "A-"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "B+"}, {"name": "CE2303 - Operating Systems", "grade": "A"}, {"name": "CE2304 - Computer Networks – I", "grade": "A-"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "B+"}, {"name": "CE2306 - DBMS Lab", "grade": "B+"}, {"name": "CE2307 - Operating Systems Lab", "grade": "A"}] },
+        { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "B"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "A-"}, {"name": "CE2403 - Computer Networks – II", "grade": "B+"}, {"name": "CE2404 - Theory of Computation", "grade": "A"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "A-"}, {"name": "CE2406 - Microprocessor Lab", "grade": "B"}, {"name": "CE2407 - Software Engineering Lab", "grade": "B+"}] },
+        { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "C+"}, {"name": "CE3502 - Artificial Intelligence", "grade": "A-"}, {"name": "CE3503 - Compiler Design", "grade": "B"}, {"name": "CE3504 - Computer Graphics", "grade": "B-"}, {"name": "CE3505 - Mobile Application Development", "grade": "A"}, {"name": "CE3506 - Web Development Lab", "grade": "A"}, {"name": "CE3507 - Mini Project – I", "grade": "B+"}] },
+        { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "B+"}, {"name": "CE3602 - Cloud Computing", "grade": "B"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "A-"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "B+"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "A"}, {"name": "CE3606 - Machine Learning Lab", "grade": "B+"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "B-"}, {"name": "CE3608 - Mini Project – II", "grade": "A-"}] },
+        { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "A-"}, {"name": "CE4702 - Software Project Management", "grade": "B"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "B+"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "C+"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "A"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "A-"}] },
+        { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "B"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "B+"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "A-"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "B+"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "B+"}] }
+    ]
+  },
+  {
+    "studentId": "CSE105",
+    "semesters": [
+        { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "B"}, {"name": "CE1102 - Engineering Physics", "grade": "C+"}, {"name": "CE1103 - Engineering Chemistry", "grade": "B-"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "B+"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "A"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "B"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "A-"}] },
+        { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "C+"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "B"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "B-"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "B"}, {"name": "CE1205 - Environmental Studies", "grade": "A-"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "B+"}, {"name": "CE1207 - Data Structures Lab", "grade": "B-"}, {"name": "CE1208 - OOP Lab", "grade": "C+"}] },
+        { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "D"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "C+"}, {"name": "CE2303 - Operating Systems", "grade": "C"}, {"name": "CE2304 - Computer Networks – I", "grade": "B-"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "C"}, {"name": "CE2306 - DBMS Lab", "grade": "B"}, {"name": "CE2307 - Operating Systems Lab", "grade": "C"}] },
+        { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "B-"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "C+"}, {"name": "CE2403 - Computer Networks – II", "grade": "D"}, {"name": "CE2404 - Theory of Computation", "grade": "B-"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "C+"}, {"name": "CE2406 - Microprocessor Lab", "grade": "B"}, {"name": "CE2407 - Software Engineering Lab", "grade": "B-"}] },
+        { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "C"}, {"name": "CE3502 - Artificial Intelligence", "grade": "B"}, {"name": "CE3503 - Compiler Design", "grade": "C-"}, {"name": "CE3504 - Computer Graphics", "grade": "D"}, {"name": "CE3505 - Mobile Application Development", "grade": "C+"}, {"name": "CE3506 - Web Development Lab", "grade": "B-"}, {"name": "CE3507 - Mini Project – I", "grade": "C+"}] },
+        { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "B"}, {"name": "CE3602 - Cloud Computing", "grade": "C+"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "B-"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "C"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "C+"}, {"name": "CE3606 - Machine Learning Lab", "grade": "B"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "C"}, {"name": "CE3608 - Mini Project – II", "grade": "B"}] },
+        { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "B-"}, {"name": "CE4702 - Software Project Management", "grade": "C"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "C+"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "B-"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "B"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "C+"}] },
+        { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "C"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "B-"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "C+"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "B"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "B-"}] }
+    ]
+  },
+  {
+    "studentId": "CSE106",
+    "semesters": [
+      { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "A"}, {"name": "CE1102 - Engineering Physics", "grade": "A-"}, {"name": "CE1103 - Engineering Chemistry", "grade": "B+"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "A"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "A"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "A-"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "A"}] },
+      { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "A-"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "A"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "B+"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "A"}, {"name": "CE1205 - Environmental Studies", "grade": "B"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "A"}, {"name": "CE1207 - Data Structures Lab", "grade": "A-"}, {"name": "CE1208 - OOP Lab", "grade": "A"}] },
+      { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "A"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "A-"}, {"name": "CE2303 - Operating Systems", "grade": "A"}, {"name": "CE2304 - Computer Networks – I", "grade": "B+"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "A"}, {"name": "CE2306 - DBMS Lab", "grade": "A-"}, {"name": "CE2307 - Operating Systems Lab", "grade": "A"}] },
+      { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "A-"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "B+"}, {"name": "CE2403 - Computer Networks – II", "grade": "A"}, {"name": "CE2404 - Theory of Computation", "grade": "A"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "B+"}, {"name": "CE2406 - Microprocessor Lab", "grade": "A"}, {"name": "CE2407 - Software Engineering Lab", "grade": "A"}] },
+      { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "A"}, {"name": "CE3502 - Artificial Intelligence", "grade": "A-"}, {"name": "CE3503 - Compiler Design", "grade": "B+"}, {"name": "CE3504 - Computer Graphics", "grade": "A"}, {"name": "CE3505 - Mobile Application Development", "grade": "A-"}, {"name": "CE3506 - Web Development Lab", "grade": "A"}, {"name": "CE3507 - Mini Project – I", "grade": "A+"}] },
+      { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "A"}, {"name": "CE3602 - Cloud Computing", "grade": "A-"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "A"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "B+"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "A"}, {"name": "CE3606 - Machine Learning Lab", "grade": "A"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "A-"}, {"name": "CE3608 - Mini Project – II", "grade": "A+"}] },
+      { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "A"}, {"name": "CE4702 - Software Project Management", "grade": "A-"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "A"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "A+"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "A"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "A+"}] },
+      { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "A-"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "A"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "A+"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "A+"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "A+"}] }
+    ]
+  },
+  {
+    "studentId": "CSE107",
+    "semesters": [
+      { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "C"}, {"name": "CE1102 - Engineering Physics", "grade": "D"}, {"name": "CE1103 - Engineering Chemistry", "grade": "C+"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "C"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "B-"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "C+"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "B"}] },
+      { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "C+"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "C"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "D"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "C+"}, {"name": "CE1205 - Environmental Studies", "grade": "B-"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "B"}, {"name": "CE1207 - Data Structures Lab", "grade": "C"}, {"name": "CE1208 - OOP Lab", "grade": "C+"}] },
+      { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "C-"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "C"}, {"name": "CE2303 - Operating Systems", "grade": "D"}, {"name": "CE2304 - Computer Networks – I", "grade": "C-"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "D"}, {"name": "CE2306 - DBMS Lab", "grade": "C+"}, {"name": "CE2307 - Operating Systems Lab", "grade": "C-"}] },
+      { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "B-"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "C"}, {"name": "CE2403 - Computer Networks – II", "grade": "C"}, {"name": "CE2404 - Theory of Computation", "grade": "D"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "C+"}, {"name": "CE2406 - Microprocessor Lab", "grade": "C+"}, {"name": "CE2407 - Software Engineering Lab", "grade": "B-"}] },
+      { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "C+"}, {"name": "CE3502 - Artificial Intelligence", "grade": "C"}, {"name": "CE3503 - Compiler Design", "grade": "D"}, {"name": "CE3504 - Computer Graphics", "grade": "C-"}, {"name": "CE3505 - Mobile Application Development", "grade": "C"}, {"name": "CE3506 - Web Development Lab", "grade": "B-"}, {"name": "CE3507 - Mini Project – I", "grade": "B-"}] },
+      { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "C+"}, {"name": "CE3602 - Cloud Computing", "grade": "C"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "C-"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "D"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "C"}, {"name": "CE3606 - Machine Learning Lab", "grade": "C+"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "C"}, {"name": "CE3608 - Mini Project – II", "grade": "B-"}] },
+      { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "C"}, {"name": "CE4702 - Software Project Management", "grade": "C+"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "D"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "C"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "B"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "C"}] },
+      { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "C+"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "C"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "B-"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "C+"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "B"}] }
+    ]
+  },
+  {
+    "studentId": "CSE108",
+    "semesters": [
+      { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "B+"}, {"name": "CE1102 - Engineering Physics", "grade": "A-"}, {"name": "CE1103 - Engineering Chemistry", "grade": "B"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "B+"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "A"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "A-"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "B+"}] },
+      { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "A-"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "B+"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "B"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "A-"}, {"name": "CE1205 - Environmental Studies", "grade": "A"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "A-"}, {"name": "CE1207 - Data Structures Lab", "grade": "B"}, {"name": "CE1208 - OOP Lab", "grade": "A"}] },
+      { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "B"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "B+"}, {"name": "CE2303 - Operating Systems", "grade": "A-"}, {"name": "CE2304 - Computer Networks – I", "grade": "B"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "B+"}, {"name": "CE2306 - DBMS Lab", "grade": "A-"}, {"name": "CE2307 - Operating Systems Lab", "grade": "B"}] },
+      { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "B+"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "A-"}, {"name": "CE2403 - Computer Networks – II", "grade": "B"}, {"name": "CE2404 - Theory of Computation", "grade": "B+"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "A"}, {"name": "CE2406 - Microprocessor Lab", "grade": "A-"}, {"name": "CE2407 - Software Engineering Lab", "grade": "B+"}] },
+      { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "A"}, {"name": "CE3502 - Artificial Intelligence", "grade": "B+"}, {"name": "CE3503 - Compiler Design", "grade": "B"}, {"name": "CE3504 - Computer Graphics", "grade": "A-"}, {"name": "CE3505 - Mobile Application Development", "grade": "B+"}, {"name": "CE3506 - Web Development Lab", "grade": "A-"}, {"name": "CE3507 - Mini Project – I", "grade": "A"}] },
+      { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "A-"}, {"name": "CE3602 - Cloud Computing", "grade": "B+"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "B"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "A"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "A-"}, {"name": "CE3606 - Machine Learning Lab", "grade": "B+"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "A-"}, {"name": "CE3608 - Mini Project – II", "grade": "B+"}] },
+      { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "B"}, {"name": "CE4702 - Software Project Management", "grade": "A-"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "B+"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "A-"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "A"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "A-"}] },
+      { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "A-"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "B+"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "A"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "A-"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "A"}] }
+    ]
+  },
+  {
+    "studentId": "CSE109",
+    "semesters": [
+      { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "C-"}, {"name": "CE1102 - Engineering Physics", "grade": "D"}, {"name": "CE1103 - Engineering Chemistry", "grade": "C"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "F"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "C+"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "D"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "B-"}] },
+      { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "D"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "F"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "C-"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "D"}, {"name": "CE1205 - Environmental Studies", "grade": "C"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "C+"}, {"name": "CE1207 - Data Structures Lab", "grade": "F"}, {"name": "CE1208 - OOP Lab", "grade": "D"}] },
+      { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "F"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "D"}, {"name": "CE2303 - Operating Systems", "grade": "C-"}, {"name": "CE2304 - Computer Networks – I", "grade": "F"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "D"}, {"name": "CE2306 - DBMS Lab", "grade": "C-"}, {"name": "CE2307 - Operating Systems Lab", "grade": "D"}] },
+      { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "C-"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "D"}, {"name": "CE2403 - Computer Networks – II", "grade": "F"}, {"name": "CE2404 - Theory of Computation", "grade": "D"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "C-"}, {"name": "CE2406 - Microprocessor Lab", "grade": "C"}, {"name": "CE2407 - Software Engineering Lab", "grade": "C-"}] },
+      { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "D"}, {"name": "CE3502 - Artificial Intelligence", "grade": "C-"}, {"name": "CE3503 - Compiler Design", "grade": "F"}, {"name": "CE3504 - Computer Graphics", "grade": "D"}, {"name": "CE3505 - Mobile Application Development", "grade": "F"}, {"name": "CE3506 - Web Development Lab", "grade": "C-"}, {"name": "CE3507 - Mini Project – I", "grade": "D"}] },
+      { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "D"}, {"name": "CE3602 - Cloud Computing", "grade": "C-"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "F"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "D"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "C-"}, {"name": "CE3606 - Machine Learning Lab", "grade": "D"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "F"}, {"name": "CE3608 - Mini Project – II", "grade": "D"}] },
+      { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "F"}, {"name": "CE4702 - Software Project Management", "grade": "D"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "C-"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "F"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "C"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "D"}] },
+      { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "D"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "F"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "C-"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "D"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "C-"}] }
+    ]
+  },
+  {
+    "studentId": "CSE110",
+    "semesters": [
+      { "semester": 1, "subjects": [{"name": "CE1101 - Engineering Mathematics – I", "grade": "B"}, {"name": "CE1102 - Engineering Physics", "grade": "B+"}, {"name": "CE1103 - Engineering Chemistry", "grade": "A-"}, {"name": "CE1104 - Basic Electrical Engineering", "grade": "B"}, {"name": "CE1105 - Engineering Graphics / Engineering Drawing", "grade": "B-"}, {"name": "CE1106 - Computer Programming (C Language)", "grade": "B+"}, {"name": "CE1107 - Workshop / Engineering Practices Lab", "grade": "A"}] },
+      { "semester": 2, "subjects": [{"name": "CE1201 - Engineering Mathematics – II", "grade": "B"}, {"name": "CE1202 - Data Structures and Algorithms", "grade": "B-"}, {"name": "CE1203 - Digital Logic and Computer Organization", "grade": "C+"}, {"name": "CE1204 - Object-Oriented Programming (C++ / Java)", "grade": "B"}, {"name": "CE1205 - Environmental Studies", "grade": "A-"}, {"name": "CE1206 - Communication Skills / Professional Communication", "grade": "B+"}, {"name": "CE1207 - Data Structures Lab", "grade": "B"}, {"name": "CE1208 - OOP Lab", "grade": "B-"}] },
+      { "semester": 3, "subjects": [{"name": "CE2301 - Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "A-"}, {"name": "CE2302 - Database Management Systems (DBMS)", "grade": "B"}, {"name": "CE2303 - Operating Systems", "grade": "B+"}, {"name": "CE2304 - Computer Networks – I", "grade": "C+"}, {"name": "CE2305 - Design and Analysis of Algorithms", "grade": "B-"}, {"name": "CE2306 - DBMS Lab", "grade": "A-"}, {"name": "CE2307 - Operating Systems Lab", "grade": "B"}] },
+      { "semester": 4, "subjects": [{"name": "CE2401 - Software Engineering", "grade": "B+"}, {"name": "CE2402 - Microprocessors and Microcontrollers", "grade": "B"}, {"name": "CE2403 - Computer Networks – II", "grade": "B-"}, {"name": "CE2404 - Theory of Computation", "grade": "A-"}, {"name": "CE2405 - Java Programming / Advanced OOP", "grade": "B+"}, {"name": "CE2406 - Microprocessor Lab", "grade": "B"}, {"name": "CE2407 - Software Engineering Lab", "grade": "A-"}] },
+      { "semester": 5, "subjects": [{"name": "CE3501 - Web Technologies", "grade": "B"}, {"name": "CE3502 - Artificial Intelligence", "grade": "B-"}, {"name": "CE3503 - Compiler Design", "grade": "C+"}, {"name": "CE3504 - Computer Graphics", "grade": "B"}, {"name": "CE3505 - Mobile Application Development", "grade": "A-"}, {"name": "CE3506 - Web Development Lab", "grade": "B+"}, {"name": "CE3507 - Mini Project – I", "grade": "B"}] },
+      { "semester": 6, "subjects": [{"name": "CE3601 - Machine Learning", "grade": "B+"}, {"name": "CE3602 - Cloud Computing", "grade": "A-"}, {"name": "CE3603 - Information Security / Cyber Security", "grade": "B"}, {"name": "CE3604 - Internet of Things (IoT)", "grade": "B-"}, {"name": "CE3605 - Data Mining and Data Warehousing", "grade": "B+"}, {"name": "CE3606 - Machine Learning Lab", "grade": "A-"}, {"name": "CE3607 - Cloud Computing Lab", "grade": "B"}, {"name": "CE3608 - Mini Project – II", "grade": "B+"}] },
+      { "semester": 7, "subjects": [{"name": "CE4701 - Big Data Analytics", "grade": "A-"}, {"name": "CE4702 - Software Project Management", "grade": "B"}, {"name": "CE4703 - Elective – I (Blockchain / AR-VR / DevOps / NLP)", "grade": "B+"}, {"name": "CE4704 - Elective – II (Deep Learning / Image Processing / Data Science)", "grade": "B-"}, {"name": "CE4705 - Industrial Training / Internship", "grade": "A-"}, {"name": "CE4706 - Major Project – I (Phase-1)", "grade": "B+"}] },
+      { "semester": 8, "subjects": [{"name": "CE4801 - Distributed Systems", "grade": "B"}, {"name": "CE4802 - Elective – III (Robotics / Quantum Computing / Ethical Hacking)", "grade": "B-"}, {"name": "CE4803 - Elective – IV (Open Elective)", "grade": "B+"}, {"name": "CE4804 - Major Project – II (Final Year Project)", "grade": "A-"}, {"name": "CE4805 - Seminar / Viva-Voce", "grade": "B+"}] }
+    ]
+  }
+]
+    
+
+    
+

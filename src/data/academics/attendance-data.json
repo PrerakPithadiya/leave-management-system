@@ -1,0 +1,203 @@
+
+[
+  { "studentId": "CSE101", "semesters": [
+      {"semester": 1, "held": 78, "attended": 72}, {"semester": 2, "held": 80, "attended": 75}, {"semester": 3, "held": 82, "attended": 80}, {"semester": 4, "held": 79, "attended": 60},
+      {"semester": 5, "held": 81, "attended": 78}, {"semester": 6, "held": 77, "attended": 75}, {"semester": 7, "held": 83, "attended": 81}, {"semester": 8, "held": 80, "attended": 75}
+  ]},
+  { "studentId": "CSE102", "semesters": [
+      {"semester": 1, "held": 78, "attended": 65}, {"semester": 2, "held": 80, "attended": 70}, {"semester": 3, "held": 82, "attended": 71}, {"semester": 4, "held": 79, "attended": 75},
+      {"semester": 5, "held": 81, "attended": 68}, {"semester": 6, "held": 77, "attended": 60}, {"semester": 7, "held": 83, "attended": 79}, {"semester": 8, "held": 80, "attended": 60}
+  ]},
+  { "studentId": "CSE103", "semesters": [
+      {"semester": 1, "held": 78, "attended": 75}, {"semester": 2, "held": 80, "attended": 79}, {"semester": 3, "held": 82, "attended": 81}, {"semester": 4, "held": 79, "attended": 78},
+      {"semester": 5, "held": 81, "attended": 80}, {"semester": 6, "held": 77, "attended": 76}, {"semester": 7, "held": 83, "attended": 82}, {"semester": 8, "held": 80, "attended": 78}
+  ]},
+  { "studentId": "CSE104", "semesters": [
+      {"semester": 1, "held": 78, "attended": 50}, {"semester": 2, "held": 80, "attended": 60}, {"semester": 3, "held": 82, "attended": 55}, {"semester": 4, "held": 79, "attended": 62},
+      {"semester": 5, "held": 81, "attended": 58}, {"semester": 6, "held": 77, "attended": 51}, {"semester": 7, "held": 83, "attended": 59}, {"semester": 8, "held": 80, "attended": 55}
+  ]},
+  { "studentId": "CSE105", "semesters": [
+      {"semester": 1, "held": 78, "attended": 78}, {"semester": 2, "held": 80, "attended": 80}, {"semester": 3, "held": 82, "attended": 82}, {"semester": 4, "held": 79, "attended": 79},
+      {"semester": 5, "held": 81, "attended": 81}, {"semester": 6, "held": 77, "attended": 77}, {"semester": 7, "held": 83, "attended": 83}, {"semester": 8, "held": 80, "attended": 80}
+  ]},
+  { "studentId": "CSE106", "semesters": [
+      {"semester": 1, "held": 78, "attended": 70}, {"semester": 2, "held": 80, "attended": 68}, {"semester": 3, "held": 82, "attended": 75}, {"semester": 4, "held": 79, "attended": 72},
+      {"semester": 5, "held": 81, "attended": 71}, {"semester": 6, "held": 77, "attended": 70}, {"semester": 7, "held": 83, "attended": 73}, {"semester": 8, "held": 80, "attended": 71}
+  ]},
+  { "studentId": "CSE107", "semesters": [
+      {"semester": 1, "held": 78, "attended": 68}, {"semester": 2, "held": 80, "attended": 65}, {"semester": 3, "held": 82, "attended": 70}, {"semester": 4, "held": 79, "attended": 69},
+      {"semester": 5, "held": 81, "attended": 66}, {"semester": 6, "held": 77, "attended": 70}, {"semester": 7, "held": 83, "attended": 67}, {"semester": 8, "held": 80, "attended": 68}
+  ]},
+  { "studentId": "CSE108", "semesters": [
+      {"semester": 1, "held": 78, "attended": 79}, {"semester": 2, "held": 80, "attended": 78}, {"semester": 3, "held": 82, "attended": 80}, {"semester": 4, "held": 79, "attended": 77},
+      {"semester": 5, "held": 81, "attended": 79}, {"semester": 6, "held": 77, "attended": 75}, {"semester": 7, "held": 83, "attended": 81}, {"semester": 8, "held": 80, "attended": 79}
+  ]},
+  { "studentId": "CSE109", "semesters": [
+      {"semester": 1, "held": 78, "attended": 40}, {"semester": 2, "held": 80, "attended": 42}, {"semester": 3, "held": 82, "attended": 50}, {"semester": 4, "held": 79, "attended": 45},
+      {"semester": 5, "held": 81, "attended": 48}, {"semester": 6, "held": 77, "attended": 51}, {"semester": 7, "held": 83, "attended": 43}, {"semester": 8, "held": 80, "attended": 45}
+  ]},
+  { "studentId": "CSE110", "semesters": [
+      {"semester": 1, "held": 78, "attended": 76}, {"semester": 2, "held": 80, "attended": 74}, {"semester": 3, "held": 82, "attended": 77}, {"semester": 4, "held": 79, "attended": 75},
+      {"semester": 5, "held": 81, "attended": 79}, {"semester": 6, "held": 77, "attended": 72}, {"semester": 7, "held": 83, "attended": 78}, {"semester": 8, "held": 80, "attended": 76}
+  ]},
+  { "studentId": "EEE101", "semesters": [
+      {"semester": 1, "held": 75, "attended": 71}, {"semester": 2, "held": 76, "attended": 72}, {"semester": 3, "held": 74, "attended": 70}, {"semester": 4, "held": 77, "attended": 68},
+      {"semester": 5, "held": 73, "attended": 71}, {"semester": 6, "held": 78, "attended": 75}, {"semester": 7, "held": 72, "attended": 70}, {"semester": 8, "held": 75, "attended": 70}
+  ]},
+  { "studentId": "EEE102", "semesters": [
+      {"semester": 1, "held": 75, "attended": 72}, {"semester": 2, "held": 76, "attended": 71}, {"semester": 3, "held": 74, "attended": 73}, {"semester": 4, "held": 77, "attended": 75},
+      {"semester": 5, "held": 73, "attended": 70}, {"semester": 6, "held": 78, "attended": 74}, {"semester": 7, "held": 72, "attended": 71}, {"semester": 8, "held": 75, "attended": 72}
+  ]},
+  { "studentId": "EEE103", "semesters": [
+      {"semester": 1, "held": 75, "attended": 60}, {"semester": 2, "held": 76, "attended": 65}, {"semester": 3, "held": 74, "attended": 58}, {"semester": 4, "held": 77, "attended": 62},
+      {"semester": 5, "held": 73, "attended": 61}, {"semester": 6, "held": 78, "attended": 59}, {"semester": 7, "held": 72, "attended": 63}, {"semester": 8, "held": 75, "attended": 60}
+  ]},
+  { "studentId": "EEE104", "semesters": [
+      {"semester": 1, "held": 75, "attended": 74}, {"semester": 2, "held": 76, "attended": 73}, {"semester": 3, "held": 74, "attended": 72}, {"semester": 4, "held": 77, "attended": 76},
+      {"semester": 5, "held": 73, "attended": 72}, {"semester": 6, "held": 78, "attended": 77}, {"semester": 7, "held": 72, "attended": 70}, {"semester": 8, "held": 75, "attended": 74}
+  ]},
+  { "studentId": "EEE105", "semesters": [
+      {"semester": 1, "held": 75, "attended": 50}, {"semester": 2, "held": 76, "attended": 48}, {"semester": 3, "held": 74, "attended": 52}, {"semester": 4, "held": 77, "attended": 49},
+      {"semester": 5, "held": 73, "attended": 51}, {"semester": 6, "held": 78, "attended": 53}, {"semester": 7, "held": 72, "attended": 47}, {"semester": 8, "held": 75, "attended": 50}
+  ]},
+  { "studentId": "EEE106", "semesters": [
+      {"semester": 1, "held": 75, "attended": 65}, {"semester": 2, "held": 76, "attended": 68}, {"semester": 3, "held": 74, "attended": 63}, {"semester": 4, "held": 77, "attended": 66},
+      {"semester": 5, "held": 73, "attended": 69}, {"semester": 6, "held": 78, "attended": 64}, {"semester": 7, "held": 72, "attended": 67}, {"semester": 8, "held": 75, "attended": 65}
+  ]},
+  { "studentId": "EEE107", "semesters": [
+      {"semester": 1, "held": 75, "attended": 75}, {"semester": 2, "held": 76, "attended": 76}, {"semester": 3, "held": 74, "attended": 74}, {"semester": 4, "held": 77, "attended": 77},
+      {"semester": 5, "held": 73, "attended": 73}, {"semester": 6, "held": 78, "attended": 78}, {"semester": 7, "held": 72, "attended": 72}, {"semester": 8, "held": 75, "attended": 75}
+  ]},
+  { "studentId": "EEE108", "semesters": [
+      {"semester": 1, "held": 75, "attended": 71}, {"semester": 2, "held": 76, "attended": 70}, {"semester": 3, "held": 74, "attended": 69}, {"semester": 4, "held": 77, "attended": 72},
+      {"semester": 5, "held": 73, "attended": 68}, {"semester": 6, "held": 78, "attended": 73}, {"semester": 7, "held": 72, "attended": 67}, {"semester": 8, "held": 75, "attended": 71}
+  ]},
+  { "studentId": "EEE109", "semesters": [
+      {"semester": 1, "held": 75, "attended": 68}, {"semester": 2, "held": 76, "attended": 69}, {"semester": 3, "held": 74, "attended": 67}, {"semester": 4, "held": 77, "attended": 70},
+      {"semester": 5, "held": 73, "attended": 66}, {"semester": 6, "held": 78, "attended": 71}, {"semester": 7, "held": 72, "attended": 65}, {"semester": 8, "held": 75, "attended": 68}
+  ]},
+  { "studentId": "EEE110", "semesters": [
+      {"semester": 1, "held": 75, "attended": 62}, {"semester": 2, "held": 76, "attended": 61}, {"semester": 3, "held": 74, "attended": 63}, {"semester": 4, "held": 77, "attended": 60},
+      {"semester": 5, "held": 73, "attended": 64}, {"semester": 6, "held": 78, "attended": 59}, {"semester": 7, "held": 72, "attended": 61}, {"semester": 8, "held": 75, "attended": 62}
+  ]},
+  { "studentId": "CIVIL101", "semesters": [
+      {"semester": 1, "held": 82, "attended": 81}, {"semester": 2, "held": 81, "attended": 80}, {"semester": 3, "held": 83, "attended": 79}, {"semester": 4, "held": 80, "attended": 78},
+      {"semester": 5, "held": 84, "attended": 82}, {"semester": 6, "held": 79, "attended": 77}, {"semester": 7, "held": 85, "attended": 83}, {"semester": 8, "held": 82, "attended": 80}
+  ]},
+  { "studentId": "CIVIL102", "semesters": [
+      {"semester": 1, "held": 82, "attended": 75}, {"semester": 2, "held": 81, "attended": 76}, {"semester": 3, "held": 83, "attended": 74}, {"semester": 4, "held": 80, "attended": 77},
+      {"semester": 5, "held": 84, "attended": 73}, {"semester": 6, "held": 79, "attended": 78}, {"semester": 7, "held": 85, "attended": 72}, {"semester": 8, "held": 82, "attended": 75}
+  ]},
+  { "studentId": "CIVIL103", "semesters": [
+      {"semester": 1, "held": 82, "attended": 60}, {"semester": 2, "held": 81, "attended": 62}, {"semester": 3, "held": 83, "attended": 58}, {"semester": 4, "held": 80, "attended": 61},
+      {"semester": 5, "held": 84, "attended": 63}, {"semester": 6, "held": 79, "attended": 59}, {"semester": 7, "held": 85, "attended": 64}, {"semester": 8, "held": 82, "attended": 60}
+  ]},
+  { "studentId": "CIVIL104", "semesters": [
+      {"semester": 1, "held": 82, "attended": 81}, {"semester": 2, "held": 81, "attended": 80}, {"semester": 3, "held": 83, "attended": 82}, {"semester": 4, "held": 80, "attended": 79},
+      {"semester": 5, "held": 84, "attended": 83}, {"semester": 6, "held": 79, "attended": 80}, {"semester": 7, "held": 85, "attended": 81}, {"semester": 8, "held": 82, "attended": 81}
+  ]},
+  { "studentId": "CIVIL105", "semesters": [
+      {"semester": 1, "held": 82, "attended": 79}, {"semester": 2, "held": 81, "attended": 78}, {"semester": 3, "held": 83, "attended": 80}, {"semester": 4, "held": 80, "attended": 77},
+      {"semester": 5, "held": 84, "attended": 78}, {"semester": 6, "held": 79, "attended": 76}, {"semester": 7, "held": 85, "attended": 79}, {"semester": 8, "held": 82, "attended": 79}
+  ]},
+  { "studentId": "CIVIL106", "semesters": [
+      {"semester": 1, "held": 82, "attended": 70}, {"semester": 2, "held": 81, "attended": 71}, {"semester": 3, "held": 83, "attended": 69}, {"semester": 4, "held": 80, "attended": 72},
+      {"semester": 5, "held": 84, "attended": 68}, {"semester": 6, "held": 79, "attended": 73}, {"semester": 7, "held": 85, "attended": 67}, {"semester": 8, "held": 82, "attended": 70}
+  ]},
+  { "studentId": "CIVIL107", "semesters": [
+      {"semester": 1, "held": 82, "attended": 55}, {"semester": 2, "held": 81, "attended": 56}, {"semester": 3, "held": 83, "attended": 54}, {"semester": 4, "held": 80, "attended": 57},
+      {"semester": 5, "held": 84, "attended": 53}, {"semester": 6, "held": 79, "attended": 58}, {"semester": 7, "held": 85, "attended": 52}, {"semester": 8, "held": 82, "attended": 55}
+  ]},
+  { "studentId": "CIVIL108", "semesters": [
+      {"semester": 1, "held": 82, "attended": 76}, {"semester": 2, "held": 81, "attended": 75}, {"semester": 3, "held": 83, "attended": 77}, {"semester": 4, "held": 80, "attended": 74},
+      {"semester": 5, "held": 84, "attended": 78}, {"semester": 6, "held": 79, "attended": 73}, {"semester": 7, "held": 85, "attended": 79}, {"semester": 8, "held": 82, "attended": 76}
+  ]},
+  { "studentId": "CIVIL109", "semesters": [
+      {"semester": 1, "held": 82, "attended": 78}, {"semester": 2, "held": 81, "attended": 79}, {"semester": 3, "held": 83, "attended": 77}, {"semester": 4, "held": 80, "attended": 80},
+      {"semester": 5, "held": 84, "attended": 76}, {"semester": 6, "held": 79, "attended": 81}, {"semester": 7, "held": 85, "attended": 75}, {"semester": 8, "held": 82, "attended": 78}
+  ]},
+  { "studentId": "CIVIL110", "semesters": [
+      {"semester": 1, "held": 82, "attended": 74}, {"semester": 2, "held": 81, "attended": 73}, {"semester": 3, "held": 83, "attended": 75}, {"semester": 4, "held": 80, "attended": 72},
+      {"semester": 5, "held": 84, "attended": 76}, {"semester": 6, "held": 79, "attended": 71}, {"semester": 7, "held": 85, "attended": 77}, {"semester": 8, "held": 82, "attended": 74}
+  ]},
+  { "studentId": "ECE101", "semesters": [
+      {"semester": 1, "held": 78, "attended": 71}, {"semester": 2, "held": 77, "attended": 70}, {"semester": 3, "held": 79, "attended": 69}, {"semester": 4, "held": 76, "attended": 72},
+      {"semester": 5, "held": 80, "attended": 68}, {"semester": 6, "held": 75, "attended": 73}, {"semester": 7, "held": 81, "attended": 67}, {"semester": 8, "held": 78, "attended": 70}
+  ]},
+  { "studentId": "ECE102", "semesters": [
+      {"semester": 1, "held": 78, "attended": 65}, {"semester": 2, "held": 77, "attended": 66}, {"semester": 3, "held": 79, "attended": 64}, {"semester": 4, "held": 76, "attended": 67},
+      {"semester": 5, "held": 80, "attended": 63}, {"semester": 6, "held": 75, "attended": 68}, {"semester": 7, "held": 81, "attended": 62}, {"semester": 8, "held": 78, "attended": 65}
+  ]},
+  { "studentId": "ECE103", "semesters": [
+      {"semester": 1, "held": 78, "attended": 78}, {"semester": 2, "held": 77, "attended": 77}, {"semester": 3, "held": 79, "attended": 79}, {"semester": 4, "held": 76, "attended": 76},
+      {"semester": 5, "held": 80, "attended": 80}, {"semester": 6, "held": 75, "attended": 75}, {"semester": 7, "held": 81, "attended": 81}, {"semester": 8, "held": 78, "attended": 78}
+  ]},
+  { "studentId": "ECE104", "semesters": [
+      {"semester": 1, "held": 78, "attended": 72}, {"semester": 2, "held": 77, "attended": 71}, {"semester": 3, "held": 79, "attended": 73}, {"semester": 4, "held": 76, "attended": 70},
+      {"semester": 5, "held": 80, "attended": 74}, {"semester": 6, "held": 75, "attended": 69}, {"semester": 7, "held": 81, "attended": 75}, {"semester": 8, "held": 78, "attended": 72}
+  ]},
+  { "studentId": "ECE105", "semesters": [
+      {"semester": 1, "held": 78, "attended": 58}, {"semester": 2, "held": 77, "attended": 59}, {"semester": 3, "held": 79, "attended": 57}, {"semester": 4, "held": 76, "attended": 60},
+      {"semester": 5, "held": 80, "attended": 56}, {"semester": 6, "held": 75, "attended": 61}, {"semester": 7, "held": 81, "attended": 55}, {"semester": 8, "held": 78, "attended": 58}
+  ]},
+  { "studentId": "ECE106", "semesters": [
+      {"semester": 1, "held": 78, "attended": 75}, {"semester": 2, "held": 77, "attended": 74}, {"semester": 3, "held": 79, "attended": 76}, {"semester": 4, "held": 76, "attended": 73},
+      {"semester": 5, "held": 80, "attended": 77}, {"semester": 6, "held": 75, "attended": 72}, {"semester": 7, "held": 81, "attended": 78}, {"semester": 8, "held": 78, "attended": 75}
+  ]},
+  { "studentId": "ECE107", "semesters": [
+      {"semester": 1, "held": 78, "attended": 76}, {"semester": 2, "held": 77, "attended": 75}, {"semester": 3, "held": 79, "attended": 77}, {"semester": 4, "held": 76, "attended": 74},
+      {"semester": 5, "held": 80, "attended": 78}, {"semester": 6, "held": 75, "attended": 73}, {"semester": 7, "held": 81, "attended": 79}, {"semester": 8, "held": 78, "attended": 76}
+  ]},
+  { "studentId": "ECE108", "semesters": [
+      {"semester": 1, "held": 78, "attended": 61}, {"semester": 2, "held": 77, "attended": 60}, {"semester": 3, "held": 79, "attended": 62}, {"semester": 4, "held": 76, "attended": 59},
+      {"semester": 5, "held": 80, "attended": 63}, {"semester": 6, "held": 75, "attended": 58}, {"semester": 7, "held": 81, "attended": 64}, {"semester": 8, "held": 78, "attended": 61}
+  ]},
+  { "studentId": "ECE109", "semesters": [
+      {"semester": 1, "held": 78, "attended": 77}, {"semester": 2, "held": 77, "attended": 76}, {"semester": 3, "held": 79, "attended": 78}, {"semester": 4, "held": 76, "attended": 75},
+      {"semester": 5, "held": 80, "attended": 79}, {"semester": 6, "held": 75, "attended": 74}, {"semester": 7, "held": 81, "attended": 80}, {"semester": 8, "held": 78, "attended": 77}
+  ]},
+  { "studentId": "ECE110", "semesters": [
+      {"semester": 1, "held": 78, "attended": 74}, {"semester": 2, "held": 77, "attended": 73}, {"semester": 3, "held": 79, "attended": 75}, {"semester": 4, "held": 76, "attended": 72},
+      {"semester": 5, "held": 80, "attended": 76}, {"semester": 6, "held": 75, "attended": 71}, {"semester": 7, "held": 81, "attended": 77}, {"semester": 8, "held": 78, "attended": 74}
+  ]},
+  { "studentId": "MECH101", "semesters": [
+      {"semester": 1, "held": 85, "attended": 83}, {"semester": 2, "held": 84, "attended": 82}, {"semester": 3, "held": 86, "attended": 81}, {"semester": 4, "held": 83, "attended": 84},
+      {"semester": 5, "held": 87, "attended": 80}, {"semester": 6, "held": 82, "attended": 85}, {"semester": 7, "held": 88, "attended": 79}, {"semester": 8, "held": 85, "attended": 82}
+  ]},
+  { "studentId": "MECH102", "semesters": [
+      {"semester": 1, "held": 85, "attended": 70}, {"semester": 2, "held": 84, "attended": 71}, {"semester": 3, "held": 86, "attended": 69}, {"semester": 4, "held": 83, "attended": 72},
+      {"semester": 5, "held": 87, "attended": 68}, {"semester": 6, "held": 82, "attended": 73}, {"semester": 7, "held": 88, "attended": 67}, {"semester": 8, "held": 85, "attended": 70}
+  ]},
+  { "studentId": "MECH103", "semesters": [
+      {"semester": 1, "held": 85, "attended": 84}, {"semester": 2, "held": 84, "attended": 83}, {"semester": 3, "held": 86, "attended": 85}, {"semester": 4, "held": 83, "attended": 82},
+      {"semester": 5, "held": 87, "attended": 86}, {"semester": 6, "held": 82, "attended": 81}, {"semester": 7, "held": 88, "attended": 87}, {"semester": 8, "held": 85, "attended": 84}
+  ]},
+  { "studentId": "MECH104", "semesters": [
+      {"semester": 1, "held": 85, "attended": 65}, {"semester": 2, "held": 84, "attended": 64}, {"semester": 3, "held": 86, "attended": 66}, {"semester": 4, "held": 83, "attended": 63},
+      {"semester": 5, "held": 87, "attended": 67}, {"semester": 6, "held": 82, "attended": 62}, {"semester": 7, "held": 88, "attended": 68}, {"semester": 8, "held": 85, "attended": 65}
+  ]},
+  { "studentId": "MECH105", "semesters": [
+      {"semester": 1, "held": 85, "attended": 77}, {"semester": 2, "held": 84, "attended": 78}, {"semester": 3, "held": 86, "attended": 76}, {"semester": 4, "held": 83, "attended": 79},
+      {"semester": 5, "held": 87, "attended": 75}, {"semester": 6, "held": 82, "attended": 80}, {"semester": 7, "held": 88, "attended": 74}, {"semester": 8, "held": 85, "attended": 77}
+  ]},
+  { "studentId": "MECH106", "semesters": [
+      {"semester": 1, "held": 85, "attended": 80}, {"semester": 2, "held": 84, "attended": 79}, {"semester": 3, "held": 86, "attended": 81}, {"semester": 4, "held": 83, "attended": 78},
+      {"semester": 5, "held": 87, "attended": 82}, {"semester": 6, "held": 82, "attended": 77}, {"semester": 7, "held": 88, "attended": 83}, {"semester": 8, "held": 85, "attended": 80}
+  ]},
+  { "studentId": "MECH107", "semesters": [
+      {"semester": 1, "held": 85, "attended": 75}, {"semester": 2, "held": 84, "attended": 74}, {"semester": 3, "held": 86, "attended": 76}, {"semester": 4, "held": 83, "attended": 73},
+      {"semester": 5, "held": 87, "attended": 77}, {"semester": 6, "held": 82, "attended": 72}, {"semester": 7, "held": 88, "attended": 78}, {"semester": 8, "held": 85, "attended": 75}
+  ]},
+  { "studentId": "MECH108", "semesters": [
+      {"semester": 1, "held": 85, "attended": 81}, {"semester": 2, "held": 84, "attended": 80}, {"semester": 3, "held": 86, "attended": 82}, {"semester": 4, "held": 83, "attended": 79},
+      {"semester": 5, "held": 87, "attended": 83}, {"semester": 6, "held": 82, "attended": 78}, {"semester": 7, "held": 88, "attended": 84}, {"semester": 8, "held": 85, "attended": 81}
+  ]},
+  { "studentId": "MECH109", "semesters": [
+      {"semester": 1, "held": 85, "attended": 55}, {"semester": 2, "held": 84, "attended": 56}, {"semester": 3, "held": 86, "attended": 54}, {"semester": 4, "held": 83, "attended": 57},
+      {"semester": 5, "held": 87, "attended": 53}, {"semester": 6, "held": 82, "attended": 58}, {"semester": 7, "held": 88, "attended": 52}, {"semester": 8, "held": 85, "attended": 55}
+  ]},
+  { "studentId": "MECH110", "semesters": [
+      {"semester": 1, "held": 85, "attended": 78}, {"semester": 2, "held": 84, "attended": 79}, {"semester": 3, "held": 86, "attended": 77}, {"semester": 4, "held": 83, "attended": 80},
+      {"semester": 5, "held": 87, "attended": 76}, {"semester": 6, "held": 82, "attended": 81}, {"semester": 7, "held": 88, "attended": 75}, {"semester": 8, "held": 85, "attended": 78}
+  ]}
+]
