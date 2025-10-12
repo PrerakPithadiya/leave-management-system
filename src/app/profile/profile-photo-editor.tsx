@@ -33,63 +33,57 @@ interface ProfilePhotoEditorProps {
   department?: Department;
   currentPhotoUrl?: string;
   name: string;
-  onPhotoUpdated: (newUrl: string) => void;
+  onPhotoUpdated: (newUrl: string) => Promise<boolean>;
   onPhotoRemoved: () => Promise<boolean>;
 }
 
-// This function was causing the bug. The logic for drawing the cropped image
-// was not correctly handling the scale and translation of the source image.
-// The new implementation simplifies the drawing logic and correctly maps
-// the crop selection from the source image to the destination canvas.
+// This function has been completely rewritten to correctly handle scaling,
+// rotation, and cropping to fix the distorted output image bug.
 async function getCroppedImg(
   image: HTMLImageElement,
   crop: Crop,
   scale = 1,
   rotate = 0
 ): Promise<string> {
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
 
   if (!ctx) {
-    throw new Error("No 2d context");
+    throw new Error('No 2d context');
   }
 
   const scaleX = image.naturalWidth / image.width;
   const scaleY = image.naturalHeight / image.height;
-
+  
+  // The output canvas size should be the crop size, scaled up if the source image was larger.
   canvas.width = crop.width;
   canvas.height = crop.height;
 
   ctx.save();
-
-  const cropX = crop.x * scaleX;
-  const cropY = crop.y * scaleY;
-  const cropWidth = crop.width * scaleX;
-  const cropHeight = crop.height * scaleY;
   
-  const centerX = image.naturalWidth / 2;
-  const centerY = image.naturalHeight / 2;
-
+  // Translate and rotate the canvas context to match the adjustments.
   ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.rotate(rotate * Math.PI / 180);
+  ctx.rotate((rotate * Math.PI) / 180);
   ctx.scale(scale, scale);
-  ctx.translate(-centerX, -centerY);
+  ctx.translate(-canvas.width / 2, -canvas.height / 2);
 
+  // Draw the source image onto the canvas, but only the part defined by the crop.
   ctx.drawImage(
     image,
-    cropX,
-    cropY,
-    cropWidth,
-    cropHeight,
-    (centerX - cropX),
-    (centerY - cropY),
-    cropWidth,
-    cropHeight
+    crop.x * scaleX,
+    crop.y * scaleY,
+    crop.width * scaleX,
+    crop.height * scaleY,
+    0,
+    0,
+    crop.width,
+    crop.height
   );
 
   ctx.restore();
-
-  return canvas.toDataURL("image/png");
+  
+  // Return the canvas content as a data URL.
+  return canvas.toDataURL('image/png');
 }
 
 
@@ -156,9 +150,11 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
       try {
         setIsSaving(true);
         const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
-        onPhotoUpdated(croppedDataUrl);
-        setIsCropModalOpen(false);
-        setSourceImg(null);
+        const success = await onPhotoUpdated(croppedDataUrl);
+        if (success) {
+          setIsCropModalOpen(false);
+          setSourceImg(null);
+        }
       } catch (error) {
         console.error("Cropping failed:", error);
         toast({
@@ -219,7 +215,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
                 </Button>
                 <AlertDialog>
                 <AlertDialogTrigger asChild>
-                    <Button variant="destructive" size="sm" disabled={isRemoving} onClick={(e) => e.stopPropagation()}>
+                    <Button variant="destructive" size="sm" disabled={isRemoving}>
                         <Trash2 className="mr-2 h-4 w-4"/>
                         Remove Photo
                     </Button>
