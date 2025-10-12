@@ -61,22 +61,39 @@ export function ProfileClient() {
     fetchUserData();
   }, []);
   
-  const handlePhotoUpdate = (newPhotoUrl: string) => {
-    if (userData) {
-      setUserData({ ...userData, photoUrl: newPhotoUrl });
-      router.refresh();
+  const handlePhotoUpdate = async (newPhotoUrl: string) => {
+    if (!userData || !role) return false;
+    const departmentForAction = (userData as any).department as Department | undefined;
+
+    try {
+        const result = await updateUserProfilePhoto(role, userData.username, departmentForAction, newPhotoUrl);
+        if (result.success) {
+            toast({ title: 'Success', description: 'Profile photo updated.' });
+            // Update local state to immediately show the new photo
+            setUserData(prev => prev ? { ...prev, photoUrl: newPhotoUrl } : null);
+            router.refresh(); // Revalidate server-side caches
+            return true;
+        } else {
+            toast({ variant: 'destructive', title: 'Error', description: result.message });
+            return false;
+        }
+    } catch (error) {
+        toast({ variant: 'destructive', title: 'Error', description: 'An unexpected error occurred.' });
+        return false;
     }
   };
 
   const handlePhotoRemove = async () => {
     if (!userData || !role) return false;
-    const departmentForAction = (userData as any).department as Department | undefined;
-
+    
     try {
-      const result = await updateUserProfilePhoto(role, userData.username, departmentForAction, '');
+      // Call the same update function with an empty string
+      const result = await updateUserProfilePhoto(role, userData.username, (userData as any).department, '');
+      
       if (result.success) {
         toast({ title: 'Success', description: 'Profile photo removed.' });
-        setUserData({ ...userData, photoUrl: '' }); // Update local state immediately
+        // Update local state immediately
+        setUserData(prev => prev ? { ...prev, photoUrl: '' } : null);
         router.refresh();
         return true;
       } else {
@@ -170,5 +187,3 @@ export function ProfileClient() {
     </div>
   );
 }
-
-    

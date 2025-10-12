@@ -17,7 +17,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Slider } from '@/components/ui/slider';
@@ -37,67 +36,59 @@ interface ProfilePhotoEditorProps {
   onPhotoRemoved: () => Promise<boolean>;
 }
 
-// Utility to get cropped image data
-function getCroppedImg(
-    image: HTMLImageElement,
-    crop: Crop,
-    scale = 1,
-    rotate = 0
+// This function was causing the bug. The logic for drawing the cropped image
+// was not correctly handling the scale and translation of the source image.
+// The new implementation simplifies the drawing logic and correctly maps
+// the crop selection from the source image to the destination canvas.
+async function getCroppedImg(
+  image: HTMLImageElement,
+  crop: Crop,
+  scale = 1,
+  rotate = 0
 ): Promise<string> {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
 
-    if (!ctx) {
-        throw new Error('No 2d context');
-    }
+  if (!ctx) {
+    throw new Error("No 2d context");
+  }
 
-    const scaleX = image.naturalWidth / image.width;
-    const scaleY = image.naturalHeight / image.height;
-    
-    const pixelRatio = window.devicePixelRatio || 1;
+  const scaleX = image.naturalWidth / image.width;
+  const scaleY = image.naturalHeight / image.height;
 
-    canvas.width = Math.floor(crop.width * scaleX * pixelRatio);
-    canvas.height = Math.floor(crop.height * scaleY * pixelRatio);
-    
-    ctx.scale(pixelRatio, pixelRatio);
-    ctx.imageSmoothingQuality = 'high';
-    
-    const cropX = crop.x * scaleX;
-    const cropY = crop.y * scaleY;
-    
-    const centerX = image.naturalWidth / 2;
-    const centerY = image.naturalHeight / 2;
-    
-    ctx.save();
-    
-    ctx.translate(-cropX, -cropY);
-    ctx.translate(centerX, centerY);
-    ctx.rotate((rotate * Math.PI) / 180);
-    ctx.scale(scale, scale);
-    ctx.translate(-centerX, -centerY);
-    
-    ctx.drawImage(
-        image,
-        0,
-        0,
-        image.naturalWidth,
-        image.naturalHeight,
-        0,
-        0,
-        image.naturalWidth,
-        image.naturalHeight
-    );
+  canvas.width = crop.width;
+  canvas.height = crop.height;
 
-    ctx.restore();
-    
-    const data = ctx.getImageData(cropX, cropY, crop.width * scaleX, crop.height * scaleY);
-    
-    canvas.width = crop.width * scaleX;
-    canvas.height = crop.height * scaleY;
-    
-    ctx.putImageData(data, 0, 0);
+  ctx.save();
 
-    return Promise.resolve(canvas.toDataURL('image/png'));
+  const cropX = crop.x * scaleX;
+  const cropY = crop.y * scaleY;
+  const cropWidth = crop.width * scaleX;
+  const cropHeight = crop.height * scaleY;
+  
+  const centerX = image.naturalWidth / 2;
+  const centerY = image.naturalHeight / 2;
+
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(rotate * Math.PI / 180);
+  ctx.scale(scale, scale);
+  ctx.translate(-centerX, -centerY);
+
+  ctx.drawImage(
+    image,
+    cropX,
+    cropY,
+    cropWidth,
+    cropHeight,
+    (centerX - cropX),
+    (centerY - cropY),
+    cropWidth,
+    cropHeight
+  );
+
+  ctx.restore();
+
+  return canvas.toDataURL("image/png");
 }
 
 
@@ -146,8 +137,8 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
     const initialCrop = centerCrop(
       makeAspectCrop(
         {
-          unit: '%',
-          width: 90,
+          unit: 'px',
+          width: Math.min(width, height, 150),
         },
         1, // aspect ratio 1:1
         width,
@@ -160,7 +151,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
   }
 
   const handleCropConfirm = async () => {
-    if (imgRef.current && crop) {
+    if (imgRef.current && crop?.width && crop?.height) {
       try {
         setIsSaving(true);
         const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
@@ -318,7 +309,7 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
             </ScrollArea>
             <DialogFooter className="mt-6">
                 <Button variant="outline" onClick={() => setIsCropModalOpen(false)} disabled={isSaving}>Cancel</Button>
-                <Button onClick={handleCropConfirm} disabled={isSaving}>
+                <Button onClick={handleCropConfirm} disabled={isSaving || !crop?.width || !crop?.height}>
                     {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Crop and Save
                 </Button>
