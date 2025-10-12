@@ -92,17 +92,24 @@ export function GradesView({ studentId, department }: { studentId: string, depar
                             <Table>
                               <TableHeader>
                                 <TableRow>
-                                  <TableHead>Course Name</TableHead>
+                                  <TableHead>Course</TableHead>
                                   <TableHead className="text-right">Grade</TableHead>
                                 </TableRow>
                               </TableHeader>
                               <TableBody>
-                                {semester.subjects.map((subject) => (
-                                  <TableRow key={subject.name}>
-                                    <TableCell className="font-medium">{subject.name}</TableCell>
-                                    <TableCell className="text-right font-semibold">{subject.grade}</TableCell>
-                                  </TableRow>
-                                ))}
+                                {semester.subjects.map((subject) => {
+                                  const [code, ...nameParts] = subject.name.split(' - ');
+                                  const name = nameParts.join(' - ');
+                                  return (
+                                    <TableRow key={subject.name}>
+                                      <TableCell>
+                                        <div className="font-medium text-foreground">{name}</div>
+                                        <div className="text-xs text-muted-foreground">{code}</div>
+                                      </TableCell>
+                                      <TableCell className="text-right font-semibold">{subject.grade}</TableCell>
+                                    </TableRow>
+                                  )
+                                })}
                               </TableBody>
                             </Table>
                         </ScrollArea>
