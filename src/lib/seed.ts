@@ -1,12 +1,13 @@
 
 import { getDb } from './mongodb';
-import { Faculty, Hod, Principal, LeaveRequest, Student, Attendance, Announcement } from './types';
+import { Faculty, Hod, Principal, LeaveRequest, Student, Attendance, Announcement, StudentGrades } from './types';
 import facultyData from '@/data/faculty-data.json';
 import hodData from '@/data/hod-data.json';
 import principalData from '@/data/principal-data.json';
 import leaveRequestsData from '@/data/leave-requests.json';
 import studentData from '@/data/student-data.json';
 import attendanceData from '@/data/attendance-data.json';
+import gradesData from '@/data/grades-data.json';
 import { ObjectId } from 'mongodb';
 import fs from 'fs/promises';
 import path from 'path';
@@ -32,6 +33,8 @@ async function seedDatabase() {
     await db.collection('attendance').deleteMany({});
     console.log('Clearing existing announcements collection...');
     await db.collection('announcements').deleteMany({});
+    console.log('Clearing existing grades collection...');
+    await db.collection('grades').deleteMany({});
     console.log('All specified collections cleared.');
 
     // Seed Faculty
@@ -64,6 +67,12 @@ async function seedDatabase() {
     const attendanceCollection = db.collection<Omit<Attendance, 'id'>>('attendance');
     const attendanceResult = await attendanceCollection.insertMany(attendanceData as any[]);
     console.log(`Seeded ${attendanceResult.insertedCount} attendance records.`);
+
+    // Seed Grades
+    console.log('Seeding grades data...');
+    const gradesCollection = db.collection<Omit<StudentGrades, 'id'>>('grades');
+    const gradesResult = await gradesCollection.insertMany(gradesData as any[]);
+    console.log(`Seeded ${gradesResult.insertedCount} grade records.`);
 
     // Seed Announcements from multiple files
     console.log('Seeding announcement data...');
@@ -115,3 +124,5 @@ async function seedDatabase() {
 }
 
 seedDatabase();
+
+    

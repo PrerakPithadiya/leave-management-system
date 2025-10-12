@@ -165,8 +165,10 @@ export function ProfileClient() {
         <div className="md:col-span-2 space-y-8">
             {role !== 'student' && <ChangePasswordForm role={role} username={userData.username} department={departmentForAction} />}
             {role === 'faculty' && facultyUser && <LeaveHistoryTable facultyId={facultyUser.id} />}
-            {role === 'student' && <GradesView />}
+            {role === 'student' && studentUser && <GradesView studentId={studentUser.id} department={studentUser.department} />}
         </div>
     </div>
   );
 }
+
+    

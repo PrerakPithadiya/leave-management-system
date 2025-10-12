@@ -1,0 +1,205 @@
+
+[
+  {
+    "studentId": "CSE101",
+    "semesters": [
+      {
+        "semester": 1,
+        "subjects": [
+          { "name": "Engineering Mathematics – I", "grade": "B+" },
+          { "name": "Engineering Physics", "grade": "B" },
+          { "name": "Engineering Chemistry", "grade": "C+" },
+          { "name": "Basic Electrical Engineering", "grade": "A-" },
+          { "name": "Engineering Graphics / Engineering Drawing", "grade": "A" },
+          { "name": "Computer Programming (C Language)", "grade": "B+" },
+          { "name": "Workshop / Engineering Practices Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 2,
+        "subjects": [
+          { "name": "Engineering Mathematics – II", "grade": "A-" },
+          { "name": "Data Structures and Algorithms", "grade": "B+" },
+          { "name": "Digital Logic and Computer Organization", "grade": "B" },
+          { "name": "Object-Oriented Programming (C++ / Java)", "grade": "A" },
+          { "name": "Environmental Studies", "grade": "B-" },
+          { "name": "Communication Skills / Professional Communication", "grade": "A-" },
+          { "name": "Data Structures Lab", "grade": "B+" },
+          { "name": "OOP Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 3,
+        "subjects": [
+          { "name": "Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "B" },
+          { "name": "Database Management Systems (DBMS)", "grade": "A-" },
+          { "name": "Operating Systems (OS)", "grade": "B+" },
+          { "name": "Computer Networks – I", "grade": "B" },
+          { "name": "Design and Analysis of Algorithms (DAA)", "grade": "A" },
+          { "name": "DBMS Lab", "grade": "A-" },
+          { "name": "Operating Systems Lab", "grade": "B+" }
+        ]
+      },
+      {
+        "semester": 4,
+        "subjects": [
+          { "name": "Software Engineering (SE)", "grade": "A" },
+          { "name": "Microprocessors and Microcontrollers", "grade": "B+" },
+          { "name": "Computer Networks – II", "grade": "A-" },
+          { "name": "Theory of Computation", "grade": "B" },
+          { "name": "Java Programming / Advanced OOP", "grade": "A" },
+          { "name": "Microprocessor Lab", "grade": "B+" },
+          { "name": "Software Engineering Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 5,
+        "subjects": [
+          { "name": "Web Technologies (HTML, CSS, JS, PHP, Node.js etc.)", "grade": "A-" },
+          { "name": "Artificial Intelligence (AI)", "grade": "A" },
+          { "name": "Compiler Design", "grade": "B+" },
+          { "name": "Computer Graphics", "grade": "B" },
+          { "name": "Mobile Application Development", "grade": "A-" },
+          { "name": "Web Development Lab", "grade": "A" },
+          { "name": "Mini Project – I", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 6,
+        "subjects": [
+          { "name": "Machine Learning", "grade": "A" },
+          { "name": "Cloud Computing", "grade": "A-" },
+          { "name": "Information Security / Cyber Security", "grade": "B+" },
+          { "name": "Internet of Things (IoT)", "grade": "A" },
+          { "name": "Data Mining and Warehousing", "grade": "B+" },
+          { "name": "Machine Learning Lab", "grade": "A" },
+          { "name": "Cloud Computing Lab", "grade": "A-" },
+          { "name": "Mini Project – II", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 7,
+        "subjects": [
+          { "name": "Big Data Analytics", "grade": "A-" },
+          { "name": "Software Project Management", "grade": "B+" },
+          { "name": "Elective – I (e.g., Blockchain, AR/VR, DevOps, NLP)", "grade": "A" },
+          { "name": "Elective – II (e.g., Deep Learning, Image Processing, Data Science)", "grade": "A" },
+          { "name": "Industrial Training / Internship", "grade": "A-" },
+          { "name": "Major Project – I (Phase 1)", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 8,
+        "subjects": [
+          { "name": "Distributed Systems", "grade": "B+" },
+          { "name": "Elective – III (e.g., Robotics, Quantum Computing, Ethical Hacking)", "grade": "A-" },
+          { "name": "Elective – IV (Open Elective)", "grade": "A" },
+          { "name": "Major Project – II (Final Year Project)", "grade": "A" },
+          { "name": "Seminar / Viva-Voce", "grade": "A" }
+        ]
+      }
+    ]
+  },
+  {
+    "studentId": "CSE102",
+    "semesters": [
+      {
+        "semester": 1,
+        "subjects": [
+          { "name": "Engineering Mathematics – I", "grade": "A" },
+          { "name": "Engineering Physics", "grade": "A-" },
+          { "name": "Engineering Chemistry", "grade": "B+" },
+          { "name": "Basic Electrical Engineering", "grade": "B" },
+          { "name": "Engineering Graphics / Engineering Drawing", "grade": "B-" },
+          { "name": "Computer Programming (C Language)", "grade": "A" },
+          { "name": "Workshop / Engineering Practices Lab", "grade": "B+" }
+        ]
+      },
+      {
+        "semester": 2,
+        "subjects": [
+            { "name": "Engineering Mathematics – II", "grade": "A" },
+            { "name": "Data Structures and Algorithms", "grade": "A-" },
+            { "name": "Digital Logic and Computer Organization", "grade": "B+" },
+            { "name": "Object-Oriented Programming (C++ / Java)", "grade": "A" },
+            { "name": "Environmental Studies", "grade": "B" },
+            { "name": "Communication Skills / Professional Communication", "grade": "A-" },
+            { "name": "Data Structures Lab", "grade": "A" },
+            { "name": "OOP Lab", "grade": "A-" }
+        ]
+      },
+      {
+        "semester": 3,
+        "subjects": [
+            { "name": "Engineering Mathematics – III (Discrete Mathematics / Probability)", "grade": "A-" },
+            { "name": "Database Management Systems (DBMS)", "grade": "A" },
+            { "name": "Operating Systems (OS)", "grade": "A-" },
+            { "name": "Computer Networks – I", "grade": "B+" },
+            { "name": "Design and Analysis of Algorithms (DAA)", "grade": "A" },
+            { "name": "DBMS Lab", "grade": "A" },
+            { "name": "Operating Systems Lab", "grade": "A-" }
+        ]
+      },
+      {
+        "semester": 4,
+        "subjects": [
+            { "name": "Software Engineering (SE)", "grade": "A" },
+            { "name": "Microprocessors and Microcontrollers", "grade": "A-" },
+            { "name": "Computer Networks – II", "grade": "A" },
+            { "name": "Theory of Computation", "grade": "B+" },
+            { "name": "Java Programming / Advanced OOP", "grade": "A" },
+            { "name": "Microprocessor Lab", "grade": "A-" },
+            { "name": "Software Engineering Lab", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 5,
+        "subjects": [
+            { "name": "Web Technologies (HTML, CSS, JS, PHP, Node.js etc.)", "grade": "A" },
+            { "name": "Artificial Intelligence (AI)", "grade": "A" },
+            { "name": "Compiler Design", "grade": "A-" },
+            { "name": "Computer Graphics", "grade": "B+" },
+            { "name": "Mobile Application Development", "grade": "A" },
+            { "name": "Web Development Lab", "grade": "A" },
+            { "name": "Mini Project – I", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 6,
+        "subjects": [
+            { "name": "Machine Learning", "grade": "A" },
+            { "name": "Cloud Computing", "grade": "A" },
+            { "name": "Information Security / Cyber Security", "grade": "A-" },
+            { "name": "Internet of Things (IoT)", "grade": "A" },
+            { "name": "Data Mining and Warehousing", "grade": "A-" },
+            { "name": "Machine Learning Lab", "grade": "A" },
+            { "name": "Cloud Computing Lab", "grade": "A" },
+            { "name": "Mini Project – II", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 7,
+        "subjects": [
+            { "name": "Big Data Analytics", "grade": "A" },
+            { "name": "Software Project Management", "grade": "A-" },
+            { "name": "Elective – I (e.g., Blockchain, AR/VR, DevOps, NLP)", "grade": "A" },
+            { "name": "Elective – II (e.g., Deep Learning, Image Processing, Data Science)", "grade": "A" },
+            { "name": "Industrial Training / Internship", "grade": "A" },
+            { "name": "Major Project – I (Phase 1)", "grade": "A" }
+        ]
+      },
+      {
+        "semester": 8,
+        "subjects": [
+            { "name": "Distributed Systems", "grade": "A-" },
+            { "name": "Elective – III (e.g., Robotics, Quantum Computing, Ethical Hacking)", "grade": "A" },
+            { "name": "Elective – IV (Open Elective)", "grade": "A" },
+            { "name": "Major Project – II (Final Year Project)", "grade": "A" },
+            { "name": "Seminar / Viva-Voce", "grade": "A" }
+        ]
+      }
+    ]
+  }
+]
+
+    

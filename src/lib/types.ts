@@ -109,3 +109,22 @@ export interface Announcement {
     creatorName: string;
     creatorRole: 'Faculty' | 'HOD' | 'Principal';
 }
+
+export interface SubjectGrade {
+    name: string;
+    grade: string;
+}
+
+export interface SemesterGrades {
+    semester: number;
+    subjects: SubjectGrade[];
+}
+
+export interface StudentGrades {
+    _id?: ObjectId;
+    id: string;
+    studentId: string;
+    semesters: SemesterGrades[];
+}
+
+    
