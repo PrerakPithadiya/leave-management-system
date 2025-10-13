@@ -413,5 +413,3 @@ export async function createAnnouncementAction(data: {
     // Revalidate the path for the student dashboard of the specific department
     revalidatePath(`/student?department=${encodeURIComponent(data.department)}`, 'page');
 }
-
-    
