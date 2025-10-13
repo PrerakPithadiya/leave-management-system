@@ -1,13 +1,12 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
-import { Camera, Loader2, Trash2, RotateCcw, ZoomIn, ZoomOut, Pencil } from 'lucide-react';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { Camera, Loader2, Trash2, Save, Palette, Baseline } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import type { Department } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { getInitials } from '@/lib/utils';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,153 +20,83 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Slider } from '@/components/ui/slider';
-import { getInitials } from '@/lib/utils';
-import ReactCrop, { type Crop, centerCrop, makeAspectCrop } from 'react-image-crop';
-import 'react-image-crop/dist/ReactCrop.css';
-import { ScrollArea } from '@/components/ui/scroll-area';
-
+import { cn } from '@/lib/utils';
 
 interface ProfilePhotoEditorProps {
-  role: 'faculty' | 'hod' | 'principal' | 'student';
-  username: string;
-  department?: Department;
   currentPhotoUrl?: string;
   name: string;
   onPhotoUpdated: (newUrl: string) => Promise<boolean>;
   onPhotoRemoved: () => Promise<boolean>;
 }
 
-// This function has been completely rewritten to correctly handle scaling,
-// rotation, and cropping to fix the distorted output image bug.
-async function getCroppedImg(
-  image: HTMLImageElement,
-  crop: Crop,
-  scale = 1,
-  rotate = 0
-): Promise<string> {
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
+const colorPalette = [
+  '#FFFFFF', '#FFCDD2', '#F8BBD0', '#E1BEE7', '#D1C4E9',
+  '#C5CAE9', '#BBDEFB', '#B3E5FC', '#B2EBF2', '#B2DFDB',
+  '#C8E6C9', '#DCEDC8', '#F0F4C3', '#FFF9C4', '#FFECB3'
+];
 
-  if (!ctx) {
-    throw new Error('No 2d context');
-  }
-
-  const scaleX = image.naturalWidth / image.width;
-  const scaleY = image.naturalHeight / image.height;
-  
-  // The output canvas size should be the crop size, scaled up if the source image was larger.
-  canvas.width = crop.width;
-  canvas.height = crop.height;
-
-  ctx.save();
-  
-  // Translate and rotate the canvas context to match the adjustments.
-  ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.rotate((rotate * Math.PI) / 180);
-  ctx.scale(scale, scale);
-  ctx.translate(-canvas.width / 2, -canvas.height / 2);
-
-  // Draw the source image onto the canvas, but only the part defined by the crop.
-  ctx.drawImage(
-    image,
-    crop.x * scaleX,
-    crop.y * scaleY,
-    crop.width * scaleX,
-    crop.height * scaleY,
-    0,
-    0,
-    crop.width,
-    crop.height
-  );
-
-  ctx.restore();
-  
-  // Return the canvas content as a data URL.
-  return canvas.toDataURL('image/png');
-}
-
-
-export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl, name, onPhotoUpdated, onPhotoRemoved }: ProfilePhotoEditorProps) {
+export function ProfilePhotoEditor({ currentPhotoUrl, name, onPhotoUpdated, onPhotoRemoved }: ProfilePhotoEditorProps) {
   const { toast } = useToast();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-  
-  const [sourceImg, setSourceImg] = useState<string | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isRemoving, setIsRemoving] = useState(false);
-  const [crop, setCrop] = useState<Crop>();
-  const [isCropModalOpen, setIsCropModalOpen] = useState(false);
+
+  const [bgColor, setBgColor] = useState(colorPalette[0]);
+  const [fontWeight, setFontWeight] = useState(600);
   
-  const [scale, setScale] = useState(1);
-  const [rotate, setRotate] = useState(0);
+  const initials = getInitials(name);
 
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) { // 5MB limit
-        toast({
-          variant: 'destructive',
-          title: 'File Too Large',
-          description: 'Please select an image smaller than 5MB.',
-        });
-        return;
+  const drawCanvas = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const size = 128;
+    canvas.width = size;
+    canvas.height = size;
+
+    // Background
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, size, size);
+
+    // Text
+    ctx.font = `${fontWeight} ${size / 2}px Inter, sans-serif`;
+    ctx.fillStyle = '#111827'; // Dark text for contrast
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(initials, size / 2, size / 2);
+  }, [bgColor, fontWeight, initials]);
+
+  useEffect(() => {
+    if (isEditorOpen) {
+      drawCanvas();
+    }
+  }, [isEditorOpen, drawCanvas]);
+  
+  const handleSaveAvatar = async () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    setIsSaving(true);
+    try {
+      const dataUrl = canvas.toDataURL('image/png');
+      const success = await onPhotoUpdated(dataUrl);
+      if (success) {
+        setIsEditorOpen(false);
+        toast({ title: 'Success', description: 'Your new avatar has been saved.' });
+      } else {
+        toast({ variant: 'destructive', title: 'Save Failed', description: 'Could not save the new avatar.' });
       }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setSourceImg(reader.result as string);
-        setScale(1);
-        setRotate(0);
-        setIsCropModalOpen(true);
-      };
-      reader.readAsDataURL(file);
-    }
-     // Reset file input to allow re-selection of the same file
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
-  function onImageLoad(e: React.SyntheticEvent<HTMLImageElement>) {
-    const { width, height } = e.currentTarget;
-    const initialCrop = centerCrop(
-      makeAspectCrop(
-        {
-          unit: 'px',
-          width: Math.min(width, height, 150),
-        },
-        1, // aspect ratio 1:1
-        width,
-        height
-      ),
-      width,
-      height
-    );
-    setCrop(initialCrop);
-  }
-
-  const handleCropConfirm = async () => {
-    if (imgRef.current && crop?.width && crop?.height) {
-      try {
-        setIsSaving(true);
-        const croppedDataUrl = await getCroppedImg(imgRef.current, crop, scale, rotate);
-        const success = await onPhotoUpdated(croppedDataUrl);
-        if (success) {
-          setIsCropModalOpen(false);
-          setSourceImg(null);
-        }
-      } catch (error) {
-        console.error("Cropping failed:", error);
-        toast({
-          variant: "destructive",
-          title: "Cropping Failed",
-          description: "Could not process the image. Please try another one."
-        });
-      } finally {
+    } catch (error) {
+       toast({ variant: 'destructive', title: 'Error', description: 'An unexpected error occurred.' });
+    } finally {
         setIsSaving(false);
-      }
     }
   };
-  
+
   const handleRemove = async (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsRemoving(true);
@@ -180,135 +109,102 @@ export function ProfilePhotoEditor({ role, username, department, currentPhotoUrl
   return (
     <>
       <div className="flex flex-col items-center gap-4">
-        <input
-          type="file"
-          ref={fileInputRef}
-          onChange={handleFileSelect}
-          accept="image/png, image/jpeg, image/gif"
-          className="hidden"
-        />
-        <div className="relative group">
-          <Avatar className="h-32 w-32 border-4 border-background shadow-md">
-            <AvatarImage src={photoToDisplay} alt={name} />
-            <AvatarFallback className="text-3xl font-semibold">
-                {photoToDisplay ? getInitials(name) : null}
-            </AvatarFallback>
-          </Avatar>
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            className={cn(
-              "absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity",
-              !photoToDisplay && "opacity-100 bg-transparent" // Always show camera if no photo
-            )}
-            aria-label="Change profile photo"
-          >
-            <Camera className="h-8 w-8 text-white" />
-          </button>
-        </div>
+        <Avatar className="h-32 w-32 border-4 border-background shadow-md">
+          <AvatarImage src={photoToDisplay} alt={name} />
+          <AvatarFallback className="text-3xl font-semibold">
+            {photoToDisplay ? getInitials(name) : null}
+          </AvatarFallback>
+        </Avatar>
 
         <div className="flex flex-wrap justify-center gap-2">
-           {photoToDisplay ? (
-            <>
-                <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
-                    <Pencil className="mr-2 h-4 w-4"/>
-                    Change Photo
-                </Button>
-                <AlertDialog>
-                <AlertDialogTrigger asChild>
-                    <Button variant="destructive" size="sm" disabled={isRemoving}>
-                        <Trash2 className="mr-2 h-4 w-4"/>
-                        Remove Photo
-                    </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        This will remove your profile photo. This action cannot be undone.
-                    </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
-                        {isRemoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        Confirm
-                    </AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-                </AlertDialog>
-            </>
-           ) : (
-             <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
+            <Button variant="outline" size="sm" onClick={() => setIsEditorOpen(true)}>
                 <Camera className="mr-2 h-4 w-4"/>
-                Upload Photo
+                Create/Edit Avatar
             </Button>
+           {photoToDisplay && (
+            <AlertDialog>
+            <AlertDialogTrigger asChild>
+                <Button variant="destructive" size="sm" disabled={isRemoving}>
+                    <Trash2 className="mr-2 h-4 w-4"/>
+                    Remove Photo
+                </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    This will remove your profile photo. This action cannot be undone.
+                </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
+                    {isRemoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Confirm
+                </AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+            </AlertDialog>
            )}
         </div>
       </div>
 
-      <Dialog open={isCropModalOpen} onOpenChange={setIsCropModalOpen}>
+      <Dialog open={isEditorOpen} onOpenChange={setIsEditorOpen}>
         <DialogContent className="max-w-md">
             <DialogHeader>
-                <DialogTitle>Crop & Adjust Photo</DialogTitle>
+                <DialogTitle>Create Your Avatar</DialogTitle>
             </DialogHeader>
-            <ScrollArea className="max-h-[70vh] p-4 border rounded-md">
-                <div className="mt-4">
-                    {sourceImg && (
-                    <div className="flex flex-col items-center">
-                        <ReactCrop
-                        crop={crop}
-                        onChange={(_, percentCrop) => setCrop(percentCrop)}
-                        circularCrop
-                        aspect={1}
-                        >
-                        <img
-                            ref={imgRef}
-                            src={sourceImg}
-                            alt="Source"
-                            style={{ transform: `scale(${scale}) rotate(${rotate}deg)` }}
-                            onLoad={onImageLoad}
-                            className="max-w-full"
-                        />
-                        </ReactCrop>
-                        <div className="w-full space-y-4 mt-6">
-                            <div className="space-y-2">
-                                <label className="text-sm font-medium">Zoom</label>
-                                <div className="flex items-center gap-2">
-                                    <ZoomOut />
-                                    <Slider
-                                        value={[scale]}
-                                        min={0.5}
-                                        max={2}
-                                        step={0.01}
-                                        onValueChange={(val) => setScale(val[0])}
-                                    />
-                                    <ZoomIn />
-                                </div>
-                            </div>
-                           <div className="space-y-2">
-                                <label className="text-sm font-medium">Rotate</label>
-                                <div className="flex items-center gap-2">
-                                    <RotateCcw className="opacity-50"/>
-                                    <Slider
-                                        value={[rotate]}
-                                        min={-180}
-                                        max={180}
-                                        step={1}
-                                        onValueChange={(val) => setRotate(val[0])}
-                                    />
-                                    <RotateCcw />
-                                </div>
-                           </div>
-                        </div>
-                    </div>
-                    )}
-                </div>
-            </ScrollArea>
+            <div className="space-y-6 py-4">
+              <div className="flex justify-center">
+                  <canvas ref={canvasRef} className="rounded-full border shadow-md" />
+              </div>
+              
+              <div className="space-y-4">
+                  <div className="space-y-2">
+                      <label className="text-sm font-medium flex items-center gap-2">
+                          <Palette className="w-4 h-4" />
+                          Background Color
+                      </label>
+                      <div className="grid grid-cols-5 gap-2">
+                          {colorPalette.map(color => (
+                              <button
+                                  key={color}
+                                  onClick={() => setBgColor(color)}
+                                  className={cn(
+                                      'h-10 w-full rounded-md border-2 transition-all',
+                                      bgColor === color ? 'border-primary ring-2 ring-primary ring-offset-2' : 'border-transparent'
+                                  )}
+                                  style={{ backgroundColor: color }}
+                                  aria-label={`Set color to ${color}`}
+                              />
+                          ))}
+                      </div>
+                  </div>
+
+                  <div className="space-y-2">
+                      <label className="text-sm font-medium flex items-center gap-2">
+                          <Baseline className="w-4 h-4" />
+                          Letter Thickness
+                      </label>
+                      <Slider
+                          value={[fontWeight]}
+                          min={100}
+                          max={900}
+                          step={100}
+                          onValueChange={(val) => setFontWeight(val[0])}
+                      />
+                      <div className="flex justify-between text-xs text-muted-foreground">
+                          <span>Thin</span>
+                          <span>Bold</span>
+                      </div>
+                  </div>
+              </div>
+            </div>
             <DialogFooter className="mt-6">
-                <Button variant="outline" onClick={() => setIsCropModalOpen(false)} disabled={isSaving}>Cancel</Button>
-                <Button onClick={handleCropConfirm} disabled={isSaving || !crop?.width || !crop?.height}>
-                    {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Crop and Save
+                <Button variant="outline" onClick={() => setIsEditorOpen(false)} disabled={isSaving}>Cancel</Button>
+                <Button onClick={handleSaveAvatar} disabled={isSaving}>
+                    {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                    Save Avatar
                 </Button>
             </DialogFooter>
         </DialogContent>
