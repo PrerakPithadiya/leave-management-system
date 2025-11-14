@@ -93,6 +93,50 @@ The application will be available at `http://localhost:9002`.
 
 ---
 
+## 🚀 Quick Start: Pushing to GitHub
+
+To get your project on GitHub, please follow these simple steps in your terminal. These commands are designed to work whether your default branch is named `main` or `master`.
+
+1.  **Initialize a Git repository (if you haven't already):**
+    ```bash
+    git init
+    ```
+
+2.  **Check your current branch name:**
+    ```bash
+    git branch
+    ```
+    (Look for the line with a `*`. The name on that line is your current branch name, likely `main` or `master`).
+
+3.  **Add all the files to staging:**
+    ```bash
+    git add .
+    ```
+
+4.  **Commit the files:**
+    ```bash
+    git commit -m "Initial commit: Add project files"
+    ```
+
+5.  **Add your GitHub repository as a remote:**
+    ```bash
+    git remote add origin https://github.com/PrerakPithadiya/leave-management-system.git
+    ```
+
+6.  **Push your code to GitHub (use YOUR branch name from step 2):**
+    *If your branch is `main`*:
+    ```bash
+    git push -u origin main
+    ```
+    *If your branch is `master`*:
+    ```bash
+    git push -u origin master
+    ```
+
+After running these commands, your project will be successfully uploaded to your GitHub repository.
+
+---
+
 ## 🔐 Logging In
 
 The application uses a mock authentication system with predefined credentials for each role. You can find all user credentials in the `src/data/users` directory.
