@@ -2,8 +2,6 @@
 
 Welcome to **LeaveLogic**, the comprehensive faculty leave management system for Noble University. This modern web application is designed to streamline the entire leave application and approval process, from the initial request by a faculty member to the final decision by the principal. It provides distinct dashboards and functionalities for four key roles: **Student**, **Faculty**, **Head of Department (HOD)**, and **Principal**.
 
-![image](https://storage.googleapis.com/project-idx-prod.appspot.com/b585579f-09e8-4654-a698-f2b1d3d623b0/files/home-ss.png)
-
 ## ✨ Key Features
 
 - **Role-Based Dashboards**: Tailored interfaces for Students, Faculty, HODs, and Principals, ensuring each user has access to the tools and information they need.
